@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AKD1500's previous output changed its answer to an identical image, then selected what to write · Lab notebook</title>
+<meta name="description" content="Three native runs on one fixed synthetic route: carried history changed the response to the same current image, history selected which memory record a lesson changed, and a lesson with erased history damaged an earlier record while it still recalled.">
+<meta property="og:title" content="An AKD1500's previous output changed its answer to an identical image, then selected what to write">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>An AKD1500's previous output changed its answer to an identical image, then selected what to write</h1>
+  <div class="meta">2026-11-29 · <span class="tag">AKD1500</span><span class="tag">temporal memory</span><span class="tag">on-chip learning</span></div>
+</div></header>
+<main><div class="wrap">
+
+<p class="claim">Limits first: the host still supplied the current image, the schedule and the teaching class, and every result is one fixed synthetic setting on one chip. Within that, the chip's own previous output changed how it answered an identical image, determined which memory record a lesson changed, and showed that a recall that still works can hide a damaged record.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Run</th><th>What was measured</th><th class="num">Result</th></tr>
+  <tr><td>History carry</td><td>Same current image X after previous frame A, after previous frame B, with the history erased, and with a blank current image. Four frozen pairs.</td><td class="num">8 / 8 outputs matched the sealed predictions. A then X and B then X gave different outputs. Erased history and a blank image each removed the memory output</td></tr>
+  <tr><td>Selective write</td><td>Same current image and teaching class, with history A or history B, learning on, then queried with learning off</td><td class="num">36 / 36 jobs ran across 7 starts. A history changed the first record only and B history changed the second only. Learning off, erased history and a blank image changed nothing. 127 other records stayed exact in each positive start</td></tr>
+  <tr><td>Durability</td><td>A second lesson after the first, with intact or erased history</td><td class="num">24 / 24 jobs across 3 starts. Intact: both records coexisted and the first was unchanged. Erased history with learning on: the first record lost one history connection and gained another. The other 127 records stayed exact</td></tr>
+</table>
+<p>After the damaging lesson in the durability run, the first memory still recalled its own pair while the second pair stayed quiet. The readout looked healthy while the stored history had changed. After an intact second lesson both pairs recalled.</p>
+
+<h3>The part worth knowing</h3>
+<p>The erased-history lesson is the useful trap. A recall check alone would have passed it. Only reading the stored connections showed that a real loss had happened, so a test of memory has to look at the memory and not only at the answer.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>The host submits the descriptors, supplies the current image and sets the teaching class. The history carry itself is chip-produced.</li>
+  <li>One fixed three-processor route, one synthetic image pair family, one device, one fresh seed per positive start.</li>
+  <li>The selective-write run is one lesson per start. An earlier virtual (software) repeated-lesson failure remains open.</li>
+  <li>The durability result covers one intact order. Longer sequences, reversed order and real recordings were not tested.</li>
+  <li>No claim about arbitrary delay, generalization, speed or energy.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>An independent recount covered the raw files of each run (84 of 84 for history carry, 598 for selective write and 410 for durability), the outputs, the record changes and the card release. Run records, raw files and independent recounts are kept with the lab's internal audit; public evidence bundles follow. No X post for this result yet.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

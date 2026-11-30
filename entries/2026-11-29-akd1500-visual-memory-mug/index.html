@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AKD1500 replaced 25 connections to learn a mug it had misclassified · Lab notebook</title>
+<meta name="description" content="Recorded AKD1500 run of 520 events: after a wrong prediction and a host-supplied label, 25 stored connections were replaced, and a later view of the mug was recognized with zero changes. Same-session recall was 80 of 120, below its 70% bar.">
+<meta property="og:title" content="An AKD1500 replaced 25 connections to learn a mug it had misclassified">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/visual-memory/mug-crop.jpg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>An AKD1500 replaced 25 connections to learn a mug it had misclassified</h1>
+  <div class="meta">2026-11-29 · <span class="tag">AKD1500</span><span class="tag">on-chip learning</span><span class="tag">vision</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure>
+  <img src="../../assets/visual-memory/mug-crop.jpg" alt="Top: the mug is shown, the chip predicts plug adapter, 25 stored connections are replaced. Bottom: another view of the mug is recognized with 0 connections changed">
+  <figcaption>Two moments from the film, cropped from the published frames. The host supplied the teaching label. The chip's on-chip learner changed its stored connections. The exploded chip drawing in the full film is schematic.</figcaption>
+</figure>
+
+<p class="claim">Limits first: the host chose every teaching label, the film shows five events selected from 520, and the run missed its own 70% recall bar. Within that, the AKD1500 misclassified a mug as a plug adapter, replaced 25 stored connections after the host supplied the label "mug", and then recognized another view of the same mug with zero connections changed.</p>
+
+<h3>Numbers</h3>
+<p>One seed and one cohort of ten hand-held objects from CORe50, adaptive arm of the recorded run (520 events):</p>
+<table>
+  <tr><th>Panel</th><th>What it tests</th><th class="num">Correct</th></tr>
+  <tr><td>Same-session views, before later updates</td><td>Views from the teaching session not used for teaching</td><td class="num">80 / 120 (66.7%, missed the 70% bar)</td></tr>
+  <tr><td>Later-session views, before updates</td><td>Another session, no labelled update yet</td><td class="num">27 / 60 (45.0%)</td></tr>
+  <tr><td>Later-session views, after 80 labelled updates</td><td>The same views after the updates</td><td class="num">44 / 60 (73.3%)</td></tr>
+  <tr><td>Same-session views again (retention)</td><td>Whether the earlier views were kept</td><td class="num">80 / 120 (66.7%)</td></tr>
+  <tr><td>The mug alone, same-session views</td><td>One object</td><td class="num">7 / 12</td></tr>
+  <tr><td>The mug alone, later-session views, before / after updates</td><td>One object</td><td class="num">3 / 6, then 1 / 6</td></tr>
+</table>
+<p>The mug teaching event replaced 25 connections after a wrong prediction (plug adapter). The recalled view changed 0. Every query event changed 0 connections; 158 of the 160 teaching events changed some.</p>
+
+<h3>The part worth knowing</h3>
+<p>The film shows the cleanest story, and the panels show how often it happened. Across all later-session mug views the result got worse after the updates, even as the whole panel improved from 27 to 44 of 60.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>The host supplied every teaching label and encoded every image. The chip learned stored connections from those labels.</li>
+  <li>One seed, one cohort, 520 events. Five were selected for the film.</li>
+  <li>The recall bar of 70% was set in advance and the first panel missed it (66.7%).</li>
+  <li>The exploded chip drawing, colours and camera motion are schematic. There are no measured electrical spike trajectories or per-connection timing.</li>
+  <li>No speed or energy claim.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li><a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/VISUAL_MEMORY_EVIDENCE.md">Evidence note</a> with the five film events and full panels.</li>
+  <li>Recount every number without a chip: <code>python3 evidence/visual-memory-20261026/counts.py</code> in the <a href="https://github.com/MidasMulli/akd1500-lab">akd1500-lab</a> repository. It reads the recorded Explorer profile, which can also be scrubbed in the Explorer.</li>
+  <li><a href="https://x.com/NickLo641579/status/2127086273454125443">The film on X</a>.</li>
+  <li>Frames from <a href="https://vlomonaco.github.io/core50/">CORe50</a> by Vincenzo Lomonaco and Davide Maltoni, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected frames are resized.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

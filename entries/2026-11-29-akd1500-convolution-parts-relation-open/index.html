@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AKD1500 learned two filter parts. Teaching their spatial relationship remains open · Lab notebook</title>
+<meta name="description" content="On synthetic scenes the chip learned a nine-tap filter for each of two parts. A host-installed directional filter scored 7 of 7 positives and 0 of 37 negatives. Two attempts to teach the relation each ended with one tap, so the relation was not learned.">
+<meta property="og:title" content="An AKD1500 learned two filter parts. Teaching their spatial relationship remains open">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/spatial-composition/spatial-composition-portrait.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>An AKD1500 learned two filter parts. Teaching their spatial relationship remains open</h1>
+  <div class="meta">2026-11-29 · <span class="tag">AKD1500</span><span class="tag">on-chip learning</span><span class="tag">convolution</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure>
+  <img src="../../assets/spatial-composition/spatial-composition-portrait.png" alt="Three stacked panels: the two learned part filters, the supplied directional filter recognizing six held-out translations, and the connection left after each attempt to teach the relation" style="max-width:560px;margin:0 auto">
+  <figcaption>A is cyan and B is orange throughout. Hatched taps are weights the host supplied. Filled taps are weights the chip holds. Dashed taps are what the lesson was meant to produce. The <a href="../../assets/spatial-composition/spatial-composition.png">side-by-side version</a> is wider.</figcaption>
+</figure>
+
+<p class="claim">Limits first: the relation was not learned, and the filter that recognized it was installed by the host. The chip learned both parts. Teaching their spatial relationship remains open.</p>
+
+<h3>Numbers</h3>
+<p>Synthetic 16 x 16 binary scenes, one chip, two separate attempts:</p>
+<table>
+  <tr><th>Step</th><th>Host</th><th>Chip</th></tr>
+  <tr><td>Part A and part B lessons</td><td>Supplied the lesson patches and labels</td><td>Learned a nine-tap filter for each part, with 8 inserts and 0 removals each, in both runs</td></tr>
+  <tr><td>Directional filter (A with B one pixel to its right)</td><td>Installed two taps by hand, learning off</td><td>7 of 7 positives (the lesson scene and six held-out translations), 0 of 37 negatives</td></tr>
+  <tr><td>Relation lesson, attempt 1 (seed: A)</td><td>Supplied the joint scene, relation learning on</td><td>Kept tap A, added no B tap. Intended: A and B</td></tr>
+  <tr><td>Relation lesson, attempt 2 (seed: B)</td><td>Same scene, seed moved to B</td><td>Removed the B seed, kept one A tap. Intended: A and B</td></tr>
+</table>
+<p>Attempt 1 returned 439 of 525 planned jobs and attempt 2 returned 91 of 177. Every returned payload matched its scheduled expectation (439 of 439 and 91 of 91). The 37 negatives were 6 reversed, 6 gap-2, 6 gap-3, 6 vertical, 6 A-only, 6 B-only and 1 blank.</p>
+
+<h3>The part worth knowing</h3>
+<p>The 37 quiet negatives and the 43 post-lesson queries are different things. The 37 were issued and stayed quiet, but they tested the host-installed filter. The 43 post-lesson queries would have tested what the chip learned. They were never issued, because each run stopped when the lesson did not capture B.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>The directional filter is supplied weights. Its 7 of 7 and 0 of 37 show the route delivers an A-then-B conjunction at inference time. They do not show the chip learned direction.</li>
+  <li>The cause of the missing B is not located. The graph returns no intermediate tap, so delivery during the learning pulse, capture and read-back all remain possible. An independent recount inferred, without measuring, that B was probably delivered and not captured.</li>
+  <li>One attempt each, one chip, one synthetic scene family. Attempt 2 used a different session and seed.</li>
+  <li>Post-lesson accuracy of a learned relation is unmeasured.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li><a href="https://github.com/MidasMulli/akd1500-lab/blob/main/evidence/spatial-composition-20261129/README.md">Evidence note, counts, recount summary and file hashes</a> in the akd1500-lab repository, including the script that redraws the figure.</li>
+  <li>Run records, raw files and independent recounts are kept with the lab's internal audit; public evidence bundles follow. No X post for this result yet.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

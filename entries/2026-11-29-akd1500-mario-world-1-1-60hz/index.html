@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AKD1500 cleared Mario World 1-1 at 60 Hz with host-installed examples and no learning · Lab notebook</title>
+<meta name="description" content="One standard-start run of World 1-1: the chip scored 96 stored units for 90 decisions, all on time, and the game reached the flag on tick 1,078. The host installed the examples and no learning ran.">
+<meta property="og:title" content="An AKD1500 cleared Mario World 1-1 at 60 Hz with host-installed examples and no learning">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>An AKD1500 cleared Mario World 1-1 at 60 Hz with host-installed examples and no learning</h1>
+  <div class="meta">2026-11-29 · <span class="tag">AKD1500</span><span class="tag">inference</span><span class="tag">real-time</span></div>
+</div></header>
+<main><div class="wrap">
+
+<p class="claim">Limits first: no learning ran, the host installed the 90 labelled examples from a demonstration, and this is one route from one standard start. Within that, the AKD1500 chose every action of a clean World 1-1 clear on a fixed 60 Hz schedule, reaching the flag on tick 1,078, 17.97 seconds after the scheduled start.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Endpoint</th><th class="num">Observed</th></tr>
+  <tr><td>Emulator ticks on the absolute 60 Hz schedule</td><td class="num">1,078 / 1,078</td></tr>
+  <tr><td>Commands decoded before their first application tick</td><td class="num">90 / 90</td></tr>
+  <tr><td>Frame misses / command misses</td><td class="num">0 / 0</td></tr>
+  <tr><td>Duplicate, skipped or stale replies</td><td class="num">0</td></tr>
+  <tr><td>Chip scores matching the fixed-bank reference</td><td class="num">8,640 / 8,640</td></tr>
+  <tr><td>Smallest command deadline margin</td><td class="num">10.687 ms</td></tr>
+  <tr><td>Worst action application lateness</td><td class="num">1.783 µs</td></tr>
+  <tr><td>Commands applied</td><td class="num">66 run, 24 run-and-jump</td></tr>
+</table>
+
+<h3>What the host did and what the chip did</h3>
+<p>The host ran the emulator and the encoder, produced a colour projection of the screen every 12 ticks, and installed 90 labelled examples taken from a successful demonstration. The chip scored each projection against its 96 stored units and returned a score vector. The host decoded the best action and applied it at the next scheduled tick. Positions and game status were used only to score the outcome, not to choose actions. The weights stayed unchanged for the whole run, and no learning pulse ran.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>The host chose and labelled the examples, from a demonstration of this same route. The chip did not learn to play.</li>
+  <li>One standard start and one course. Altered starts, other courses, per-frame decisions and learning during play were not tested.</li>
+  <li>A decision every 12 frames, not every frame.</li>
+  <li>An earlier rehearsal with the emulator on a separate machine missed a deadline at tick 300, so the final run moved the emulator and the chip's host onto one machine and used a local pipe. That design change is part of the record.</li>
+  <li>The timing is for this process-clock-driven setup. No speed or energy advantage over other hardware is claimed.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li><a href="https://x.com/NickLo641579/status/2127242475722965077">The telemetry film on X</a>, encoded from the 1,078 frames captured during the native run.</li>
+  <li>An independent recount reproduced the command timing, the scores, the final screen and the unchanged weights, and all 24 target files rehashed. Run records, raw files and independent recounts are kept with the lab's internal audit; public evidence bundles follow.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
