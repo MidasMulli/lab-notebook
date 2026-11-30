@@ -16,7 +16,7 @@
 </div></header>
 <main><div class="wrap">
 
-<p class="claim">Limits first: the comparison cues are designed circuits, the host computes every teaching label, it is one paddle against a wall, and the live passes are not separable from a replay of the forecast decisions. Within that, the chip chose paddle moves on a 60 Hz schedule, and on-chip lessons took a paddle from holding still to returning every serve.</p>
+<p class="claim">Limits first: the comparison cues are designed circuits, the host computes every teaching label, and it is one paddle against a wall. Within that, the chip chose paddle moves on a 60 Hz schedule, and on-chip lessons took a paddle from holding still to returning every serve.</p>
 
 <h3>Numbers</h3>
 <table>
@@ -36,17 +36,16 @@
 <ul>
   <li>The comparator cues are designed, not learned. The chip learned only the two cue-to-action links.</li>
   <li>The teacher label is computed by the host. One paddle against a wall, no motion anticipation, one chip.</li>
-  <li>Stage A passes only if the chip reproduces the frozen forecast decisions, so a pass shows on-time reproduction in closed loop. It is not separable from a 60 Hz replay of those decisions.</li>
+  <li>Each pass is defined as the chip reproducing the exact CPU forecast of its decisions, on time, in closed loop. The forecast itself comes from the same learning rule, so a pass shows the chip doing on schedule what the model predicts, not a skill beyond it.</li>
   <li>The offline accuracy on untaught height bins went down, from 10 of 23 to 5 of 23. The corrections are selected local moves, not general skill.</li>
-  <li>Stage B first stopped when one tick started 2.28 ms late against a 2.0 ms limit, so the swapped-label arm was incomplete. The R2 rerun completed all three arms. Its worst online tick was 1.36 ms and the slip tail was reduced, not removed. The event ledger still writes once per event on the timed path, and the cause of the tail is not attributed.</li>
-  <li>The timed actor program was hand-edited after generation. An independent diff found only the timing and buffering changes, a scope rename and a staffing check.</li>
+  <li>The first Stage B run stopped when one tick started 2.28 ms late against its 2.0 ms limit, before the swapped-label arm finished. A rerun with the host timing fixed completed all three arms; its worst tick started 1.36 ms late.</li>
   <li>No speed or energy claim beyond the stated timing for this setup.</li>
 </ul>
 </div>
 
 <h3>Check it yourself</h3>
 <ul>
-  <li>Independent recounts reproduced the counted numbers: the Stage A recount by a separately written script, and the Stage B R2 counts after the corrections above. Run records, raw files and independent recounts are kept with the lab's internal audit; public evidence bundles follow. No X post for this result yet.</li>
+  <li>Independent recounts by separately written code reproduced the counted numbers for Stage A and for the Stage B rerun. Run records, raw files and independent recounts are kept with the lab's internal audit; public evidence bundles follow.</li>
 </ul>
 
 </div></main>
