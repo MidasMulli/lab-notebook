@@ -36,7 +36,7 @@
 </ul>
 
 <h3>What the host did and what the chip did</h3>
-<p>The host runs the emulator and turns each decision frame into 1,024 bits: a coarse view of the whole screen, a close-up of the ground ahead, and how that ground moved over the last 4 frames. The chip scores those bits against everything it has stored and returns 256 scores. The host takes the move from the best matches and applies it. Between episodes the host sends each lesson: one screen and the move that would have saved Mario, aimed at the next free slot for that move. The lessons were chosen in advance by a search on our CPU model of the chip, which looked for the decision that would have avoided each death and checked by replay that the clean start still cleared. The chip computes every score and makes every memory change.</p>
+<p>The host runs the emulator and turns each decision frame into 1,024 bits from a coarse view of the whole screen and a close-up of the ground ahead. The chip scores those bits against everything it has stored and returns 256 scores. The host takes the move from the best matches and applies it. Between episodes the host sends each lesson: one screen and the move that would have saved Mario, aimed at the next free slot for that move. The lessons were chosen in advance by a search on our CPU model of the chip, which looked for the decision that would have avoided each death and checked by replay that the clean start still cleared. The chip computes every score and makes every memory change.</p>
 
 <div class="limits">
 <h3>Limits</h3>
@@ -48,6 +48,7 @@
   <li>2 of the 8 lessons sit on screens the clean run also shows. The clean clear after the lessons is shown by the run, not guaranteed by construction.</li>
   <li>Each pass is defined as the chip reproducing the exact CPU forecast. A pass shows the chip doing what the learning rule predicts, not a skill beyond it.</li>
   <li>One card. No speed or energy claim.</li>
+  <li>Correction, 2026-11-30: an earlier version of this entry said the encoder also used how the ground moved over the last 4 frames. That input was computed against a reused frame buffer, so it was zero on every decision and carried no motion. The design, the forecast and the chip run all used it that way, so every number above stands.</li>
 </ul>
 </div>
 
