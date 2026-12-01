@@ -50,6 +50,7 @@
   <li>Window counts: the AKD column compares 4 busy against 8 idle windows of 2.5 s per load state (2 against 8 for the fast-polling blocks); each desk figure compares 6 side-on against 6 side-off windows.</li>
   <li>Fast-polling comparison blocks: two windows per condition, descriptive only. Not tested: the driver pinned to one core with the main job on the other five.</li>
   <li>No chip power or energy was measured.</li>
+  <li>Added after publication (2026-12-01): a leftover process from an earlier live view (about 0.008 of one CPU core, on one of the four-core job's cores, and 367 MB of memory) was running through this session and the desk runs. It ran throughout, in every block alike as far as we know (it was not measured per block), so the comparisons above are not expected to be biased by it, but the absolute rates include it. It has been stopped, and the next session's launcher refuses to start while any earlier-session process runs.</li>
 </ul>
 </div>
 

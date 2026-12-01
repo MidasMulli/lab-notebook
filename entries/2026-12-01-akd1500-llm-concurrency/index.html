@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concurrency: with a vision network on the AKD1500, a 4B LLM on the Jetson GPU lost about 0.3% decode speed; on the GPU, 6.7% · Lab notebook</title>
+<meta name="description" content="A 4B LLM decoded on the Jetson Orin Nano GPU while the same vision network ran at 155 frames/s off, on the AKD1500 or on the GPU, switching every 40 s within one run. Decode speed fell about 0.3% with the network on the AKD1500 and 6.7% with it on the GPU in its best setup tested. The AKD1500's driver used 0.4 of one CPU core.">
+<meta property="og:title" content="Concurrency: with a vision network on the AKD1500, a 4B LLM on the Jetson GPU lost about 0.3% decode speed; on the GPU, 6.7%">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>Concurrency: with a vision network on the AKD1500, a 4B LLM on the Jetson GPU lost about 0.3% decode speed; on the GPU, 6.7%</h1>
+  <div class="meta">2026-12-01 · <span class="tag">AKD1500</span><span class="tag">concurrency</span><span class="tag">Jetson</span><span class="tag">LLM</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure><video src="../../assets/2026-12-01-akd1500-llm-concurrency/film_1080p60.mp4" poster="../../assets/2026-12-01-akd1500-llm-concurrency/card.jpg" controls muted playsinline preload="metadata" aria-label="Film: live capture of the run, then the measured decode speed across the whole session"></video><figcaption>The film of the run. Live segments are the view a Mac drew as the Nano's data arrived (its tokens/s and frames/s figures are live estimates); the line below and the whole-run panel are decode speed measured from the LLM's token timestamps. Chip: the vision network and its scores, checked inline. Host: frames, driver, the LLM and the GPU alternative.</figcaption></figure>
+
+<p class="claim">Limits first: one board, one 4B LLM, one vision network on recorded game frames, one 400 s session, and our own driver at real-time priority on two CPU cores with the LLM kept on the other four. Within that, the case for running the AKD1500 alongside the GPU is concurrency, not speed: with the vision network on the chip at 155 frames/s, the LLM's decode speed fell about 0.3%, a few tenths of a percent at most and about one twentieth of the 6.7% it lost with the same network on the GPU. The chip's cost moved to the CPU: its driver used 0.4 of one core.</p>
+
+<p>Earlier today we measured that this network runs faster on the Nano's own GPU than on the chip, and that the chip leaves a busy GPU job untouched. This session asks the practical version of that question: a local LLM answering on the GPU, with a vision network running beside it. All three placements were compared inside one run, in ten 40 s blocks, with the LLM decoding throughout.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Measure</th><th>Result</th></tr>
+  <tr><td>Chip outputs checked against the CPU model</td><td>18,579 of 18,579 exact, inline</td></tr>
+  <tr><td>Vision network on the AKD1500</td><td>154.8 frames/s (2.5 s windows 154.0 to 155.2); enqueue to fetch median 23.7 ms; driver 0.40 of one CPU core</td></tr>
+  <tr><td>LLM decode speed, vision off</td><td>19.50 tokens/s (block means 19.43 to 19.55; 40 windows)</td></tr>
+  <tr><td>Vision on the AKD1500 at 155 frames/s</td><td>19.45 tokens/s, -0.3% (block means 19.41 to 19.50; 30 windows). Against its neighbouring vision-off blocks each AKD block is 0.0 to 0.4% low, and the run drifted by about this much as the board warmed.</td></tr>
+  <tr><td>Vision on the GPU at 155 frames/s, TensorRT fp32, batches of 4</td><td>18.19 tokens/s, -6.7% (block means 18.15 to 18.23; 30 windows; every GPU block below every vision-off block). The same setup at the desk: -6.6%.</td></tr>
+  <tr><td>Desk, same board, no chip</td><td>vision on the GPU one frame at a time: -14.1%; on the CPU (2 threads, cores the LLM does not use, 38.4 frames/s): -8.7%</td></tr>
+  <tr><td>Conditions</td><td>CPU block means 1,715 to 1,728 MHz and GPU block means 1,016 to 1,017 MHz, in every block; a board hot-surface flag was set for blocks 3 to 9, across all three placements, with no clock change</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>Batching the GPU lane halved its cost to the LLM (14.1% one frame at a time, 6.6 to 6.7% in batches of 4), but did not remove it. On the AKD1500 the vision network needs no GPU time, and per frame only the input goes in and the scores come back; what it needs instead is a fraction of one CPU core for its driver. In our earlier concurrency session, that driver cost a CPU job spread over all six cores 22 to 26%, and a CPU job kept off its two cores showed no resolvable change. The AKD1500 fits best where the GPU is busy with other work, as in this run.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>One Jetson Orin Nano Super with one AKD1500 M.2 card; one LLM (NVIDIA Nemotron 3 Nano 4B, 4-bit, llama.cpp, one request stream); one vision network (the layers and scores from our Mario work, memory fixed) on 330 recorded game screens, looped. Not a camera.</li>
+  <li>The AKD1500's driver runs at real-time priority on two CPU cores and the LLM is kept on the other four; that deployment is what the result covers.</li>
+  <li>The GPU alternative ran as a separate program with its own GPU context. Running the vision network inside the LLM's own process was not tested. fp16 TensorRT was not exact and was not used.</li>
+  <li>One chip session of 400 s. The AKD1500's figure is within the run's own drift, so "no cost" is not claimed. No cause is claimed for either cost.</li>
+  <li>No chip power or energy was measured.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>The session was preregistered, its design reviewed, and the packet reviewed and preflighted before the chip run. A separately written recount of the raw run files and of the desk runs reproduced every number in the table. Run records, raw files and the recount are kept with the lab's internal audit; public evidence bundles follow.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
