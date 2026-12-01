@@ -19,7 +19,27 @@
 <main><div class="wrap">
 
 <article class="entry-card">
-  <a href="entries/2026-11-30-akd1500-mario-learns-from-deaths/" class="claim">Mario<br>8 lessons<br><small>3 of 4 unseen delays, was 0</small></a>
+  <a href="entries/2026-12-01-akd1500-concurrency-gpu-stays-whole/"><img src="assets/2026-12-01-akd1500-concurrency/card.png" alt="Bar chart: GPU job change 0.0% with the side network on the AKD1500, 13.8% with it on the GPU"></a>
+  <div>
+    <div class="date">2026-12-01</div>
+    <h2><a href="entries/2026-12-01-akd1500-concurrency-gpu-stays-whole/">A vision network on the AKD1500 left a busy Jetson GPU job at full speed; the same network on the GPU cost it 13.8%</a></h2>
+    <p>Same network, matched rates, on the chip, the GPU or the CPU beside a GPU-bound job. On the AKD1500 the GPU job lost nothing and the chip held its timing. The cost moved to the CPU: 0.26 to 0.40 of one core, and a CPU job using all six cores lost 22 to 26%. Synthetic main jobs, one board, our own driver.</p>
+    <span class="tag">AKD1500</span><span class="tag">concurrency</span><span class="tag">Jetson</span>
+  </div>
+</article>
+
+<article class="entry-card">
+  <a href="entries/2026-12-01-akd1500-mario-empty-memory-own-eyes/"><img src="assets/2026-12-01-akd1500-mario-empty-memory-own-eyes/card.jpg" alt="Mario, empty memory to the flag in 33 attempts: a raw screen beside the chip's 960-bit view of it"></a>
+  <div>
+    <div class="date">2026-12-01</div>
+    <h2><a href="entries/2026-12-01-akd1500-mario-empty-memory-own-eyes/">An AKD1500 saw raw Mario frames with its own vision layers and went from an empty memory to the flag by trial and error, live at 60 Hz</a></h2>
+    <p>Raw frames in, the chip's own view and scores out, one lesson stored on chip after each failed attempt. Flag on attempt 33 after 32 lessons. Fixed host rule, pre-trained vision layers, one deterministic level.</p>
+    <span class="tag">AKD1500</span><span class="tag">on-chip learning</span><span class="tag">on-chip vision</span>
+  </div>
+</article>
+
+<article class="entry-card">
+  <a href="entries/2026-11-30-akd1500-mario-learns-from-deaths/"><img src="assets/2026-11-30-akd1500-mario-learns-from-deaths/card.jpg" alt="Mario dies at x=1818; the chip's memory shows 90 locked screens and the lessons it was taught"></a>
   <div>
     <div class="date">2026-11-30</div>
     <h2><a href="entries/2026-11-30-akd1500-mario-learns-from-deaths/">An AKD1500 learned Mario World 1-1 from its own deaths at 60 Hz, kept its original clear, and finished 3 of 4 unseen start delays</a></h2>
@@ -29,7 +49,7 @@
 </article>
 
 <article class="entry-card">
-  <a href="entries/2026-11-30-akd1500-two-learners-pong/" class="claim">Two learners<br>4 lessons<br><small>then 20 s rallies, twice</small></a>
+  <a href="entries/2026-11-30-akd1500-two-learners-pong/"><img src="assets/2026-11-30-akd1500-two-learners-pong/card.jpg" alt="Live view recorded during the run: the court mid-rally, each paddle moved by one learning core on the chip"></a>
   <div>
     <div class="date">2026-11-30</div>
     <h2><a href="entries/2026-11-30-akd1500-two-learners-pong/">Two AKD1500 cores each learned Pong from their own misses in one match, then rallied to the cap</a></h2>
@@ -39,7 +59,7 @@
 </article>
 
 <article class="entry-card">
-  <a href="entries/2026-11-30-akd1500-pong-match-and-live-learning/" class="claim">Pong<br>16/16 and 8/8<br><small>vs 0 for learning off</small></a>
+  <a href="entries/2026-11-30-akd1500-pong-match-and-live-learning/"><img src="assets/2026-11-30-akd1500-pong-match-and-live-learning/card.jpg" alt="Recorded rally: the left and right paddles are each played by one core of the chip"></a>
   <div>
     <div class="date">2026-11-30</div>
     <h2><a href="entries/2026-11-30-akd1500-pong-match-and-live-learning/">Two AKD1500 cores played Pong at 60 Hz, then a paddle learned from its own misses</a></h2>
@@ -49,7 +69,7 @@
 </article>
 
 <article class="entry-card">
-  <a href="entries/2026-11-29-akd1500-mario-world-1-1-60hz/" class="claim">World 1-1<br>1,078 ticks<br><small>90/90 on time · no learning</small></a>
+  <a href="entries/2026-11-29-akd1500-mario-world-1-1-60hz/"><img src="assets/2026-11-29-akd1500-mario-world-1-1-60hz/card.jpg" alt="A frame from the run's recorded video: Mario mid-jump in World 1-1"></a>
   <div>
     <div class="date">2026-11-29</div>
     <h2><a href="entries/2026-11-29-akd1500-mario-world-1-1-60hz/">An AKD1500 cleared Mario World 1-1 at 60 Hz with host-installed examples and no learning</a></h2>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A vision network on the AKD1500 left a busy Jetson GPU job at full speed; the same network on the GPU cost it 13.8% · Lab notebook</title>
+<meta name="description" content="Same vision network, matched rates, placed on the AKD1500, the Nano's GPU or its CPU while a GPU-bound job runs. On the AKD the GPU job lost nothing and the chip held its own timing; on the GPU the job lost 13.8%. The cost moved to the CPU: 0.26 to 0.40 of one core, and a CPU job using all six cores lost 22 to 26%.">
+<meta property="og:title" content="A vision network on the AKD1500 left a busy Jetson GPU job at full speed; the same network on the GPU cost it 13.8%">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>A vision network on the AKD1500 left a busy Jetson GPU job at full speed; the same network on the GPU cost it 13.8%</h1>
+  <div class="meta">2026-12-01 · <span class="tag">AKD1500</span><span class="tag">concurrency</span><span class="tag">Jetson</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure><img src="../../assets/2026-12-01-akd1500-concurrency/card.png" alt="Bar chart: the GPU job loses 0.0% with the side network on the AKD1500 and 13.8% with it on the GPU at 155 frames/s; at 38.4 frames/s 0.0% on the AKD1500, 2.9% on the GPU, 1.6% on the CPU"><figcaption>Measured change in a GPU-bound job's throughput while the same vision network runs beside it. The AKD bars come from the chip session (AKD-busy blocks against idle blocks of the same run); the GPU and CPU bars from a desk run with the side job switched off and on in alternating blocks. Rates match what the chip ran. Not in the chart: with the side network on the AKD1500, a CPU job using all six cores lost 22 to 26% (see Numbers).</figcaption></figure>
+
+<p class="claim">Limits first: one board, one network, synthetic main jobs, and our own host driver, which runs at real-time priority on two CPU cores. Within that, running the vision network on the AKD1500 at 155 frames/s left a GPU-bound job unchanged while the chip held its own timing under every host load; the same network on the GPU cost that job 13.8%. The cost moved to the CPU: the driver used 0.26 to 0.40 of one core, a CPU job kept off the driver's two cores showed no resolvable change, and a CPU job using all six cores lost 22 to 26%.</p>
+
+<p>Earlier today we measured that this network runs faster on the Nano's own CPU and GPU than on the chip, so speed is not the case for the AKD1500 here. The question for this session was the one that matters for a small edge box doing several things at once: how much work can be pushed to the chip without slowing the CPU and GPU work around it.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Measure</th><th>Result</th></tr>
+  <tr><td>Chip outputs checked against the CPU model</td><td>23,184 of 23,184 exact, inline, every frame</td></tr>
+  <tr><td>Chip timing under host load (none, CPU, GPU, both)</td><td>streaming: 154.5 to 155.0 frames/s in every state; one frame at a time: median 20.1 to 20.2 ms; the worst window's 99th percentile rose by at most 0.5 ms (20.37 ms unloaded, 20.41 to 20.86 ms loaded)</td></tr>
+  <tr><td>GPU job (TensorRT batch 64, 3,507 frames/s, 98.7% GPU load), side network at 155 frames/s</td><td>on the AKD1500: 0.0% (4 busy against 8 idle windows of 2.5 s per load state); on the GPU: -13.8% (6 side-on against 6 side-off windows; 13.7 to 13.9% in two earlier desk runs); every side-on window below every side-off window</td></tr>
+  <tr><td>Same GPU job, side network at 38.4 frames/s</td><td>on the AKD1500: 0.0%; on the GPU: -2.9%; on the CPU: -1.6% (-9.5% when the CPU is also busy)</td></tr>
+  <tr><td>CPU job on the four cores the driver does not use</td><td>side network on the AKD1500: -1.5 to -3.3%, inside the spread of the idle blocks (not resolved); on the CPU: -8.7 to -14.8% (9 to 19% between separate runs)</td></tr>
+  <tr><td>CPU job spread over all six cores</td><td>side network on the AKD1500: -22 to -26%, every busy window below every idle window; on the GPU: a few percent, not resolved; on the CPU: -73%</td></tr>
+  <tr><td>Driver cost on the host</td><td>0.40 of one CPU core at 155 frames/s, 0.26 at 38.4 frames/s</td></tr>
+  <tr><td>Heat</td><td>clocks fixed throughout; the board warmed about 10 C with no trend across the four idle blocks (start, middle, end)</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>A small side job on a busy GPU cost more than its share. Alone, the side network used 7.3% of the GPU at 155 frames/s, yet the main job lost 13.8%, about twice that share; the cause was not tested. On the AKD1500 the network needs no GPU time, and per frame only the input goes in and the scores come back. What it costs instead is CPU. At 155 frames/s most of the driver's time goes to writing each frame to the card (about 2 ms per frame, about 0.31 of its 0.40 of a core); at 38.4 frames/s the write is a small part. A CPU job pinned to the other four cores showed no resolvable change. A CPU job using all six cores lost 22 to 26%, several times the driver's share of the CPU; that is consistent with the driver's real-time priority interrupting work on its two cores, but the cause was not tested.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>One Jetson Orin Nano Super with one AKD1500 M.2 card, one network (the vision layers and learner scores from our Mario work, memory fixed), its 330 recorded screens looped. Not a camera.</li>
+  <li>The main jobs are load generators: a NumPy version of the same network on the CPU (not an optimised CPU build) and a TensorRT engine at batch 64 on the GPU. No CPU-versus-chip speed claim comes from this session.</li>
+  <li>The chip's timing is protected because our driver runs at real-time priority, not because of the chip. A different driver or priority changes the CPU-side numbers.</li>
+  <li>The AKD column is measured within the chip session against interleaved idle blocks; the GPU and CPU columns come from separate desk runs on the same board, each figure side-on against side-off inside one run. The GPU job ran at the same undisturbed rate in every session.</li>
+  <li>Keeping the CPU job off the driver's two cores was free here only because this load generator is no faster on six threads than on four (57.1 against 60.0 frames/s with the chip idle). A job that scales to six cores would lose from giving up two.</li>
+  <li>One chip session of 400 s, one configuration.</li>
+  <li>Window counts: the AKD column compares 4 busy against 8 idle windows of 2.5 s per load state (2 against 8 for the fast-polling blocks); each desk figure compares 6 side-on against 6 side-off windows.</li>
+  <li>Fast-polling comparison blocks: two windows per condition, descriptive only. Not tested: the driver pinned to one core with the main job on the other five.</li>
+  <li>No chip power or energy was measured.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>The session was preregistered, reviewed and preflighted before the chip run. A separately written recount of the raw run files and of both desk designs reproduced the throughput, timing, exactness, driver-cost and heat numbers above; the GPU-load figures (7.3% and 98.7%) come from our analysis only. Run records, raw files and the recount are kept with the lab's internal audit; public evidence bundles follow.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
