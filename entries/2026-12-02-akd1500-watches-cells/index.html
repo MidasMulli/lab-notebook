@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AKD1500 classified every cell in two time-lapse dishes as the frames arrived, and the host kept a live notebook from its calls; the chip also scored every nucleus of a screening plate · Lab notebook</title>
+<meta name="description" content="On one Jetson Orin Nano, an AKD1500 classified every boxed cell of two time-lapse dishes as the frames arrived, the host kept a notebook from its calls within about 26 ms of each frame, and a 4B LLM decoded on the GPU at its usual rate. Separately, the chip scored all 19,224 nuclei of a held-out Cell Painting plate in 30 s. Every chip output equalled the CPU model's.">
+<meta property="og:title" content="An AKD1500 classified every cell in two time-lapse dishes as the frames arrived, and the host kept a live notebook from its calls; the chip also scored every nucleus of a screening plate">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>An AKD1500 classified every cell in two time-lapse dishes as the frames arrived, and the host kept a live notebook from its calls; the chip also scored every nucleus of a screening plate</h1>
+  <div class="meta">2026-12-02 · <span class="tag">AKD1500</span><span class="tag">cells</span><span class="tag">Jetson</span><span class="tag">LLM</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure><video src="../../assets/2026-12-02-akd1500-watches-cells/live_capture_720p30.mp4" poster="../../assets/2026-12-02-akd1500-watches-cells/card.jpg" controls muted playsinline preload="metadata" aria-label="Live capture of the run: two dishes with each cell boxed in the colour of the chip's call, the notebook filling in, and an LLM decoding below"></video><figcaption>The live view a Mac drew as the Nano's data arrived. Left: untreated cells, every cell boxed. Middle: cells under 500 nM Taxol, only mitotic and dying cells boxed. Box colour is the AKD1500's call (interphase, mitosis, dying); the boxes themselves are expert annotations. Right: the notebook, every number computed by the host from the chip's calls. Bottom: a 4B LLM on the GPU writing general cell-biology text, not about these dishes. Frames are a recorded time-lapse played at 2 per second.</figcaption></figure>
+
+<p class="claim">Limits first: recorded time-lapse frames from a public dataset, cell boxes drawn by experts, one dish per condition, one board. Within that, an AKD1500 on a Jetson Orin Nano classified every boxed cell of two dishes as each frame arrived. The host turned the chip's calls into a notebook entry for every 20 frames, on disk within about 20 ms of each window's last frame. A 4B LLM kept decoding on the same board's GPU at 19.5 tokens/s. Every one of the 9,119 chip outputs equalled the CPU model's. In a separate run the chip scored all 19,224 nuclei of a held-out drug-screening plate in 30 s.</p>
+
+<p>The classifier is small: four convolution layers and three outputs (interphase, mitosis, dying), trained on other time-lapse videos from the same dataset. Each 32x32 crop goes in from the host and three scores come back. The notebook's numbers (the share of cells in mitosis, cells entering mitosis, cells newly called dying) are computed from those calls. We did not let the LLM write them; the reason is below.</p>
+
+<h3>Numbers: the live notebook</h3>
+<table>
+  <tr><th>Measure</th><th>Result</th></tr>
+  <tr><td>Chip outputs checked against the CPU model</td><td>9,119 of 9,119 exact, inline</td></tr>
+  <tr><td>Pace</td><td>253 video frames at one every 500 ms (11 to 60 cells each). Every frame's cells were classified within 26.3 ms of its slot (median 17.6 ms); no frame ran into the next.</td></tr>
+  <tr><td>Notebook</td><td>13 entries written during the run, each on disk 4.7 to 20.3 ms after the window's last chip output. Recomputed afterwards from the chip's raw outputs, all 13 matched character for character.</td></tr>
+  <tr><td>LLM on the GPU during the run (Nemotron 3 Nano 4B, 4-bit)</td><td>19.54 tokens/s. In an earlier session on this board: 19.50 with no vision work, 19.45 beside a heavier AKD1500 lane.</td></tr>
+  <tr><td>Host CPU during the paced part</td><td>chip driver 0.008 of one core; notebook writer 0.005; LLM server 0.031; whole system 0.24</td></tr>
+  <tr><td>Classifier accuracy on held-out videos (CPU model, which the chip reproduces exactly)</td><td>95.5% over 12,500 cells; 92.1% (1,276 of 1,386) on a class-capped sample (600 interphase, 600 mitosis, all 186 dying cells), including 146 of 186 dying cells</td></tr>
+</table>
+
+<figure><img src="../../assets/2026-12-02-akd1500-watches-cells/a549_plate.png" alt="Bar chart: fraction of nuclei called alisertib-like per well, 0.86 to 0.93 at trained doses, 0.81, 0.54 and 0.19 at doses never trained on, 0.15 to 0.17 in control wells"><figcaption>The screening plate. Fraction of nuclei per well that the chip called alisertib-like, from the chip's own outputs. A549 cells, DNA stain, held-out plate. The model never saw the three lowest doses. One well per dose.</figcaption></figure>
+
+<h3>Numbers: the screening plate</h3>
+<table>
+  <tr><th>Measure</th><th>Result</th></tr>
+  <tr><td>Chip outputs checked against the CPU model</td><td>68,413 of 68,413 exact, inline; all 19,224 nuclei on the plate scored (each 3 to 4 times in 30 s)</td></tr>
+  <tr><td>Speed</td><td>2,248 nuclei/s streaming; 1.83 ms median from enqueue to fetch with four nuclei in flight (queue wait and polling included; not one nucleus's compute time); driver 0.14 of one CPU core</td></tr>
+  <tr><td>Classifier (CPU model, held-out plate), control vs alisertib at 1.1 uM and above</td><td>86.8% balanced accuracy. Nucleus size alone gives 73.5%; with neighbouring cells masked out, 83.0%.</td></tr>
+  <tr><td>Per well, called alisertib-like</td><td>10 uM 0.86, 3.3 uM 0.91, 1.1 uM 0.93; not trained on: 0.37 uM 0.81, 0.12 uM 0.54, 0.04 uM 0.19; six control wells 0.15 to 0.17</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>We first had the LLM write the notebook entries from the chip's counts. On the same board, in every prompt version we tried that let it write numbers, a 4B model at temperature 0 put a correct number under the wrong label or dish, in up to 5 of 13 entries (one version was worse). It wrote cumulative counts as new ones and one dish's numbers under the other. The one version we also ran on the CPU failed in the same 5 entries, so this is the model, not the GPU. Forbidding numbers left it little to say, and letting it reason first took 24 to 32 s per entry. So the host writes every number. Before an LLM goes back into an entry, it needs a way to choose what to say without copying digits. One option, which we have not tried, is grammar-constrained slots that the host fills.</p>
+<p>A smaller trap: on our two Akida models, the class is not the largest raw score the chip returns. The last layer's per-class offset and scale must be applied first, as the vendor's predict() does. Skipping that step changed 2% of calls on the plate. It had made our first count of the time-lapse classifier's accuracy 92.7% instead of 92.1%.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Recorded frames, not a live microscope; host cropping from expert-drawn boxes, so no cell detection on the chip. In the Taxol dish only mitotic and dying cells are boxed, so it reports counts, not shares. One dish per condition.</li>
+  <li>The notebook's content equals what the CPU model gives from the same frames; the run shows the live pipeline and its timing, not new content. The LLM lane writes general text and is not part of the notebook.</li>
+  <li>The plate: one training plate, one seed, one held-out plate, one well per dose. The drug wells sit in one row and the controls in other columns, so plate position is not separated from dose. The lowest dose (0.19) is not shown to differ from the highest control well (0.17). Segmentation drops very large nuclei and can merge touching ones.</li>
+  <li>The 0.24 cores and 19.54 tokens/s are one session each. No chip power or energy was measured. Not a biological claim.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Both chip runs were preregistered, reviewed and preflighted before the chip ran. A separately written recount of the raw run files reproduced every chip-run number above. The desk figures (95.5%, 86.8%, 73.5%, 83.0%), the LLM's rate and CPU, and the LLM-notes findings are our own measurements, not recounted. Run records, raw files and the recounts are kept with the lab's internal audit; public evidence bundles follow.</li>
+  <li>Data: ALFI time-lapse dataset (Antonelli et al., Scientific Data 2023), CC0. LINCS Cell Painting dataset (cpg0004, Cell Painting Gallery), CC0; plates SQ00015208 (training) and SQ00015041 (held out), DNA channel.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
