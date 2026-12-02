@@ -20,6 +20,19 @@
 
 <p class="claim">Limits first: one board, one network, synthetic main jobs, and our own host driver, which runs at real-time priority on two CPU cores. Within that, running the vision network on the AKD1500 at 155 frames/s left a GPU-bound job unchanged while the chip held its own timing under every host load; the same network on the GPU cost that job 13.8%. The cost moved to the CPU: the driver used 0.26 to 0.40 of one core, a CPU job kept off the driver's two cores showed no resolvable change, and a CPU job using all six cores lost 22 to 26%.</p>
 
+<div class="update" id="update-2026-12-01">
+<h3>Update, later on 2026-12-01: a lighter driver</h3>
+<p>We changed our driver so the card reads each input frame from host memory itself instead of the CPU writing it across. At the same 154.8 frames/s, the driver's total cost on the host fell from about 0.4 to about 0.09 of one CPU core. Every chip output was checked and exact in all three follow-up sessions. The time from starting to write a frame to getting its result back did not change (about 26 ms); about 2 ms moved from the host's side to the card's side.</p>
+<p>Two of those sessions ran a CPU job spread over all six cores throughout:</p>
+<ul>
+  <li>With the old driver the six-core job lost 27 to 32% per 30 s block, in line with the 22 to 26% above and somewhat larger.</li>
+  <li>With the new driver it typically lost 0 to 2%: three blocks lost 1.5 to 2.1%, and one block in the other session showed no change (+0.1%). The job also has slow spells in which it runs 20 to 25% slower for seconds to tens of seconds. They happen with the driver idle too; the two new-driver blocks that contained one lost 7.2% (a 9 s spell) and 17.7% (a 25 s spell). Their cause was not identified.</li>
+  <li>A test written before the last session, to tell whether the new driver's cost is under 3%, could not decide: the job's own idle blocks varied by up to 3.6%. So "no cost" is not claimed.</li>
+  <li>Running the driver at normal priority instead of real time made both sides worse. With the old driver the six-core job lost about 35%, the chip fell 0.7% short of its frame rate, and the longest gap between its results grew from about 8 ms to 12 to 15 ms. Real-time priority, suggested below as a possible cause of the 22 to 26%, was not it: the loss went away when the driver stopped copying frames across, not when its priority was lowered.</li>
+</ul>
+<p>Same limits as the rest of this entry: one board, one network, one synthetic six-core load generator; the sessions ran 4.5 to 7 minutes each. One earlier attempt, using a different way of reading results back, failed on its first result: the value read was wrong and the system blocked the transfer. That path is not used, and its cause is not known. The new driver still copies each frame once and polls for results, so 0.09 of a core is not a floor. A separately written recount of the raw run files reproduced these numbers.</p>
+</div>
+
 <p>Earlier today we measured that this network runs faster on the Nano's own CPU and GPU than on the chip, so speed is not the case for the AKD1500 here. The question for this session was the one that matters for a small edge box doing several things at once: how much work can be pushed to the chip without slowing the CPU and GPU work around it.</p>
 
 <h3>Numbers</h3>

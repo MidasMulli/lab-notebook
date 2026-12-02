@@ -20,6 +20,11 @@
 
 <p class="claim">Limits first: one board, one 4B LLM, one vision network on recorded game frames, one 400 s session, and our own driver at real-time priority on two CPU cores with the LLM kept on the other four. Within that, the case for running the AKD1500 alongside the GPU is concurrency, not speed: with the vision network on the chip at 155 frames/s, the LLM's decode speed fell about 0.3%, a few tenths of a percent at most and about one twentieth of the 6.7% it lost with the same network on the GPU. The chip's cost moved to the CPU: its driver used 0.4 of one core.</p>
 
+<div class="update">
+<h3>Update, later on 2026-12-01</h3>
+<p>A later change to our driver cut the AKD1500 driver's cost on the host from about 0.4 to about 0.09 of one CPU core at the same frame rate, with every output exact. What that does for a CPU job using all six cores is in the <a href="../2026-12-01-akd1500-concurrency-gpu-stays-whole/#update-2026-12-01">concurrency entry's update</a>. This run used the earlier driver; its numbers stand as measured.</p>
+</div>
+
 <p>Earlier today we measured that this network runs faster on the Nano's own GPU than on the chip, and that the chip leaves a busy GPU job untouched. This session asks the practical version of that question: a local LLM answering on the GPU, with a vision network running beside it. All three placements were compared inside one run, in ten 40 s blocks, with the LLM decoding throughout.</p>
 
 <h3>Numbers</h3>
@@ -31,7 +36,7 @@
   <tr><td>Vision on the AKD1500 at 155 frames/s</td><td>19.45 tokens/s, -0.3% (block means 19.41 to 19.50; 30 windows). Against its neighbouring vision-off blocks each AKD block is 0.0 to 0.4% low, and the run drifted by about this much as the board warmed.</td></tr>
   <tr><td>Vision on the GPU at 155 frames/s, TensorRT fp32, batches of 4</td><td>18.19 tokens/s, -6.7% (block means 18.15 to 18.23; 30 windows; every GPU block below every vision-off block). The same setup at the desk: -6.6%.</td></tr>
   <tr><td>Desk, same board, no chip</td><td>vision on the GPU one frame at a time: -14.1%; on the CPU (2 threads, cores the LLM does not use, 38.4 frames/s): -8.7%</td></tr>
-  <tr><td>Conditions</td><td>CPU block means 1,715 to 1,728 MHz and GPU block means 1,016 to 1,017 MHz, in every block; a board hot-surface flag was set for blocks 3 to 9, across all three placements, with no clock change</td></tr>
+  <tr><td>Conditions</td><td>CPU block means 1,715 to 1,728 MHz and GPU block means 1,016 to 1,017 MHz, in every block; a board hot-surface flag toggled late in block 3 and stayed set from block 4 to the end of the run, across all three placements, with no clock change (corrected 2026-12-01: an earlier version said blocks 3 to 9, reading the kernel log's clock, which runs about 30 s behind the run's clock, as run time)</td></tr>
 </table>
 
 <h3>The part worth knowing</h3>

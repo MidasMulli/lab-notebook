@@ -23,7 +23,7 @@
   <div>
     <div class="date">2026-12-01</div>
     <h2><a href="entries/2026-12-01-akd1500-llm-concurrency/">Concurrency: with a vision network on the AKD1500, a 4B LLM on the Jetson GPU lost about 0.3% decode speed; on the GPU, 6.7%</a></h2>
-    <p>One run, three placements of the same vision network at 155 frames/s beside a decoding LLM. On the AKD1500 the LLM lost a few tenths of a percent at most; on the GPU in its best setup tested, 6.7%. The chip's driver used 0.4 of one CPU core. One board, one 4B model, recorded game frames.</p>
+    <p>One run, three placements of the same vision network at 155 frames/s beside a decoding LLM. On the AKD1500 the LLM lost a few tenths of a percent at most; on the GPU in its best setup tested, 6.7%. The chip's driver used 0.4 of one CPU core (a later driver change cut it to about 0.09). One board, one 4B model, recorded game frames.</p>
     <span class="tag">AKD1500</span><span class="tag">concurrency</span><span class="tag">Jetson</span><span class="tag">LLM</span>
   </div>
 </article>
@@ -33,7 +33,7 @@
   <div>
     <div class="date">2026-12-01</div>
     <h2><a href="entries/2026-12-01-akd1500-concurrency-gpu-stays-whole/">A vision network on the AKD1500 left a busy Jetson GPU job at full speed; the same network on the GPU cost it 13.8%</a></h2>
-    <p>Same network, matched rates, on the chip, the GPU or the CPU beside a GPU-bound job. On the AKD1500 the GPU job lost nothing and the chip held its timing. The cost moved to the CPU: 0.26 to 0.40 of one core, and a CPU job using all six cores lost 22 to 26%. Synthetic main jobs, one board, our own driver.</p>
+    <p>Same network, matched rates, on the chip, the GPU or the CPU beside a GPU-bound job. On the AKD1500 the GPU job lost nothing and the chip held its timing. The cost moved to the CPU: 0.26 to 0.40 of one core, and a CPU job using all six cores lost 22 to 26%. Updated: a driver change cut the driver to about 0.09 of a core; the six-core job now typically loses 0 to 2%, with slow spells that also happen with the driver idle. Synthetic main jobs, one board, our own driver.</p>
     <span class="tag">AKD1500</span><span class="tag">concurrency</span><span class="tag">Jetson</span>
   </div>
 </article>

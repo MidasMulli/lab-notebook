@@ -33,6 +33,8 @@ th { color: var(--muted); font-weight: 600; font-family: var(--mono); font-size:
 td.num, th.num { text-align: right; font-family: var(--mono); }
 .limits { background: #17130a; border: 1px solid #4a3b12; border-radius: 8px; padding: 6px 18px; }
 .limits h3 { color: var(--amber); }
+.update { background: #0b1820; border: 1px solid #155e75; border-radius: 8px; padding: 6px 18px; margin: 18px 0; }
+.update h3 { color: var(--cyan); }
 ul { padding-left: 22px; }
 li { margin: 4px 0; }
 code { font-family: var(--mono); font-size: 14px; background: #0e151d; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
