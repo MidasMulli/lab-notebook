@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AKD1500 flew a simulated drone through 10 unseen cluttered courses in a closed loop: 8 flown end to end on the first version, 9 on the second, every chip output exact · Lab notebook</title>
+<meta name="description" content="On a Jetson Orin Nano, an AKD1500 scored 9 steering moves 15 times a second from a small depth image and the drone took the top one. Ten courses it never trained on, with thin cables, poles and narrow slots: 8 completed on 12-04 and 9 on 12-05 after a change to the input layout. Every chip output matched a software copy of the network. Simulated world and camera, trained off the chip.">
+<meta property="og:title" content="An AKD1500 flew a simulated drone through 10 unseen cluttered courses in a closed loop: 8 flown end to end on the first version, 9 on the second, every chip output exact">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>An AKD1500 flew a simulated drone through 10 unseen cluttered courses in a closed loop: 8 flown end to end on the first version, 9 on the second, every chip output exact</h1>
+  <div class="meta">2026-12-05 · <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">closed loop</span><span class="tag">Jetson</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure><video src="../../assets/2026-12-05-akd1500-flies-a-simulated-drone/live_capture_720p30.mp4" poster="../../assets/2026-12-05-akd1500-flies-a-simulated-drone/card.jpg" controls muted playsinline preload="metadata" aria-label="Live capture of the 12-05 run: the simulated depth camera, the two small views the chip receives, its nine steering scores, and top and side views of the aisle"></video><figcaption>The live view drawn beside the 12-05 run, courses 1 to 3. Left: the simulated depth camera. Middle: what the chip receives, a 32 x 24 depth view and a wide view of the same frame, plus the drone's own speed. Right: the chip's nine steering scores, green is the pick. Bottom: top and side views of the aisle, drawn from the chip's moves as they happen.</figcaption></figure>
+
+<p class="claim">Limits first: the world and its depth camera are simulated, the network was trained off the chip, and learning was off. Within that, an AKD1500 on a Jetson Orin Nano flew a simulated drone in a closed loop. Fifteen times a second the host rendered the drone's depth camera and sent the chip a small encoded view; the chip scored nine steering moves; the drone took the top one. On 10 courses the network never trained on (thin cables, poles and narrow slots in a 6 m x 4 m aisle, 120 m each), the first version completed 8 and the second completed 9. Every chip output equalled the software copy's, step by step.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Measure</th><th>First version (12-04)</th><th>Second version (12-05)</th></tr>
+  <tr><td>Courses completed, of the same 10 unseen courses</td><td>8 of 10</td><td>9 of 10</td></tr>
+  <tr><td>Collisions</td><td>two, both with a slot wall</td><td>one, with a slot wall at 56.6 m</td></tr>
+  <tr><td>Chip outputs checked against the software copy</td><td>5,006 of 5,006 exact</td><td>5,683 of 5,683 exact</td></tr>
+  <tr><td>Timing at 15 steps per second</td><td>0 late steps; worst step 10.1 ms</td><td>0 late steps; worst step 10.9 ms</td></tr>
+  <tr><td>The same frozen network in software, 100 courses</td><td>0.82 completed</td><td>0.86 completed</td></tr>
+  <tr><td>Reference policies on these 10 courses (simulation)</td><td colspan="2">no steering 0 of 10; the oracle expert 10 of 10</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>The fix that made flying possible was the camera feed, not the chip. On a software copy, our earlier feed (the frame squashed and averaged to 32 x 32) got pilots through 26 to 35% of courses. With the same number of pixels, the aspect ratio kept and the nearest depth taken per block, pilots completed 68 to 82%: thin cables survive the reduction. That feed is what the chip flew from on 12-04.</p>
+<p>The second version changed how the camera and the drone's own speed are fed in. We tested that first in software on 200 fresh courses with fresh training seeds: 0.81 completed against 0.68 for the first layout (across the three training seeds, 0.685 to 0.870 against 0.520 to 0.770). Most of that gain came from how speed is packed in. The added wide view's own share was small and its interval includes zero (+0.027, from -0.015 to +0.068). So 9 against 8 on 10 courses is consistent with the software result, and it is not evidence by itself.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Simulated world, simulated depth camera, simulated drone. No real aircraft or sensor. Flying from a colour camera instead of depth is open.</li>
+  <li>The network was trained off the chip and ran with learning off. The host renders the camera, encodes the views, takes the top score and moves the drone; the chip computes the nine scores.</li>
+  <li>Ten courses is a small sample. The software rates above (0.82, 0.86, 0.81 against 0.68) are the better guide to how often it completes a course.</li>
+  <li>No advantage over a CPU is shown. No power or energy was measured.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Both chip runs were preregistered, reviewed and preflighted before the chip ran, each as a single attempt. A separately written recount re-flew all 10 courses from the chip's raw outputs and reproduced every decision, position and outcome. The software rates are our own measurements. Run records, raw files and the recounts are kept with the lab's internal audit; public evidence bundles follow.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
