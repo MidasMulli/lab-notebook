@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AKD1500 kept a crosswind correction in its own learning memory while flying a simulated drone: 6 of 10 courses against 0 of 10 with the memory never written · Lab notebook</title>
+<meta name="description" content="The colour-camera pilot that flew on the chip on 12-06 met a 0.4 m/s crosswind it never trained on. Every step the AKD1500 ran the pilot, then its learning bank; when the drone drifted, the host picked a memory to switch and the chip's own learning rule made the edit, and the correction that flew was read back from the chip. 6 of 10 courses completed, against 0 of 10 with the same pilot and memory and nothing ever written. Every output exact. Simulated world, frames rendered ahead and checked every step.">
+<meta property="og:title" content="An AKD1500 kept a crosswind correction in its own learning memory while flying a simulated drone: 6 of 10 courses against 0 of 10 with the memory never written">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>An AKD1500 kept a crosswind correction in its own learning memory while flying a simulated drone: 6 of 10 courses against 0 of 10 with the memory never written</h1>
+  <div class="meta">2026-12-07 · <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">on-chip memory</span><span class="tag">Jetson</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure><video src="../../assets/2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/live_capture_720p30.mp4" poster="../../assets/2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/card.jpg" controls muted playsinline preload="metadata" aria-label="Live capture: the colour camera, what the chip receives, its nine steering scores, the aisle from above, and the chip's memory panel; first a flight with the memory, then the control drifting into a wall"></video><figcaption>The live view drawn beside the run. First the learning arm's first course: in the first second the memory panel fills (green: switched on; dark red: switched off; cyan: the memory in use this step; amber outline: this step's edit), then the flight completes 120 m. Then the control arm: the same pilot and memory, nothing ever written, drifting into the slot walls. The bottom panel is drawn from the memory the host read back from the chip after every step.</figcaption></figure>
+
+<p class="claim">Limits first: the world, the camera, the drone and the wind are simulated, the camera frames were rendered ahead of time and checked against the drone's state every step, and the host works out which memory to change. Within that, an AKD1500 on a Jetson Orin Nano flew the colour-camera pilot from 12-06 through a 0.4 m/s crosswind it never trained on. Fifteen times a second the chip ran the frozen pilot, then a small learning bank; the correction that flew was read from the chip's own outputs, and when the drone drifted the host named which memory to switch on or off and the chip's learning rule made the edit. On the same 10 courses as the earlier flights, 6 were completed. With the same pilot and memory in the loop and nothing ever written, 0 were. Every chip output and every memory read equalled the forecast.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Measure</th><th>Memory in use</th><th>Memory never written (control)</th></tr>
+  <tr><td>Courses completed, of the same 10 courses</td><td>6 of 10</td><td>0 of 10</td></tr>
+  <tr><td>The same arms in software, 100 courses</td><td>0.75 completed</td><td>0.09 completed</td></tr>
+  <tr><td>Memory edits made by the chip's rule</td><td>146 switched on, 116 switched off</td><td>none</td></tr>
+  <tr><td>Chip outputs and memory reads checked against the forecast</td><td>4,574 steps, 4,836 memory jobs, all exact</td><td>2,053 steps, 2,053 memory jobs, all exact</td></tr>
+  <tr><td>Timing at 15 steps per second (two program loads per step)</td><td colspan="2">0 late steps in 6,627; step time median 32.8 ms, worst 48.3 ms, of a 66.7 ms budget</td></tr>
+  <tr><td>Reference</td><td colspan="2">the same pilot with no wind completed 8 of these 10 (12-06); no steering 0 of 10</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>The chip holds both programs only one at a time: the pilot and the learning bank compile onto the same processing units. So every step the host loads the pilot, runs it, loads the bank, writes back the memory it read from the chip at the end of the previous step, runs the bank and reads the memory out again. We timed that first in a separate probe: 150 swaps, every output and memory read exact, at most 30.5 ms per swap. That is what made a 15-per-second loop possible.</p>
+<p>The memory is 60 on/off records. Each is one size of a correction (0.35 to 5.6 m/s) for one steering column or row and one direction, and a learned record adds its size whenever the pilot picks a move in its column (or row, for the up/down records). The host measures the drift after each step and searches from the largest size down: switch a size on, and if the next step shows it overshot, switch it off and try the next smaller one. In the crosswind each column settles at -0.35 m/s against the 0.4 m/s wind, within the smallest size, after about six uses of that column; the pilot's most-used column settles in the first second or two of a flight. The overshoot is visible in the video's first seconds.</p>
+<p>Before the chip run, the same design passed in software: on 200 fresh courses the chip-shaped memory recovered the crosswind from 0.105 to 0.800 and a one-sided weak motor from 0.210 to 0.800, matching a plain software learner with the same keys within the resolution of 200 courses, with every edit made by an exact model of the chip's learning rule.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Simulated world, camera, drone and wind. No real aircraft.</li>
+  <li>The host works out the correction (which memory to switch, from the measured drift); the chip's learning rule decides and makes each edit, stores the correction and recalls it every step. This is a stored correction, not the chip learning to fly.</li>
+  <li>The memory is keyed by the move's steering column and row, not per move; a change tied to a single move cannot be represented. The drift measurement in simulation has no noise, and the crosswind is a change the correction can cancel exactly.</li>
+  <li>Camera frames were rendered ahead of time on a Mac GPU, not inside the loop; before every step the Nano checked, bit for bit, that the drone was where the chip's own earlier decisions and recalled corrections had put it.</li>
+  <li>Ten courses is a small sample; the software rates (0.75 against 0.09 on 100 courses) are the better guide. No advantage over a CPU or GPU is shown. No power was measured.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>The probe and the chip run were each preregistered, reviewed and preflighted before the chip ran, as single attempts. A separately written recount re-flew both arms from the chip's raw outputs with its own code and found no mismatch, and checked every memory edit against the chip's own memory reads. The software rates are our own measurements. Run records, raw files and the recounts are kept with the lab's internal audit; public evidence bundles follow.</li>
+  <li>The pilot's first chip flight: <a href="../2026-12-06-akd1500-flies-from-a-colour-camera/">An AKD1500 flew a simulated drone from a colour camera</a>.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
