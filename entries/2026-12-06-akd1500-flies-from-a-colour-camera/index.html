@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AKD1500 flew a simulated drone from a colour camera, with no depth input: 8 of the same 10 unseen courses, every chip output exact · Lab notebook</title>
+<meta name="description" content="On a Jetson Orin Nano, an AKD1500 scored 9 steering moves 15 times a second from two colour camera frames and the drone's own speed, and the host took the top one. Depth was a training-only task, removed before the chip. On the same 10 unseen courses as our depth-camera runs it completed 8. Every one of 5,037 chip outputs matched a software copy of the network. Simulated world and camera, frames rendered ahead and checked each step, trained off the chip.">
+<meta property="og:title" content="An AKD1500 flew a simulated drone from a colour camera, with no depth input: 8 of the same 10 unseen courses, every chip output exact">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>An AKD1500 flew a simulated drone from a colour camera, with no depth input: 8 of the same 10 unseen courses, every chip output exact</h1>
+  <div class="meta">2026-12-06 · <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">colour camera</span><span class="tag">Jetson</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure><video src="../../assets/2026-12-06-akd1500-flies-from-a-colour-camera/live_capture_720p30.mp4" poster="../../assets/2026-12-06-akd1500-flies-from-a-colour-camera/card.jpg" controls muted playsinline preload="metadata" aria-label="Live capture of the 12-06 run: the colour camera, the three small views the chip receives, its nine steering scores, and top and side views of the aisle"></video><figcaption>The live view drawn beside the 12-06 run, courses 1 to 3; course 3 ends on a slot wall at 10.2 m. Left: the colour camera, rendered ahead of time. Middle: what the chip receives, a 64 x 48 view with brightness, contrast and a motion channel (how brightness changed over the last 3 steps), with the drone's own speed in its edge strips. Right: the chip's nine steering scores, green is the pick. Bottom: top and side views of the aisle, drawn from the chip's moves as they happen.</figcaption></figure>
+
+<p class="claim">Limits first: the world, its colour camera and the drone are simulated, the network was trained off the chip and ran with learning off, and the camera frames were rendered ahead of time. Within that, an AKD1500 on a Jetson Orin Nano steered a simulated drone from a colour camera and its own speed, with no depth input. Fifteen times a second the host checked that the drone was exactly where the chip's own earlier moves had put it, then sent the chip the frame rendered for that position; the chip scored nine steering moves; the host took the top one and moved the drone. On the same 10 unseen courses as our depth-camera runs, it completed 8. Every one of 5,037 chip outputs equalled the software copy's.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Measure</th><th>Colour camera (12-06)</th><th>Depth camera, second version (12-05)</th></tr>
+  <tr><td>What the chip receives</td><td>two colour frames (now and 3 steps back) as brightness, contrast and motion, plus own speed</td><td>a 32 x 24 depth view and a wide view of the same frame, plus own speed</td></tr>
+  <tr><td>Courses completed, of the same 10 unseen courses</td><td>8 of 10</td><td>9 of 10 (first version, 12-04: 8 of 10)</td></tr>
+  <tr><td>Collisions</td><td>a slot wall at 10.2 m on course 3; a pole at 37.2 m on course 10</td><td>one, with a slot wall at 56.6 m</td></tr>
+  <tr><td>Chip outputs checked against the software copy</td><td>5,037 of 5,037 exact</td><td>5,683 of 5,683 exact</td></tr>
+  <tr><td>Position check before each step</td><td>5,037 of 5,037 passed</td><td>not used (depth camera rendered on the Nano inside the loop)</td></tr>
+  <tr><td>Timing at 15 steps per second</td><td>0 late steps; worst step 3.3 ms; worst chip job 3.1 ms</td><td>0 late steps; worst step 10.9 ms; worst chip job 0.61 ms</td></tr>
+  <tr><td>The same frozen network in software, 100 courses</td><td>0.82 completed</td><td>0.86 completed (12-04: 0.82)</td></tr>
+  <tr><td>Reference policies on these 10 courses (simulation)</td><td colspan="2">no steering 0 of 10; the oracle expert 10 of 10</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>Depth was taught, not given. In training the network had a second output that had to predict a depth map from the colour image. That output is removed before the chip, so the chip never sees depth. In software, on two fresh sets of 200 courses with three training seeds each, a chip-sized network with two frames and the depth task beat a plain one-frame network: 0.640 against 0.503, then 0.657 against 0.545, every seed ahead on both sets. On its own, neither the second frame nor the depth task showed a gain. Those software pilots stayed under the 0.70 we had set as a bar.</p>
+<p>The network that flew went through one more stage. The first chip version, a straight conversion of the trained network to the chip's low-bit arithmetic, completed 0.60 of the 100 courses in software and 4 of these 10 in its forecast; we kept that forecast on record and did not fly it. That forecast was one of the reasons we added the stage. The version that flew was then picked on separate development courses; these 100 courses were not used to train or pick it. For the seed that flew, the conversion itself cost nothing measurable (0.64 converted against 0.60 for the original network on 50 development courses); on another seed it cost 0.16. What raised it to 0.82 was further training with the chip's arithmetic in the loop: the converted network flew new training courses and learned from an expert's corrections. This run cannot split that gain into the chip-aware part and the extra training.</p>
+<p>Course 3 ends on the same slot wall, at the same 10.2 m, that stopped the first depth-camera version on 12-04.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Simulated world, simulated colour camera, simulated drone. No real aircraft or camera.</li>
+  <li>The camera frames were rendered ahead of time on a Mac GPU, not inside the loop. Before every step the Nano checked, bit for bit, that the drone's state computed from the chip's earlier decisions equalled the state the frame was rendered for; any mismatch would have stopped the run. The 12-04 and 12-05 runs rendered their depth camera on the Nano inside the loop; this one did not.</li>
+  <li>The network was trained off the chip and ran with learning off. The host checks the state, sends the frame, takes the top score and moves the drone; the chip computes the nine scores.</li>
+  <li>Ten courses is a small sample, and 8 of 10 is the outcome of these courses, not a rate. The software rate (0.82 of 100 courses) is the better guide.</li>
+  <li>No advantage over a CPU or GPU is shown. No power or energy was measured.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>The chip run was preregistered, reviewed and preflighted before the chip ran, as a single attempt. A separately written recount re-flew all 10 courses from the chip's raw outputs and reproduced every decision, position check, position and outcome. The software rates are our own measurements. Run records, raw files and the recount are kept with the lab's internal audit; public evidence bundles follow.</li>
+  <li>The depth-camera runs: <a href="../2026-12-05-akd1500-flies-a-simulated-drone/">An AKD1500 flew a simulated drone through 10 unseen cluttered courses in a closed loop</a>.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
