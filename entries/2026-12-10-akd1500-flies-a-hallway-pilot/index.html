@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AKD1500 flew a 45-command hallway pilot in a simulated PX4 loop: all 13,928 outputs exact, 3 of 30 courses completed by a pilot quantised to 4 bits · Lab notebook</title>
+<meta name="description" content="Every 15 Hz step of each course run, frames from a PX4 software-in-the-loop hallway went over a 1 GbE cable to a Jetson Orin Nano, and the AKD1500 returned the pilot's 45 scores. On 30 fresh courses every chip output equalled the Akida software forward of the same program; 3 courses were completed with all 5 turns, 1 by the same pilot in software. The quantised pilot completes few courses, and the entry shows why.">
+<meta property="og:title" content="An AKD1500 flew a 45-command hallway pilot in a simulated PX4 loop: all 13,928 outputs exact, 3 of 30 courses completed by a pilot quantised to 4 bits">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-10-akd1500-flies-a-hallway-pilot/card.jpg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>An AKD1500 flew a 45-command hallway pilot in a simulated PX4 loop: all 13,928 outputs exact, 3 of 30 courses completed by a pilot quantised to 4 bits</h1>
+  <div class="meta">2026-12-10 · <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">PX4</span><span class="tag">Jetson</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure><video src="../../assets/2026-12-10-akd1500-flies-a-hallway-pilot/flight_720p60.mp4" poster="../../assets/2026-12-10-akd1500-flies-a-hallway-pilot/card.jpg" controls muted playsinline preload="metadata" aria-label="One selected chip flight: a photoreal replay of the logged flight, paused once for an orbit around the drone; beside it a live screen capture of the chip's input and output; below, a drone's-eye render and the simulated depth camera's image"></video><figcaption>One of the three completed chip flights, chosen by a rule filed before the run (most turns passed, then the lowest roll). Right: a live screen capture recorded during the run, showing the 24x32x3 frame the chip received each step, its 45 scores and the command chosen, with the run's clock. Top left: a photoreal replay of the logged flight, paused once for an orbit around the drone. Bottom: a drone's-eye render and the image the simulated depth camera captured each step. The chip only ever sees the small 24x32 frame; the photoreal views are renders of the logged trajectory, and rotor motion is derived from it.</figcaption></figure>
+
+<p class="claim">Limits first: the world, the drone and the camera are simulated, and the pilot is a network quantised to 4-bit weights that completes few courses. Within that, an AKD1500 on a Jetson Orin Nano made every in-course steering decision, after a fixed host controller handled takeoff and the run-up, for a PX4 software-in-the-loop quadcopter flying hallways with turns and obstacles. Fifteen times a second, a second machine rendered the drone's view, sent the 24x32x3 frame over a 1 GbE cable, and the chip returned the pilot's 45 scores (5 sideways levels, 3 vertical, 3 yaw). On 30 courses never flown before, every one of the 13,928 chip outputs equalled the Akida software forward of the same program on the bytes the chip received. The chip-flown pilot completed 3 of the 30 courses with all 5 turns; the same pilot in software, on the same courses right after, completed 1.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Measure</th><th>Chip</th><th>Software (same program, same courses)</th></tr>
+  <tr><td>Courses completed, of 30 fresh courses</td><td>3 of 30</td><td>1 of 30</td></tr>
+  <tr><td>Outputs checked</td><td>13,928 steps: bytes received equal bytes sent, and a fresh software forward equals every chip output</td><td>10,043 steps, all exact</td></tr>
+  <tr><td>Turns passed, of turns reached</td><td>53 of 58</td><td>41 of 45</td></tr>
+  <tr><td>Timing per step</td><td>chip compute 0.63 ms median, 0.67 ms worst; round trip over the cable 1.39 ms median</td><td>software server round trip 2.27 ms median</td></tr>
+  <tr><td>Roll (side-to-side rocking), RMS</td><td>6.9 degrees</td><td>6.9 degrees</td></tr>
+  <tr><td>Reference</td><td colspan="2">On 100 other test courses the quantised pilot completed 6 in software; its full-precision version completed 41 on the same 100.</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>The low completion is the pilot, not the chip: the arithmetic matched the software forward on every step. Quantising this pilot cost far more than it did for the earlier 9-command pilot, which flew as well quantised as at full precision (22 of 40 on the chip against 0.44 for its full-precision version). The difference is how this pilot steers. Its teacher moves at most one sideways level per step, to stop the rocking seen in earlier videos, and the pilot learned that by reading its own previous command as an input. Shifting only that input by one level changes 62% of the full-precision pilot's decisions and 76% of the quantised one's. So each one-level rounding error becomes the next step's input and the errors chain into drift on the straights; most crashes were into walls and boxes between turns, not in the turns.</p>
+<p>The fix is being worked on now with the chip's spare capacity: networks up to three times wider (they still run in one pass from the chip's on-board memory), training on all the flights collected so far, and noise on the previous-command input. Offline, a twice-as-wide network trained on all the flights so far with noise on that input, once quantised, changes 36% of its decisions when that input shifts by one level, against 76% for the pilot that flew here (same test frames). Closed-loop flight tests of those candidates are running.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Simulated world, drone and depth camera (PX4 software-in-the-loop). No real aircraft.</li>
+  <li>The chip computes every in-course decision; the host machines run PX4, fly the takeoff and run-up with a fixed controller, render the frames, carry them over the cable and apply a fixed decision rule to the chip's 45 scores (the argmax after the program's output scaling).</li>
+  <li>30 courses is a small sample, and completion differences between chip and software are descriptive: the outputs were identical, and the simulation is chaotic, so repeat flights of one course often end differently.</li>
+  <li>The airframe is tilt-capped at 12 degrees, which does most of the levelling; the pilot's vertical commands still switch often, so the drone bobs.</li>
+  <li>The software arm reproduces the Akida arithmetic on the Jetson's CPU; it is not a speed comparison against an optimised CPU network, and none is claimed. No power was measured.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>The chip run was preregistered, independently reviewed and preflighted, and run as a single attempt on the operator's go. A separately written recount, with its own software forward, agreed on every row. Run records, raw files and the recount are kept with the lab's internal audit; public evidence bundles follow.</li>
+  <li>Research index row: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/RESEARCH_INDEX.md">akd1500-lab/docs/RESEARCH_INDEX.md</a> (A1 hallway pilot with the chip in the loop).</li>
+  <li>The X post: <a href="https://x.com/NickLo641579/status/2131105766232948841">x.com/NickLo641579/status/2131105766232948841</a>.</li>
+  <li>Earlier drone entries: <a href="../2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/">the crosswind memory</a> and <a href="../2026-12-06-akd1500-flies-from-a-colour-camera/">the colour-camera pilot</a>.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
