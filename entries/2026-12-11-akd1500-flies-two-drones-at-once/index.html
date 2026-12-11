@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One AKD1500 flew two drones in the same hallway at once: all 32,545 outputs exact, no dropped ticks, the chip busy about 4% of each tick · Lab notebook</title>
+<meta name="description" content="Two PX4 software-in-the-loop quadcopters flew toward each other in one hallway, and a single AKD1500 on a Jetson Orin Nano made every in-course steering decision for both, 15 times a second each, over one connection. On 20 fresh courses all 32,545 chip outputs equalled the software forward of the same program, no tick was dropped for either drone, and both drones completed the course on 6 of 20. The pilot was never trained with another drone around.">
+<meta property="og:title" content="One AKD1500 flew two drones in the same hallway at once: all 32,545 outputs exact, no dropped ticks, the chip busy about 4% of each tick">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-11-akd1500-flies-two-drones-at-once/card.jpg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>One AKD1500 flew two drones in the same hallway at once: all 32,545 outputs exact, no dropped ticks, the chip busy about 4% of each tick</h1>
+  <div class="meta">2026-12-11 · <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">PX4</span><span class="tag">Jetson</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure><video src="../../assets/2026-12-11-akd1500-flies-two-drones-at-once/two_drones_720p60.mp4" poster="../../assets/2026-12-11-akd1500-flies-two-drones-at-once/card.jpg" controls muted playsinline preload="metadata" aria-label="Two drones passing in a hallway, seen from behind each one; between them a chip-use readout; across the middle the chip's timing log; below, a live capture of one drone's chip traffic, the other drone's recorded chip input and command, and a course map"></video><figcaption>One course out of 20, chosen because both drones completed it and passed cleanly (closest pass 1.41 m). Top: renders of the logged flight from behind each drone, cyan for drone A and amber for drone B; rotor motion is derived from the trajectory. Centre column: how much of the chip is in use, 4 of its 32 neural units (a count, not the placement) and the share of each tick the chip spent busy. Middle strip: the chip's own timing log from the Jetson, every request: a frame arrives, the chip computes, the command goes out, drone A then drone B in each tick. Bottom left: a live screen capture recorded during the run (drone A's input frame and command). Bottom right: drone B's input frame and command for the same tick, drawn from the recorded run because the live panel streamed only drone A. The video runs on simulation time; the live crops change once per decision, as they did during the run.</figcaption></figure>
+
+<p class="claim">Limits first: the world, the drones and the depth cameras are simulated, the pilot was never trained with another drone around, and the drones do not communicate; each one sees the other only as a drone-sized box in its depth image. Within that, one AKD1500 on a Jetson Orin Nano made every in-course steering decision for two PX4 software-in-the-loop quadcopters flying toward each other in the same hallway. Each tick a second machine rendered both drones' views and sent the two 24x32x3 frames over one 1 GbE connection, drone A then drone B, and the chip returned each drone's 45 scores. On 20 courses never flown before, every one of the 32,545 chip outputs equalled the Akida software forward of the same program on the bytes the chip received, no tick was dropped for either drone, and both drones completed the course on 6 of 20.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Measure</th><th>Chip</th><th>Software (same program, same courses)</th></tr>
+  <tr><td>Both drones completed, of 20 fresh courses</td><td>6 of 20 (drone A 8, drone B 9)</td><td>3 of 20 (drone A 6, drone B 8)</td></tr>
+  <tr><td>Outputs checked</td><td>32,545 requests (A 16,591, B 15,954): bytes received equal bytes sent, and a fresh software forward equals every chip output</td><td>28,514 requests, all exact</td></tr>
+  <tr><td>Dropped ticks per drone (a simulation-time gap over 100 ms)</td><td>0 and 0</td><td>0 and 0</td></tr>
+  <tr><td>Round trip per decision over the cable</td><td>2.40 ms median, 3.14 ms 99th percentile</td><td>software server 3.69 ms median, 4.41 ms 99th percentile</td></tr>
+  <tr><td>Chip time per decision (write to fetch on the Jetson)</td><td>1.67 ms median, 1.78 ms 99th percentile</td><td></td></tr>
+  <tr><td>Chip busy, share of each tick's measured wall time (both drones' compute)</td><td>about 3.7% median, about 5.2% 99th percentile, over about 12,400 two-drone ticks</td><td></td></tr>
+  <tr><td>Meetings (both drones reached the middle)</td><td>10: 1 contact, 2 near misses, median closest pass 1.13 m (minimum 0.58 m)</td><td>7: 1 contact, 4 near misses, median closest pass 1.00 m</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>The drones mostly get out of each other's way at the last moment, the way the pilot avoids any obstacle, and they never agree on a side. Across the 10 meetings on the chip, the sideways gap between them went from a median of about 0.35 m four seconds before the pass to about 1 m at the pass, and it widened on 8 of the 10, mostly in the final second, when the other drone fills the depth image. On three meetings they swapped sides (two of them from a clear starting offset), and in the one contact, drone A moved toward drone B while B moved away. There was no run in which the drones could not see each other, so last-second dodging and ordinary wander are not separated here.</p>
+<p>This pilot is the wider follow-up to the one in the previous entry: a 343 KB program instead of 93 KB, which is why one decision takes about 1.7 ms of chip time rather than about 0.6 ms. It uses 4 of the chip's 32 neural units plus the input block, and serving both drones kept the chip busy about 4% of each tick.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Simulated world, drones and depth cameras (two PX4 software-in-the-loop instances in one hallway), run at 0.75x simulation speed, so a 15 Hz tick lasted nominally 89 ms of wall time (measured median 92 ms). The busy share is chip time over each tick's measured wall time. No real aircraft.</li>
+  <li>The chip computes every in-course decision for both drones; the host machines run PX4, fly the takeoff and run-up with a fixed controller, render the frames, carry them over the cable and apply a fixed decision rule to the chip's 45 scores. One program serves both drones in turn; the pilot keeps no memory between ticks, so this gives the same decisions two separate copies would.</li>
+  <li>The pilot was never trained with another drone present and the drones do not communicate; nothing coordinates the passing.</li>
+  <li>20 courses is a small sample, and completion differences between chip and software are descriptive: the outputs were identical, and the simulation is chaotic, so repeat flights of one course often end differently.</li>
+  <li>The video shows one chosen course. Drone B's panel is drawn from recorded data and the 3D views are renders of the logged flights. No power was measured and no speed comparison is claimed.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>The chip run was preregistered, independently reviewed and preflighted, and run as a single attempt on the operator's go; a separately written recount agreed on every row. The attempt before it missed its timing bar on drone B (1.03% of ticks lost against a 1% bar), with the relay sharing processor cores with the two PX4 instances; with the relay on its own core (a dry run showed the losses go away), this re-run lost none. Run records, raw files and the recount are kept with the lab's internal audit; public evidence bundles follow.</li>
+  <li>Research index row: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/RESEARCH_INDEX.md">akd1500-lab/docs/RESEARCH_INDEX.md</a> (two drones, one chip).</li>
+  <li>The X post: <a href="https://x.com/NickLo641579/status/2131499196377444798">x.com/NickLo641579/status/2131499196377444798</a>.</li>
+  <li>Earlier drone entries: <a href="../2026-12-10-akd1500-flies-a-hallway-pilot/">the hallway pilot</a> and <a href="../2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/">the crosswind memory</a>.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
