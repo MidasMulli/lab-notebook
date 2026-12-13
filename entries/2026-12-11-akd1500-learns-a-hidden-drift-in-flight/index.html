@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AKD1500 learned a hidden drift while it flew: 49 of 90 passes finished with learning on, 25 of 90 with it off · Lab notebook</title>
+<meta name="description" content="A simulated PX4 quadcopter flew 30 hallway courses its pilot was not trained on, each with a hidden sideways drift its pilot is never told about. One AKD1500 held the pilot and a small learning memory in the same program, and the chip's own learning rule built up the correction during the flight. With learning on the drone finished 49 of 90 passes; with it off, 25 of 90. Every pilot decision and every learning step matched an independent replay.">
+<meta property="og:title" content="The AKD1500 learned a hidden drift while it flew: 49 of 90 passes finished with learning on, 25 of 90 with it off">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-11-akd1500-learns-a-hidden-drift-in-flight/card.jpg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>The AKD1500 learned a hidden drift while it flew: 49 of 90 passes finished with learning on, 25 of 90 with it off</h1>
+  <div class="meta">2026-12-11 · <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">PX4</span><span class="tag">on-chip learning</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure><video src="../../assets/2026-12-11-akd1500-learns-a-hidden-drift-in-flight/why_onchip_learning_720p60.mp4" poster="../../assets/2026-12-11-akd1500-learns-a-hidden-drift-in-flight/film_poster.jpg" controls muted playsinline preload="metadata" aria-label="A schematic cutaway of the chip, then one hallway course flown twice beside the chip's processor grid, then a grid of all 180 recorded passes, then a crop of the live view recorded during the run"></video><figcaption>Added 2026-12-13, a short film of the same run. The chip package and the processor grid are schematic. The hallway flight is course 7 of 30, the first pass of each arm, replayed at 8x from the recorded positions: with learning withheld the drone hits a wall 78 m along, and with learning on it finishes. On this course learning withheld finished 0 of 3 passes and learning on 2 of 3. The ring on the memory processor marks each recorded learning step and the gauge shows the correction read back from the chip. The grid shows every one of the 180 recorded passes. The last part is a crop of the live view recorded during the run. The host measures the drift signal and sends it to the chip; the chip's own rule makes every change to its memory.</figcaption></figure>
+
+<figure><video src="../../assets/2026-12-11-akd1500-learns-a-hidden-drift-in-flight/learning_on_vs_off_720p60.mp4" poster="../../assets/2026-12-11-akd1500-learns-a-hidden-drift-in-flight/card.jpg" controls muted playsinline preload="metadata" aria-label="The same hallway course flown twice, side by side: on the left with the chip's learning on, on the right with it off. Each side shows a view from behind the drone, a live capture of the chip's learning gauge, a course map and the current command"></video><figcaption>The side-by-side video from the 2026-12-11 post. A different course from the film above: course 19 of 30, the first pass of each arm, chosen because it shows the difference plainly. Left, learning on: the gauge needle walks to the amber mark, which is the trim that cancels the hidden drift, and the drone finishes the course. Right, the same chip with learning off: the gauge stays at zero and the drone hits a wall 71 m along. The gauge and command crops are screen capture from the run itself. The views from behind the drone are renders of the logged flights, made afterwards (rotor speed is derived). The distance counter measures the path flown, so it reads a little higher than distance along the course.</figcaption></figure>
+
+<p class="claim">Limits first: the world, the drone and its depth camera are simulated, there is one kind of drift at one size, and the comparison is the same chip with its learning switched off, not a tuned software estimator. Within that, one AKD1500 on a Jetson Orin Nano flew a PX4 software-in-the-loop quadcopter and learned a correction for a hidden sideways drift during the flight. The pilot network and a small learning memory sat in the same program on the chip. About every eighth control step the host sent the memory a small frame saying which way the pilot's last command had leaned, the chip's own learning rule updated that memory, and the trim the drone flew was read from the chip's reply. On 30 courses the pilot was not trained on, each flown three times with learning and three times without, the drone finished 49 of 90 passes with learning and 25 of 90 without.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Measure</th><th>Learning on</th><th>Learning off (same chip, same courses)</th></tr>
+  <tr><td>Passes finished, of 90 (30 courses, 3 passes each)</td><td>49 (0.544)</td><td>25 (0.278)</td></tr>
+  <tr><td>Difference, paired by course</td><td colspan="2">+0.267, 95% bootstrap interval +0.133 to +0.389; better on 18 courses, tied on 9, worse on 3</td></tr>
+  <tr><td>First pass only</td><td>0.533</td><td>0.200</td></tr>
+  <tr><td>Second and third pass</td><td>0.633, 0.467</td><td>0.333, 0.300</td></tr>
+  <tr><td>Learned trim ended opposite the hidden drift</td><td>86 of 90 passes</td><td>no learning steps, trim 0</td></tr>
+  <tr><td>Pilot decisions checked</td><td colspan="2">144,341 across both arms: bytes received equal bytes sent, and a fresh software forward equals every chip output</td></tr>
+  <tr><td>Learning steps checked</td><td>6,240: every score, 60 memory resets and 180 end-of-pass memory read-backs equal an independent replay of the rule from the chip's own logs</td><td>0 steps</td></tr>
+  <tr><td>Chip time per learning step</td><td>0.31 ms median</td><td></td></tr>
+  <tr><td>Round trip per pilot decision over the cable</td><td colspan="2">2.71 ms median, 3.41 ms 99th percentile</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>The gap is already there on the first pass (0.533 against 0.200), so the learning happens while the drone is flying, not between flights. Nothing is written into the memory by the host between passes; the memory is reset to its compiled state at the start of each course's three passes (each arm starts fresh; 60 resets in all) and then changes only when the chip's own rule changes it.</p>
+<p>The memory is small: it takes one of the chip's 32 neural units, beside the pilot's four. Each learning step shifts it a little toward the side the pilot has been leaning, and the host converts the chip's reply into a sideways trim, one learning step late. The pilot itself is unchanged and is never told about the drift.</p>
+<p>The first attempt at this run ended in a simulator fault about a quarter of the way in: after a stalled pass the autopilot decided the drone had landed and disarmed it, and the relay did not re-arm. The chip's outputs were exact throughout, but no learning result was read from it. The relay was fixed and this run used a different set of courses.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Simulated world, drone and depth camera (PX4 software-in-the-loop). No real aircraft.</li>
+  <li>One kind of disturbance, a steady 0.6 m/s sideways drift, left or right per course. Other disturbances were not tested here.</li>
+  <li>The host encodes the lean frame from the pilot's previous command, chooses to sample every eighth step, and converts the chip's reply into a trim, one learning step late. The chip's rule makes every update to the memory.</li>
+  <li>The sampling interval was chosen beforehand in a software sweep on separate development courses.</li>
+  <li>The comparison is the same chip with learning off. A correction of this kind is simple to compute in software, and no comparison with a software estimator is claimed.</li>
+  <li>The pilot is the quantised hallway pilot from the earlier entries. Completion is low in both arms: in an earlier software stage on 60 development courses, the float version of this pilot finished 0.58 of its flights with no drift and 0.30 with a drift of this size.</li>
+  <li>The 30 courses were not used to train the pilot and had not been flown in any learning run, but the same hallways had been flown before in earlier software tests of this pilot and of other pilots in the lab. The X post of 2026-12-11 calls them fresh, which was too strong. Both arms flew the same hallways with the same frozen pilot, and the memory was reset for each course.</li>
+  <li>The video shows one chosen course. No power was measured and no speed comparison is claimed.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>The run was preregistered, independently reviewed and preflighted, and run as a single attempt on the operator's go; a separately written recount from the raw logs agreed on every row. Run records, raw files and the recount are kept with the lab's internal audit; public evidence bundles follow.</li>
+  <li>Research index rows: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/RESEARCH_INDEX.md">akd1500-lab/docs/RESEARCH_INDEX.md</a> (the chip learns a hidden drift in flight; one pilot and two learning memories in one program).</li>
+  <li>The X posts: <a href="https://x.com/NickLo641579/status/2131615813102670156">x.com/NickLo641579/status/2131615813102670156</a> (the run, 2026-12-11) and <a href="https://x.com/NickLo641579/status/2132148071416893459">x.com/NickLo641579/status/2132148071416893459</a> (the film, 2026-12-13).</li>
+  <li>Earlier drone entries: <a href="../2026-12-11-akd1500-flies-two-drones-at-once/">two drones at once</a>, <a href="../2026-12-10-akd1500-flies-a-hallway-pilot/">the hallway pilot</a> and <a href="../2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/">the crosswind memory</a>.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
