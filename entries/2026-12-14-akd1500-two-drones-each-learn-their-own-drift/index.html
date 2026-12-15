@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One AKD1500 flew two drones and each learned its own hidden drift: drone A finished 69 of 96 passes with learning on, 32 without; drone B 65 and 30 · Lab notebook</title>
+<meta name="description" content="Two simulated PX4 quadcopters flew toward each other through the same hallway, each with its own hidden sideways drift. One AKD1500 held the pilot and one learning memory per drone in the same program, and the chip's own learning rule built each drone's correction in flight. Over 32 courses never flown before, drone A finished 69 of 96 passes with learning on and 32 of 96 without; drone B 65 and 30. Every pilot decision and every learning step matched an independent replay.">
+<meta property="og:title" content="One AKD1500 flew two drones and each learned its own hidden drift: drone A finished 69 of 96 passes with learning on, 32 without; drone B 65 and 30">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-14-akd1500-two-drones-each-learn-their-own-drift/card.jpg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>One AKD1500 flew two drones and each learned its own hidden drift: drone A finished 69 of 96 passes with learning on, 32 without; drone B 65 and 30</h1>
+  <div class="meta">2026-12-14 · <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">PX4</span><span class="tag">on-chip learning</span></div>
+</div></header>
+<main><div class="wrap">
+
+<figure><video src="../../assets/2026-12-14-akd1500-two-drones-each-learn-their-own-drift/two_drones_learning_720p60.mp4" poster="../../assets/2026-12-14-akd1500-two-drones-each-learn-their-own-drift/film_poster.jpg" controls muted playsinline preload="metadata" aria-label="Two drones in a hallway seen from a wide camera, a schematic of the chip with the pilot and one memory per drone, chase views of both drones with learning off and with learning on, a grid of all 192 recorded passes, and a crop of the live view recorded during the run"></video><figcaption>The film from the 2026-12-14 post. The hallway course is course 18 of 32, the first pass of each arm: with learning off drone B hits a wall 10 m along and drone A a shelf 72 m along; with learning on both finish. On this course drone A finished 1 of 3 passes with learning off and 3 of 3 with it on, drone B 1 of 3 and 2 of 3. The 3D views are excerpts of the logged passes, replayed at 4x and rendered after the run (rotor speed derived). The chip is schematic. The totals grid shows every recorded pass. The last part is a crop of the live view recorded during the run. The host encodes which way each drone's pilot last leaned and sends that to the chip, then turns each reply into the correction; the chip's own rule makes every change to each memory.</figcaption></figure>
+
+<p class="claim">Limits first: the world, the drones and their depth cameras are simulated, there is one kind of drift at one size, and the comparison is the same chip with its learning switched off, not a tuned software estimator. Within that, one AKD1500 on a Jetson Orin Nano flew two PX4 software-in-the-loop quadcopters toward each other through the same hallway. One pilot network flew both drones, and each drone had its own learning memory in the same program on the chip. Each drone had its own hidden sideways drift of 0.6 m/s that its pilot is never told about. About every eighth control step the host sent each drone's memory a small frame saying which way that drone's pilot had last leaned, the chip's own learning rule updated that memory, and the correction each drone flew was read from the chip's reply. On 32 courses never flown before, each flown three times with learning and three times without, drone A finished 69 of 96 passes with learning and 32 without, drone B 65 and 30.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Measure</th><th>Learning on</th><th>Learning off (same chip, same courses)</th></tr>
+  <tr><td>Drone A, passes finished of 96</td><td>69 (0.719)</td><td>32 (0.333)</td></tr>
+  <tr><td>Drone B, passes finished of 96</td><td>65 (0.677)</td><td>30 (0.312)</td></tr>
+  <tr><td>Difference, paired by course</td><td colspan="2">A +0.385, 95% bootstrap interval +0.271 to +0.510 (better on 22 courses, tied on 9, worse on 1); B +0.365, +0.250 to +0.490 (23, 7, 2)</td></tr>
+  <tr><td>Both drones finished the same pass</td><td>46 of 96</td><td>13 of 96</td></tr>
+  <tr><td>Learned correction ended opposite the drone's own drift</td><td>A 96 of 96, B 93 of 96</td><td>no learning steps, correction 0</td></tr>
+  <tr><td>Pilot decisions checked</td><td colspan="2">329,987 for both drones: bytes received equal bytes sent, and a fresh software forward equals every chip output</td></tr>
+  <tr><td>Learning steps checked</td><td>14,497 (A 7,262, B 7,235): every one equals an independent replay of the rule from the chip's own logs, 0 faults</td><td>0 steps</td></tr>
+  <tr><td>Chip time</td><td colspan="2">pilot decision 3.55 ms median; learning step 0.31 ms median</td></tr>
+  <tr><td>Round trip per pilot decision over the cable</td><td colspan="2">4.21 ms median, 4.68 ms 99th percentile</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>The pilot already leans against the drift on its own: with learning off, its average steering pointed against its own drift on 187 of 192 drone-passes. The likely reason is that the drift pushes it toward a wall it can see in its depth image. But its smallest sideways step is 1.25 m/s, larger than the 0.6 m/s drift, so it can only push back in pulses, and the same steering is needed for obstacles. The memory turns that repeated lean into a fine correction, 0.015 m/s per learning step, so less of the pilot's steering has to go to the drift. Each memory learns one number for its drone and keeps it across that course's three passes; it is reset for the next course.</p>
+<p>The two drones do not coordinate. Each sees the other only as an obstacle in its own depth camera. In 66 learning-on meetings with both drones still flying, 7 came within 0.6 m of each other, and the simulator lets them pass through each other, so contact is recorded but does not end a pass.</p>
+<p>An earlier two-drone flight with the previous pilot (88 courses, the simulator at 0.75x speed) also showed both drones learning: +0.231 and +0.223. It is not pooled with this run. This run's pilot sees two views side by side, now and one second earlier.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Simulated world, drones and depth cameras (PX4 software-in-the-loop). No real aircraft.</li>
+  <li>One kind of disturbance, a steady 0.6 m/s sideways drift per drone, left or right per course, added to the velocity command the autopilot receives, so the autopilot cannot see it. With ordinary wind and a good position fix, PX4 would cancel a drift like this by itself; the setup stands for a sideways error the autopilot cannot measure.</li>
+  <li>The host encodes each drone's lean frame from that drone's previous command, chooses to sample every eighth step, sends each drone's frame to its own memory, and converts each reply into a correction, one learning step late. The chip's rule makes every update to each memory.</li>
+  <li>The comparison is the same chip with learning off. A correction of this kind is simple to compute in software, and no comparison with a software estimator is claimed.</li>
+  <li>The drones do not coordinate or communicate; see above.</li>
+  <li>One pre-registered timing check passed with no margin: drone B's worst pass had a median simulator latency of exactly the 40 ms limit.</li>
+  <li>The 32 courses were found in no run record on the lab's three machines before this run; the scan could not read 14,597 system-owned files on one of them, and 32 files on another vanished mid-scan.</li>
+  <li>The film shows one chosen course and its own tallies. No power was measured and no speed comparison is claimed.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>The run was preregistered, independently reviewed and preflighted, and run as a single attempt on the operator's go; a separately written recount from the raw logs agreed on all nine rows. Run records, raw files and the recount are kept with the lab's internal audit; public evidence bundles follow.</li>
+  <li>Research index: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/RESEARCH_INDEX.md">akd1500-lab/docs/RESEARCH_INDEX.md</a>.</li>
+  <li>The X post: <a href="https://x.com/NickLo641579/status/2132702447143411948">x.com/NickLo641579/status/2132702447143411948</a> (2026-12-14).</li>
+  <li>Earlier drone entries: <a href="../2026-12-11-akd1500-learns-a-hidden-drift-in-flight/">one drone learns a hidden drift</a>, <a href="../2026-12-11-akd1500-flies-two-drones-at-once/">two drones at once</a> and <a href="../2026-12-10-akd1500-flies-a-hallway-pilot/">the hallway pilot</a>.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
