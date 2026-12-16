@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AKD1500 learned desk objects from a laptop camera, on the chip: 7 of 10 right, every step exact; on 400 held-out photos the new encoder scored 303 of 360, the old one 233 · Lab notebook</title>
+<meta name="description" content="A new encoder (E5p) and a learning memory run as one program on the AKD1500. Live from a MacBook camera the chip learned four kinds of object from a few lessons each and named 7 of 10 new views; on 400 photos no encoder was trained or tuned on, it scored 303 of 360 on the chip against 233 for the old encoder.">
+<meta property="og:title" content="The AKD1500 learned desk objects from a laptop camera, on the chip: 7 of 10 right, every step exact; on 400 held-out photos the new encoder scored 303 of 360, the old one 233">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/card.jpg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>The AKD1500 learned desk objects from a laptop camera, on the chip: 7 of 10 right, every step exact; on 400 held-out photos the new encoder scored 303 of 360, the old one 233</h1>
+  <div class="meta">2026-12-16 · <span class="tag">AKD1500</span><span class="tag">camera</span><span class="tag">on-chip learning</span><span class="tag">encoder</span></div>
+</div></header>
+<main><div class="wrap">
+<figure><video src="../../assets/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/akd_live_camera_720p60.mp4" poster="../../assets/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/film_poster.jpg" controls muted playsinline preload="metadata" aria-label="The AKD Sandbox app during a live session: a camera preview, the captured frame, the chip's answer with its scores, and a panel that checks the chip against two software models on every step"></video><figcaption>The recorded app page from the live session (2:18, sped up 6x while teaching and 2x while asking, as captioned). The laptop captures and crops each frame and sends the raw pixels; the chip runs the encoder and the learning memory, including every lesson. The first three lessons are cut and the top of the camera image is blurred to keep a face out of the film.</figcaption></figure>
+<p class="claim">Limits first: one person, one session, ten questions, ten fixed object names, and the camera questions carry no ground-truth labels (we read each frame by eye). The larger test is one set of ten objects. Within those limits: a new encoder and a learning memory ran as one program on the AKD1500, learned objects live from a laptop camera, and on photos no encoder was trained or tuned on it kept a clear lead over the encoder we posted before.</p>
+<h3>Numbers</h3>
+<table>
+  <tr><th>Live camera session (12-16)</th><th>Result</th></tr>
+  <tr><td>Chip steps checked</td><td>28 of 28 (18 lessons, 10 questions): every score and every stored memory word equal to an independent software replay</td></tr>
+  <tr><td>Questions answered right</td><td>7 of 10 (read from the frames; the misses: black glasses and two white mugs, all called "scissors")</td></tr>
+  <tr><td>The mugs</td><td>cup had been taught with one dark-blue mug only; after two lessons with one white mug it called the other white mug a cup, and after a third lesson a mug it had never seen</td></tr>
+  <tr><td>Chip time per step</td><td>99.6 ms median (encoder and memory)</td></tr>
+</table>
+<table>
+  <tr><th>Photo test (12-16), 400 photos no encoder was trained or tuned on</th><th>New encoder (E5p), on the chip</th><th>Old encoder (V4), exact software replay</th></tr>
+  <tr><td>All 360 questions</td><td>303</td><td>233</td></tr>
+  <tr><td>Same session</td><td>108 of 120</td><td>85</td></tr>
+  <tr><td>Later session, before new lessons</td><td>42 of 60</td><td>27</td></tr>
+  <tr><td>Later session, after new lessons</td><td>46 of 60 (below the 51 we had set)</td><td>37</td></tr>
+  <tr><td>Old session again, at the end</td><td>107 of 120</td><td>84</td></tr>
+  <tr><td>New-room questions only</td><td>88 of 120</td><td>64</td></tr>
+  <tr><td>Per object</td><td colspan="2">E5p ahead on 8 of 10 objects, tied on 1, behind on 1; exact sign-flip test over objects p = 0.014 (bar 0.05)</td></tr>
+  <tr><td>Chip steps checked</td><td colspan="2">2,080 of 2,080: every score and memory word equal to an independent software replay</td></tr>
+</table>
+<h3>The part worth knowing</h3>
+<p>The weak spot is the same in both tests. After one round of new lessons in a later session, the new encoder did not improve on that session's questions (46 of 60 with the lessons, 46 without), while the old encoder gained from them (37 with, 20 without) but still ended lower. Learning a new view of an object it already knows is where this encoder helps least.</p>
+<p>On the photo test the pass rule was fixed before anyone looked: at least 279 of 360 right, and better than the old encoder across the objects by an exact test. Requiring each of the four rows to clear its own bar would have failed about a third of the time even with no real change, at the encoder's earlier measured rates, so the rows are reported, not voted.</p>
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Host versus chip: the laptop app captures the camera frame, crops it to the centre square and scales it to 224 x 224, and the Nano's bridge sends the raw pixels to the chip. The chip runs the encoder and the learning memory, including every lesson. A software copy of the encoder runs on a separate machine only to check the chip and to show the app's own prediction.</li>
+  <li>Live session: one person, one sitting, four kinds of object (several mugs, balls and glasses among them), ten questions. The ten object names are fixed by the memory (the CORe50 categories), so it cannot learn a new name. Right and wrong are our reading of the saved frames; the operator confirmed one miss.</li>
+  <li>Photo test: one set of ten CORe50 objects, one per category; the encoders were trained on the other 40 objects, but those share the categories, and the new encoder was chosen using other photos of these same ten objects. The first session's room appears in training through other objects; only the later session's room is new to every encoder. 6 of the 400 photos had been inputs to an earlier memory study.</li>
+  <li>The old encoder's numbers come from its exact software replay, which matched the chip on every step of its earlier card runs; it was not rerun on the card for this test.</li>
+  <li>No power was measured and no speed comparison is claimed.</li>
+</ul>
+</div>
+<h3>Check it yourself</h3>
+<ul>
+  <li>Both runs were preregistered, independently reviewed and preflighted, and run as single attempts on the operator's go; separately written recounts from the raw logs agreed on every number. Run records, raw files and the recounts are kept with the lab's internal audit; public evidence bundles follow.</li>
+  <li>Research index: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/RESEARCH_INDEX.md">akd1500-lab/docs/RESEARCH_INDEX.md</a>.</li>
+  <li>Photo data: CORe50 (Lomonaco and Maltoni, 2017).</li>
+  <li>Earlier entries: <a href="../../">all entries</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
