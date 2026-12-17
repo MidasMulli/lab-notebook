@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Lab notebook: learning on real edge hardware</title>
+  <subtitle>An independent lab studying on-chip learning, closed-loop control and heterogeneous inference on BrainChip&#x27;s AKD1500, Jetson Orin Nano and Apple&#x27;s Neural Engine, with controls, source records and explicit limits.</subtitle>
+  <id>https://midasmulli.github.io/lab-notebook/</id>
+  <link href="https://midasmulli.github.io/lab-notebook/" rel="alternate" type="text/html"/>
+  <link href="https://midasmulli.github.io/lab-notebook/feed.xml" rel="self" type="application/atom+xml"/>
+  <updated>2026-12-16T12:00:00Z</updated>
+  <author><name>MidasMulli</name><uri>https://github.com/MidasMulli</uri></author>
+  <entry>
+    <title>The AKD1500 learned desk objects from a laptop camera, on the chip: 7 of 10 right, every step exact; on 400 held-out photos the new encoder scored 303 of 360, the old one 233</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T12:00:59Z</updated>
+    <summary>A new encoder (E5p) and a learning memory ran as one program on the AKD1500. Live from a MacBook camera the chip learned four kinds of object from a few lessons each and named 7 of 10 new views; after two lessons with one white mug it called another a cup. On 400 photos no encoder was trained or tuned on it scored 303 of 360 against 233, ahead on 8 of 10 objects. Every chip step matched a software replay exactly.</summary>
+    <category term="AKD1500"/>
+    <category term="camera"/>
+    <category term="on-chip learning"/>
+    <category term="encoder"/>
+  </entry>
+  <entry>
+    <title>One AKD1500 flew two drones and each learned its own hidden drift: drone A finished 69 of 96 passes with learning on, 32 without; drone B 65 and 30</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-14-akd1500-two-drones-each-learn-their-own-drift/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-14-akd1500-two-drones-each-learn-their-own-drift/" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T12:00:58Z</updated>
+    <summary>Two simulated PX4 quadcopters flew toward each other through one hallway, each with its own hidden sideways drift. One AKD1500 held one pilot and a learning memory per drone in one program, and the chip&#x27;s own rule built each drone&#x27;s correction in flight. Paired by course: A +0.385 (95% interval +0.271 to +0.510), B +0.365 (+0.250 to +0.490), over 32 courses never flown before. Every decision and learning step matched an independent replay.</summary>
+    <category term="AKD1500"/>
+    <category term="drone"/>
+    <category term="PX4"/>
+    <category term="on-chip learning"/>
+  </entry>
+  <entry>
+    <title>The AKD1500 learned a hidden drift while it flew: 49 of 90 passes finished with learning on, 25 of 90 with it off</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-11-akd1500-learns-a-hidden-drift-in-flight/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-11-akd1500-learns-a-hidden-drift-in-flight/" rel="alternate" type="text/html"/>
+    <updated>2026-12-11T12:00:57Z</updated>
+    <summary>A simulated PX4 quadcopter flew 30 hallway courses its pilot was not trained on, with a hidden sideways drift it is never told about. One AKD1500 held the pilot and a small learning memory in one program, and the chip&#x27;s own rule built the correction in flight. Paired by course the gain was +0.27 (95% interval +0.13 to +0.39), already present on the first pass. Every decision and learning step matched an independent replay.</summary>
+    <category term="AKD1500"/>
+    <category term="drone"/>
+    <category term="PX4"/>
+    <category term="on-chip learning"/>
+  </entry>
+  <entry>
+    <title>One AKD1500 flew two drones in the same hallway at once: all 32,545 outputs exact, no dropped ticks, the chip busy about 4% of each tick</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-11-akd1500-flies-two-drones-at-once/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-11-akd1500-flies-two-drones-at-once/" rel="alternate" type="text/html"/>
+    <updated>2026-12-11T12:00:56Z</updated>
+    <summary>Two simulated PX4 quadcopters flew toward each other in one hallway and one AKD1500 on a Jetson Orin Nano made every in-course decision for both, 15 a second each, over one connection. All outputs matched the software forward, no tick was dropped, and both completed 6 of 20 fresh courses. They dodge at the last moment, like any obstacle, without agreeing on a side.</summary>
+    <category term="AKD1500"/>
+    <category term="drone"/>
+    <category term="PX4"/>
+    <category term="Jetson"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 flew a 45-command hallway pilot in a simulated PX4 loop: all 13,928 outputs exact, 3 of 30 courses completed by a pilot quantised to 4 bits</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-10-akd1500-flies-a-hallway-pilot/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-10-akd1500-flies-a-hallway-pilot/" rel="alternate" type="text/html"/>
+    <updated>2026-12-10T12:00:55Z</updated>
+    <summary>Frames went over a 1 GbE cable to a Jetson Orin Nano and the chip made every in-course 15 Hz steering decision (a fixed host controller flew takeoff and the run-up) on 30 fresh hallway courses with turns and obstacles. Every output matched the software forward; 3 of 30 completed on the chip, 1 in software. Quantising this pilot cost a lot, because it steers from its own previous command; the fix is in progress.</summary>
+    <category term="AKD1500"/>
+    <category term="drone"/>
+    <category term="PX4"/>
+    <category term="Jetson"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 kept a crosswind correction in its own learning memory while flying a simulated drone: 6 of 10 courses against 0 of 10 with the memory never written</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/" rel="alternate" type="text/html"/>
+    <updated>2026-12-07T12:00:54Z</updated>
+    <summary>Every step the chip ran the frozen colour pilot, then a small learning bank; the host picked which memory to switch from the drift, the chip&#x27;s rule made each edit, and the correction that flew was read from the chip. 0.75 against 0.09 of 100 courses in software. Every output exact; simulated world, frames rendered ahead and checked every step.</summary>
+    <category term="AKD1500"/>
+    <category term="drone"/>
+    <category term="on-chip memory"/>
+    <category term="Jetson"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 flew a simulated drone from a colour camera, with no depth input: 8 of the same 10 unseen courses, every chip output exact</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-06-akd1500-flies-from-a-colour-camera/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-06-akd1500-flies-from-a-colour-camera/" rel="alternate" type="text/html"/>
+    <updated>2026-12-06T12:00:53Z</updated>
+    <summary>Fifteen times a second the chip scored nine steering moves from two colour frames and the drone&#x27;s own speed; depth was a training-only task, removed before the chip. 5,037 of 5,037 outputs exact; the same network completes 0.82 of 100 courses in software. Frames rendered ahead and position-checked every step; simulated world, trained off the chip, learning off.</summary>
+    <category term="AKD1500"/>
+    <category term="drone"/>
+    <category term="colour camera"/>
+    <category term="Jetson"/>
+  </entry>
+  <entry>
+    <title>A 1.5 million neuron network on 31 of the AKD1500&#x27;s 32 processing units read recorded brain signals, every output exact; the larger network did not detect seizures better than a small one</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-05-akd1500-full-chip-eeg/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-05-akd1500-full-chip-eeg/" rel="alternate" type="text/html"/>
+    <updated>2026-12-05T12:00:52Z</updated>
+    <summary>Our largest network on the chip: 531 of 531 outputs exact, 89 ms a frame one at a time, 51.5 frames/s with frames queued. A Jetson CPU and GPU are faster. Across 19 unseen patients it caught 63% of seizures within 20 s, about the same as a network 75 times smaller. Recorded EEG, one recording chosen for the film, not a medical device.</summary>
+    <category term="AKD1500"/>
+    <category term="EEG"/>
+    <category term="scale"/>
+    <category term="Jetson"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 flew a simulated drone through 10 unseen cluttered courses in a closed loop: 8 flown end to end on the first version, 9 on the second, every chip output exact</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-05-akd1500-flies-a-simulated-drone/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-05-akd1500-flies-a-simulated-drone/" rel="alternate" type="text/html"/>
+    <updated>2026-12-05T12:00:51Z</updated>
+    <summary>Fifteen times a second the chip scored nine steering moves from a small depth image and the drone took the top one. Every output matched the software copy. The camera feed, not the chip, was the fix that made flying possible. Simulated world and depth camera, trained off the chip, learning off.</summary>
+    <category term="AKD1500"/>
+    <category term="drone"/>
+    <category term="closed loop"/>
+    <category term="Jetson"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 classified every cell in two time-lapse dishes as the frames arrived, and the host kept a live notebook from its calls; the chip also scored every nucleus of a screening plate</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-02-akd1500-watches-cells/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-02-akd1500-watches-cells/" rel="alternate" type="text/html"/>
+    <updated>2026-12-02T12:00:50Z</updated>
+    <summary>Every boxed cell classified as each frame arrived, the notebook on disk within about 20 ms of each window, a 4B LLM decoding on the same board&#x27;s GPU at its usual rate, every chip output exact. Separately, all 19,224 nuclei of a held-out plate in 30 s. Recorded frames, expert-drawn boxes, one dish per condition.</summary>
+    <category term="AKD1500"/>
+    <category term="cells"/>
+    <category term="Jetson"/>
+    <category term="LLM"/>
+  </entry>
+  <entry>
+    <title>Concurrency: with a vision network on the AKD1500, a 4B LLM on the Jetson GPU lost about 0.3% decode speed; on the GPU, 6.7%</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-01-akd1500-llm-concurrency/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-01-akd1500-llm-concurrency/" rel="alternate" type="text/html"/>
+    <updated>2026-12-01T12:00:49Z</updated>
+    <summary>One run, three placements of the same vision network at 155 frames/s beside a decoding LLM. On the AKD1500 the LLM lost a few tenths of a percent at most; on the GPU in its best setup tested, 6.7%. The chip&#x27;s driver used 0.4 of one CPU core (a later driver change cut it to about 0.09). One board, one 4B model, recorded game frames.</summary>
+    <category term="AKD1500"/>
+    <category term="concurrency"/>
+    <category term="Jetson"/>
+    <category term="LLM"/>
+  </entry>
+  <entry>
+    <title>A vision network on the AKD1500 left a busy Jetson GPU job at full speed; the same network on the GPU cost it 13.8%</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-01-akd1500-concurrency-gpu-stays-whole/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-01-akd1500-concurrency-gpu-stays-whole/" rel="alternate" type="text/html"/>
+    <updated>2026-12-01T12:00:48Z</updated>
+    <summary>Same network, matched rates, on the chip, the GPU or the CPU beside a GPU-bound job. On the AKD1500 the GPU job lost nothing and the chip held its timing. The cost moved to the CPU: 0.26 to 0.40 of one core, and a CPU job using all six cores lost 22 to 26%. Updated: a driver change cut the driver to about 0.09 of a core; the six-core job now typically loses 0 to 2%, with slow spells that also happen with the driver idle. Synthetic main jobs, one board, our own driver.</summary>
+    <category term="AKD1500"/>
+    <category term="concurrency"/>
+    <category term="Jetson"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 saw raw Mario frames with its own vision layers and went from an empty memory to the flag by trial and error, live at 60 Hz</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-01-akd1500-mario-empty-memory-own-eyes/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-01-akd1500-mario-empty-memory-own-eyes/" rel="alternate" type="text/html"/>
+    <updated>2026-12-01T12:00:47Z</updated>
+    <summary>Raw frames in, the chip&#x27;s own view and scores out, one lesson stored on chip after each failed attempt. Flag on attempt 33 after 32 lessons. Fixed host rule, pre-trained vision layers, one deterministic level.</summary>
+    <category term="AKD1500"/>
+    <category term="on-chip learning"/>
+    <category term="on-chip vision"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 learned Mario World 1-1 from its own deaths at 60 Hz, kept its original clear, and finished 3 of 4 unseen start delays</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-11-30-akd1500-mario-learns-from-deaths/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-11-30-akd1500-mario-learns-from-deaths/" rel="alternate" type="text/html"/>
+    <updated>2026-11-30T12:00:46Z</updated>
+    <summary>A late start used to kill Mario at the same two goombas. Eight on-chip lessons, one free slot each, fixed that while the 90 original screens stayed locked and the clean start still cleared. Run live at 60 Hz. Lessons chosen by a host-side search; one level.</summary>
+    <category term="AKD1500"/>
+    <category term="on-chip learning"/>
+    <category term="retention"/>
+  </entry>
+  <entry>
+    <title>Two AKD1500 cores each learned Pong from their own misses in one match, then rallied to the cap</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-11-30-akd1500-two-learners-pong/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-11-30-akd1500-two-learners-pong/" rel="alternate" type="text/html"/>
+    <updated>2026-11-30T12:00:45Z</updated>
+    <summary>Both paddles started unable to play. Each miss gave that paddle&#x27;s core one on-chip lesson that replaced one connection, and the other core&#x27;s memory never changed. After four lessons they rallied for the full 20 second cap twice. Designed cues, host-computed labels.</summary>
+    <category term="AKD1500"/>
+    <category term="on-chip learning"/>
+    <category term="real-time"/>
+  </entry>
+  <entry>
+    <title>Two AKD1500 cores played Pong at 60 Hz, then a paddle learned from its own misses</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-11-30-akd1500-pong-match-and-live-learning/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-11-30-akd1500-pong-match-and-live-learning/" rel="alternate" type="text/html"/>
+    <updated>2026-11-30T12:00:44Z</updated>
+    <summary>188 of 188 paired decisions on time in a frozen match. In live rallies a trained paddle returned 16 of 16 first serves and an untrained paddle that learned from two misses returned 8 of 8, versus 0 for learning-off shams. Designed cues, host-computed labels, one paddle.</summary>
+    <category term="AKD1500"/>
+    <category term="on-chip learning"/>
+    <category term="real-time"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 cleared Mario World 1-1 at 60 Hz with host-installed examples and no learning</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-11-29-akd1500-mario-world-1-1-60hz/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-11-29-akd1500-mario-world-1-1-60hz/" rel="alternate" type="text/html"/>
+    <updated>2026-11-29T12:00:43Z</updated>
+    <summary>90 of 90 decisions on time, 1,078 of 1,078 ticks, flag reached on tick 1,078. The host installed the examples from a demonstration; one standard start; no learning pulses.</summary>
+    <category term="AKD1500"/>
+    <category term="inference"/>
+    <category term="real-time"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 learned two filter parts. Teaching their spatial relationship remains open</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-11-29-akd1500-convolution-parts-relation-open/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-11-29-akd1500-convolution-parts-relation-open/" rel="alternate" type="text/html"/>
+    <updated>2026-11-29T12:00:42Z</updated>
+    <summary>Both parts learned (nine taps each). A host-installed directional filter scored 7 of 7 positives and 0 of 37 negatives. Two attempts to teach the relation each ended with one tap.</summary>
+    <category term="AKD1500"/>
+    <category term="on-chip learning"/>
+    <category term="convolution"/>
+  </entry>
+  <entry>
+    <title>An AKD1500&#x27;s previous output changed its answer to an identical image, then selected what to write</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-11-29-akd1500-temporal-memory/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-11-29-akd1500-temporal-memory/" rel="alternate" type="text/html"/>
+    <updated>2026-11-29T12:00:41Z</updated>
+    <summary>Carried history changed the response to the same image, history chose which record a lesson changed (36 of 36 jobs), and a lesson with erased history damaged an earlier record while it still recalled. One fixed synthetic route.</summary>
+    <category term="AKD1500"/>
+    <category term="temporal memory"/>
+    <category term="on-chip learning"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 replaced 25 connections to learn a mug it had misclassified</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-11-29-akd1500-visual-memory-mug/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-11-29-akd1500-visual-memory-mug/" rel="alternate" type="text/html"/>
+    <updated>2026-11-29T12:00:40Z</updated>
+    <summary>After a wrong prediction and a host-supplied label, 25 stored connections were replaced and a later view was recognized with zero changes. Same-session recall was 80 of 120, below its 70% bar. Five events shown from 520.</summary>
+    <category term="AKD1500"/>
+    <category term="on-chip learning"/>
+    <category term="vision"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 uses prediction errors to gate teaching, filmed live</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-11-16-akd1500-error-gated-teaching-live/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-11-16-akd1500-error-gated-teaching-live/" rel="alternate" type="text/html"/>
+    <updated>2026-11-16T12:00:39Z</updated>
+    <summary>Live repeat of a fixed binary-stream test: 2 of 48 teaching gates opened and both changed answers recovered, versus 48 of 48 for always-teach. Every output and measured memory snapshot matched the earlier run.</summary>
+    <category term="AKD1500"/>
+    <category term="on-chip learning"/>
+    <category term="prediction"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 learned a cell-profile memory without labels, filmed live</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-11-16-akd1500-label-free-atlas/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-11-16-akd1500-label-free-atlas/" rel="alternate" type="text/html"/>
+    <updated>2026-11-16T12:00:38Z</updated>
+    <summary>8,192 unlabelled mouse-cell profiles, 60 source labels for a host readout, and 9,511 cells from another mouse: 63.6 to 69.0% balanced agreement, versus 18.3 to 23.1% for untrained memory.</summary>
+    <category term="AKD1500"/>
+    <category term="on-chip learning"/>
+    <category term="biology"/>
+  </entry>
+  <entry>
+    <title>A decision model on the Neural Engine, and the test that a broken port still passes</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-09-22-kev-on-the-neural-engine/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-09-22-kev-on-the-neural-engine/" rel="alternate" type="text/html"/>
+    <updated>2026-09-22T12:00:37Z</updated>
+    <summary>7.16 ms median at 64 tokens, first-question decisions matching the reference on 155 records, and a mask-leakage fault that this check missed.</summary>
+    <category term="Neural Engine"/>
+    <category term="porting"/>
+    <category term="verification"/>
+  </entry>
+  <entry>
+    <title>Swapping adapters on the Neural Engine: why a clean bind is not enough</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-08-27-adapters-operator-form/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-08-27-adapters-operator-form/" rel="alternate" type="text/html"/>
+    <updated>2026-08-27T12:00:36Z</updated>
+    <summary>A deployed glyph adapter got 41 of 60 strings correct. Separate tests examined a silent composition failure, warm swaps and bound-vs-baked output fidelity. The builds and evidence limits are kept separate.</summary>
+    <category term="Neural Engine"/>
+    <category term="adapters"/>
+    <category term="research machine"/>
+  </entry>
+</feed>

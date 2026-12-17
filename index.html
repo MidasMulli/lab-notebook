@@ -4,21 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab notebook · learning on real edge hardware</title>
-<meta name="description" content="An independent lab studying learning and inference on edge hardware, with camera-based MechDog experiments, source records and explicit limits.">
+<meta name="description" content="An independent lab studying on-chip learning, closed-loop control and heterogeneous inference on BrainChip&#x27;s AKD1500, Jetson Orin Nano and Apple&#x27;s Neural Engine, with controls, source records and explicit limits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/">
 <meta property="og:title" content="Lab notebook · learning on real edge hardware">
-<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/akd-atlas-live/atlas_map.png">
+<meta property="og:description" content="An independent lab studying on-chip learning, closed-loop control and heterogeneous inference on BrainChip&#x27;s AKD1500, Jetson Orin Nano and Apple&#x27;s Neural Engine, with controls, source records and explicit limits.">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab notebook · learning on real edge hardware">
+<meta name="twitter:description" content="An independent lab studying on-chip learning, closed-loop control and heterogeneous inference on BrainChip&#x27;s AKD1500, Jetson Orin Nano and Apple&#x27;s Neural Engine, with controls, source records and explicit limits.">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/card.jpg">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="feed.xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site"><div class="wrap">
   <div class="name">Lab notebook</div>
   <h1>Learning on real edge hardware, with the numbers and the limits</h1>
-  <p>An independent lab studying learning and inference on BrainChip's AKD1500 and Apple's Neural Engine, alongside camera-based MechDog experiments. We separate host computation from chip work and report results with their controls, limits and available evidence.</p>
-  <nav><a href="https://x.com/NickLo641579">X @NickLo641579</a><a href="https://github.com/MidasMulli">GitHub</a><a href="#how">How we report</a></nav>
+  <p>An independent lab studying on-chip learning, closed-loop control and heterogeneous inference on BrainChip's AKD1500, Jetson Orin Nano and Apple's Neural Engine. We separate host computation from chip work and report results with their controls, limits and available evidence.</p>
+  <nav><a href="https://x.com/NickLo641579">X @NickLo641579</a><a href="https://github.com/MidasMulli">GitHub</a><a href="feed.xml">Atom feed</a><a href="#how">How we report</a></nav>
 </div></header>
 <main><div class="wrap">
 
-<article class="entry-card">
+<div class="arcs-heading">Research arcs (click to filter)</div>
+<section class="arcs" aria-label="Research arcs">
+  <button type="button" class="arc-card" data-filter="flight">
+    <div class="arc-kicker"><span>AKD1500 · PX4</span><span class="cnt">7 entries</span></div>
+    <div class="arc-title">Closed-loop flight and in-flight drift learning</div>
+    <p class="arc-desc">From depth and colour pilots to two PX4 quadcopters sharing one AKD1500 and each learning its own hidden drift in flight.</p>
+  </button>
+  <button type="button" class="arc-card" data-filter="camera">
+    <div class="arc-kicker"><span>AKD1500 · Vision</span><span class="cnt">5 entries</span></div>
+    <div class="arc-title">Live camera and on-chip visual memory</div>
+    <p class="arc-desc">From a single mug update and convolution part filters to live MacBook camera lessons with a new encoder (303 of 360 vs 233).</p>
+  </button>
+  <button type="button" class="arc-card" data-filter="concurrency">
+    <div class="arc-kicker"><span>Jetson · Co-scheduling</span><span class="cnt">5 entries</span></div>
+    <div class="arc-title">Heterogeneous concurrency and full-chip scale</div>
+    <p class="arc-desc">Keeping a busy GPU or 4B LLM intact beside the AKD1500 (0.3% vs 6.7% slowdown), live cell scoring and a 31-unit EEG network.</p>
+  </button>
+  <button type="button" class="arc-card" data-filter="ane">
+    <div class="arc-kicker"><span>Apple Silicon · ANE</span><span class="cnt">2 entries</span></div>
+    <div class="arc-title">Apple Neural Engine internals and verification</div>
+    <p class="arc-desc">Mutable LoRA adapter operator-form traps, warm swaps, and a 7.16 ms decision model port with the mask-leakage check that caught it.</p>
+  </button>
+</section>
+
+<div class="filter-bar" role="toolbar" aria-label="Filter entries by topic">
+  <button type="button" class="filter-btn active" data-filter="all">All (24)</button>
+  <button type="button" class="filter-btn" data-filter="flight">Flight &amp; PX4 (7)</button>
+  <button type="button" class="filter-btn" data-filter="learning">On-chip learning (13)</button>
+  <button type="button" class="filter-btn" data-filter="camera">Camera &amp; vision (5)</button>
+  <button type="button" class="filter-btn" data-filter="concurrency">Concurrency &amp; scale (5)</button>
+  <button type="button" class="filter-btn" data-filter="games">Real-time 60 Hz (5)</button>
+  <button type="button" class="filter-btn" data-filter="ane">Neural Engine (2)</button>
+  <span class="filter-count" id="filter-count">Showing 24 of 24</span>
+</div>
+
+<div id="entries">
+<article class="entry-card" data-arcs="camera learning">
   <a href="entries/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/"><img src="assets/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/card.jpg" alt="The AKD Sandbox app during the live session: a white mug in the camera, the chip's answer cup, and the panel checking the chip against two software models"></a>
   <div>
     <div class="date">2026-12-16</div>
@@ -28,7 +72,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="flight learning">
   <a href="entries/2026-12-14-akd1500-two-drones-each-learn-their-own-drift/"><img src="assets/2026-12-14-akd1500-two-drones-each-learn-their-own-drift/card.jpg" alt="Two drones seen from behind in a rendered hallway, both finished with learning on, each with its learned correction gauge"></a>
   <div>
     <div class="date">2026-12-14</div>
@@ -38,7 +82,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="flight learning">
   <a href="entries/2026-12-11-akd1500-learns-a-hidden-drift-in-flight/"><img src="assets/2026-12-11-akd1500-learns-a-hidden-drift-in-flight/card.jpg" alt="The same hallway course flown twice, side by side: with the chip's learning on the drone finishes, with it off it hits a wall; each side shows the view from behind the drone, the chip's learning gauge, a course map and the command"></a>
   <div>
     <div class="date">2026-12-11</div>
@@ -48,7 +92,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="flight">
   <a href="entries/2026-12-11-akd1500-flies-two-drones-at-once/"><img src="assets/2026-12-11-akd1500-flies-two-drones-at-once/card.jpg" alt="Two drones passing in a hallway seen from behind each one, the chip-use readout, the chip's timing strip, a live capture of drone A's chip traffic, drone B's recorded chip input and the course map"></a>
   <div>
     <div class="date">2026-12-11</div>
@@ -58,7 +102,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="flight">
   <a href="entries/2026-12-10-akd1500-flies-a-hallway-pilot/"><img src="assets/2026-12-10-akd1500-flies-a-hallway-pilot/card.jpg" alt="The post video: a photoreal replay of the chip-flown hallway flight, a live capture of the chip's input and 45 scores, a drone's-eye render and the depth camera image"></a>
   <div>
     <div class="date">2026-12-10</div>
@@ -68,7 +112,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="flight learning">
   <a href="entries/2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/"><img src="assets/2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/card.jpg" alt="Live capture: the colour camera, the chip input, its steering scores, the aisle from above and the chip's memory panel with the settled correction"></a>
   <div>
     <div class="date">2026-12-07</div>
@@ -78,7 +122,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="flight camera">
   <a href="entries/2026-12-06-akd1500-flies-from-a-colour-camera/"><img src="assets/2026-12-06-akd1500-flies-from-a-colour-camera/card.jpg" alt="Live capture: the colour camera, the brightness, contrast and motion views the chip receives, its nine steering scores and the aisle seen from above and from the side"></a>
   <div>
     <div class="date">2026-12-06</div>
@@ -88,7 +132,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="concurrency">
   <a href="entries/2026-12-05-akd1500-full-chip-eeg/"><img src="assets/2026-12-05-akd1500-full-chip-eeg/card.jpg" alt="Live capture: EEG channels, the spectrogram tiles the chip receives, the network layers and the chip score with its alarm line"></a>
   <div>
     <div class="date">2026-12-05</div>
@@ -98,7 +142,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="flight">
   <a href="entries/2026-12-05-akd1500-flies-a-simulated-drone/"><img src="assets/2026-12-05-akd1500-flies-a-simulated-drone/card.jpg" alt="Live capture: the simulated depth camera, the small views the chip receives, its nine steering scores and the aisle seen from above and from the side"></a>
   <div>
     <div class="date">2026-12-05</div>
@@ -108,7 +152,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="concurrency">
   <a href="entries/2026-12-02-akd1500-watches-cells/"><img src="assets/2026-12-02-akd1500-watches-cells/card.jpg" alt="Live capture: two dishes with each cell boxed in the colour of the chip's call, the notebook filling in beside them"></a>
   <div>
     <div class="date">2026-12-02</div>
@@ -118,7 +162,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="concurrency">
   <a href="entries/2026-12-01-akd1500-llm-concurrency/"><img src="assets/2026-12-01-akd1500-llm-concurrency/card.jpg" alt="Live capture: the vision network has moved to the GPU and the LLM's measured decode speed dips below the line it holds with the network on the AKD1500"></a>
   <div>
     <div class="date">2026-12-01</div>
@@ -128,7 +172,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="concurrency">
   <a href="entries/2026-12-01-akd1500-concurrency-gpu-stays-whole/"><img src="assets/2026-12-01-akd1500-concurrency/card.png" alt="Bar chart: GPU job change 0.0% with the side network on the AKD1500, 13.8% with it on the GPU"></a>
   <div>
     <div class="date">2026-12-01</div>
@@ -138,7 +182,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="games learning camera">
   <a href="entries/2026-12-01-akd1500-mario-empty-memory-own-eyes/"><img src="assets/2026-12-01-akd1500-mario-empty-memory-own-eyes/card.jpg" alt="Mario, empty memory to the flag in 33 attempts: a raw screen beside the chip's 960-bit view of it"></a>
   <div>
     <div class="date">2026-12-01</div>
@@ -148,7 +192,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="games learning">
   <a href="entries/2026-11-30-akd1500-mario-learns-from-deaths/"><img src="assets/2026-11-30-akd1500-mario-learns-from-deaths/card.jpg" alt="Mario dies at x=1818; the chip's memory shows 90 locked screens and the lessons it was taught"></a>
   <div>
     <div class="date">2026-11-30</div>
@@ -158,7 +202,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="games learning">
   <a href="entries/2026-11-30-akd1500-two-learners-pong/"><img src="assets/2026-11-30-akd1500-two-learners-pong/card.jpg" alt="Live view recorded during the run: the court mid-rally, each paddle moved by one learning core on the chip"></a>
   <div>
     <div class="date">2026-11-30</div>
@@ -168,7 +212,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="games learning">
   <a href="entries/2026-11-30-akd1500-pong-match-and-live-learning/"><img src="assets/2026-11-30-akd1500-pong-match-and-live-learning/card.jpg" alt="Recorded rally: the left and right paddles are each played by one core of the chip"></a>
   <div>
     <div class="date">2026-11-30</div>
@@ -178,7 +222,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="games">
   <a href="entries/2026-11-29-akd1500-mario-world-1-1-60hz/"><img src="assets/2026-11-29-akd1500-mario-world-1-1-60hz/card.jpg" alt="A frame from the run's recorded video: Mario mid-jump in World 1-1"></a>
   <div>
     <div class="date">2026-11-29</div>
@@ -188,7 +232,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="camera learning">
   <a href="entries/2026-11-29-akd1500-convolution-parts-relation-open/"><img src="assets/spatial-composition/spatial-composition.png" alt="Learned part filters, the supplied directional filter and the relation teaching attempts"></a>
   <div>
     <div class="date">2026-11-29</div>
@@ -198,7 +242,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="learning">
   <a href="entries/2026-11-29-akd1500-temporal-memory/" class="claim">History<br>36/36 jobs<br><small>selective write · one route</small></a>
   <div>
     <div class="date">2026-11-29</div>
@@ -208,7 +252,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="camera learning">
   <a href="entries/2026-11-29-akd1500-visual-memory-mug/"><img src="assets/visual-memory/mug-crop.jpg" alt="The mug is misclassified, 25 connections replaced, then recognized from another view"></a>
   <div>
     <div class="date">2026-11-29</div>
@@ -218,7 +262,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="learning">
   <a href="entries/2026-11-16-akd1500-error-gated-teaching-live/"><video src="assets/hal3-live/HAL3_LIVE_0d720c26_1080p60.mp4" poster="assets/hal3-live/finished.png" muted playsinline preload="metadata" aria-label="Live capture of the AKD1500 error-gated teaching run"></video></a>
   <div>
     <div class="date">2026-11-16</div>
@@ -228,7 +272,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="learning concurrency">
   <a href="entries/2026-11-16-akd1500-label-free-atlas/"><video src="assets/akd-atlas-live/preview.mp4" poster="assets/akd-atlas-live/atlas_map.png" autoplay muted loop playsinline aria-label="Sped-up preview of the live AKD1500 capture"></video></a>
   <div>
     <div class="date">2026-11-16</div>
@@ -238,7 +282,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="ane">
   <a href="entries/2026-09-22-kev-on-the-neural-engine/" class="claim">Kev-0.6B port<br>7.16 ms median<br><small>64 tokens · host + ANE</small></a>
   <div>
     <div class="date">2026-09-22</div>
@@ -248,7 +292,7 @@
   </div>
 </article>
 
-<article class="entry-card">
+<article class="entry-card" data-arcs="ane">
   <a href="entries/2026-08-27-adapters-operator-form/"><img src="assets/ane-adapters/decode_strip.png" alt="Selected successful glyph-decode examples from the deployed adapter"></a>
   <div>
     <div class="date">2026-08-27</div>
@@ -257,6 +301,7 @@
     <span class="tag">Neural Engine</span><span class="tag">adapters</span><span class="tag">research machine</span>
   </div>
 </article>
+</div>
 
 <h2 id="how">How we report</h2>
 <ul>
@@ -268,5 +313,52 @@
 
 </div></main>
 <footer><div class="wrap">Newest first. Entries index available evidence; availability and verification limits are stated per entry.</div></footer>
+<script>
+(function() {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#entries .entry-card'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var countEl = document.getElementById('filter-count');
+  var active = 'all';
+
+  function applyFilter(key, pushUrl) {
+    active = key || 'all';
+    var shown = 0;
+    cards.forEach(function(card) {
+      var arcs = (card.getAttribute('data-arcs') || '').split(/\s+/);
+      var match = (active === 'all') || (arcs.indexOf(active) !== -1);
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+    buttons.forEach(function(btn) {
+      var isMatch = btn.getAttribute('data-filter') === active;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+    if (countEl) {
+      countEl.textContent = 'Showing ' + shown + ' of ' + cards.length;
+    }
+    if (pushUrl && window.history && window.history.replaceState) {
+      var url = new URL(window.location.href);
+      if (active === 'all') url.searchParams.delete('arc');
+      else url.searchParams.set('arc', active);
+      window.history.replaceState(null, '', url.toString());
+    }
+  }
+
+  buttons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var key = btn.getAttribute('data-filter');
+      if (btn.classList.contains('arc-card') && active === key) {
+        applyFilter('all', true);
+      } else {
+        applyFilter(key, true);
+      }
+    });
+  });
+
+  var initArc = new URLSearchParams(window.location.search).get('arc');
+  if (initArc) applyFilter(initArc, false);
+})();
+</script>
 </body>
 </html>
