@@ -5,8 +5,19 @@
   <id>https://midasmulli.github.io/lab-notebook/</id>
   <link href="https://midasmulli.github.io/lab-notebook/" rel="alternate" type="text/html"/>
   <link href="https://midasmulli.github.io/lab-notebook/feed.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-16T12:00:00Z</updated>
+  <updated>2026-12-17T20:30:00Z</updated>
   <author><name>MidasMulli</name><uri>https://github.com/MidasMulli</uri></author>
+  <entry>
+    <title>The AKD1500 steered a sentry drone through a simulated house while a Jetson Nano sent each room to Meta Ray-Ban Display glasses: 59 of 60 patrols, every decision exact; a person in the living room was flagged 6 of 6 times, with no false alarms in the 44 views without her</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/" rel="alternate" type="text/html"/>
+    <updated>2026-12-17T20:30:00Z</updated>
+    <summary>A home sentry drone in a PX4 simulator, steered by the AKD1500 along a route drawn from the floor plan, and watched through Meta Ray-Ban Display glasses. A Jetson Nano followed each patrol and a small vision model on its GPU described every room. Across four chip sessions the drone finished 59 of 60 patrols with every chip decision equal to an exact software copy; when a woman stood in the living room the glasses showed an amber alert on all 6 patrols she was there.</summary>
+    <category term="AKD1500"/>
+    <category term="drone"/>
+    <category term="Jetson"/>
+    <category term="glasses"/>
+  </entry>
   <entry>
     <title>The AKD1500 learned desk objects from a laptop camera, on the chip: 7 of 10 right, every step exact; on 400 held-out photos the new encoder scored 303 of 360, the old one 233</title>
     <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/</id>

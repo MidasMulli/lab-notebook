@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AKD1500 steered a sentry drone through a simulated house while a Jetson Nano sent each room to Meta Ray-Ban Display glasses: 59 of 60 patrols, every decision exact; a person in the living room was flagged 6 of 6 times, with no false alarms in the 44 views without her · Lab notebook</title>
+<meta name="description" content="A home sentry drone in a PX4 simulator, steered by the AKD1500 along a route drawn from the floor plan, and watched through Meta Ray-Ban Display glasses. A Jetson Nano followed each patrol and a small vision model on its GPU described every room. Across four chip sessions the drone finished 59 of 60 patrols with every chip decision equal to an exact software copy; when a woman stood in the living room the glasses showed an amber alert on all 6 patrols she was there.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/">
+<meta property="og:title" content="The AKD1500 steered a sentry drone through a simulated house while a Jetson Nano sent each room to Meta Ray-Ban Display glasses: 59 of 60 patrols, every decision exact; a person in the living room was flagged 6 of 6 times, with no false alarms in the 44 views without her">
+<meta property="og:description" content="A home sentry drone in a PX4 simulator, steered by the AKD1500 along a route drawn from the floor plan, and watched through Meta Ray-Ban Display glasses. A Jetson Nano followed each patrol and a small vision model on its GPU described every room. Across four chip sessions the drone finished 59 of 60 patrols with every chip decision equal to an exact software copy; when a woman stood in the living room the glasses showed an amber alert on all 6 patrols she was there.">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The AKD1500 steered a sentry drone through a simulated house while a Jetson Nano sent each room to Meta Ray-Ban Display glasses: 59 of 60 patrols, every decision exact; a person in the living room was flagged 6 of 6 times, with no false alarms in the 44 views without her">
+<meta name="twitter:description" content="A home sentry drone in a PX4 simulator, steered by the AKD1500 along a route drawn from the floor plan, and watched through Meta Ray-Ban Display glasses. A Jetson Nano followed each patrol and a small vision model on its GPU described every room. Across four chip sessions the drone finished 59 of 60 patrols with every chip decision equal to an exact software copy; when a woman stood in the living room the glasses showed an amber alert on all 6 patrols she was there.">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/card.jpg">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>The AKD1500 steered a sentry drone through a simulated house while a Jetson Nano sent each room to Meta Ray-Ban Display glasses: 59 of 60 patrols, every decision exact; a person in the living room was flagged 6 of 6 times, with no false alarms in the 44 views without her</h1>
+  <div class="meta">2026-12-17 · <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">Jetson</span><span class="tag">glasses</span></div>
+</div></header>
+<main><div class="wrap">
+<figure><video src="../../assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/sentry_patrol_glasses_720p60.mp4" poster="../../assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/film_poster.jpg" controls muted playsinline preload="metadata" aria-label="Four panels: the glasses screen recording with an amber person alert, the same flight in 3D, the chip's input pixels and chosen move, and live telemetry"></video><figcaption>One minute of the last session (12-17, 1:07:30 to 1:08:30 PM), played in real time. Top left: the operator's screen recording from the glasses; the card turns amber when the vision model says a person is in the living room. Top right: the same minute replayed in 3D from the path the chip flew, with the woman shown as she was on that patrol. Bottom left: the exact input the chip received at that moment (24 x 40 pixels in three channels: the depth ahead, a wide view, and the drone's own motion with an eight-column route strip) and the move it chose. Bottom right: telemetry from the simulator, the chip's and relay's logs, and the Nano's log. The chip makes every steering decision; the flight relay draws the route strip from the floor plan; the Nano follows the drone and runs the vision model; a second computer runs the flight simulator and renders the camera views.</figcaption></figure>
+<p class="claim">Limits first: the house, the drone, the camera and the person are simulated, the simulator's sensor noise was set to a tenth of its standard setting, and the photos are renders. Within those limits: the AKD1500 flew 59 of 60 patrols with every decision equal to an exact software copy and inside the loop's timing, while a Jetson Nano described each room on its GPU and sent it to Meta Ray-Ban Display glasses; with a woman standing in the living room on 6 of 10 patrols, the glasses showed an alert on all 6 and on none of the 44 views without her.</p>
+<h3>Numbers</h3>
+<table>
+  <tr><th>Chip session (12-17)</th><th>Patrols finished, chip</th><th>Same patrols, software copy</th><th>Chip decisions equal to the software copy</th></tr>
+  <tr><td>30 houses it had never seen, route from the floor plan only</td><td>30 of 30</td><td>30 of 30</td><td>17,192 of 17,192</td></tr>
+  <tr><td>The showcase house, 10 patrols, glasses live</td><td>10 of 10</td><td>10 of 10</td><td>5,546 of 5,546</td></tr>
+  <tr><td>The same, again (the first glasses recording had failed)</td><td>9 of 10 (it clipped a lamp at the last corner)</td><td>10 of 10</td><td>5,348 of 5,348</td></tr>
+  <tr><td>The same, with a woman in the living room on 6 patrols</td><td>10 of 10</td><td>10 of 10</td><td>5,530 of 5,530</td></tr>
+  <tr><td>Total</td><td>59 of 60</td><td>60 of 60</td><td>33,616 of 33,616</td></tr>
+</table>
+<table>
+  <tr><th>Measure</th><th>Result</th></tr>
+  <tr><td>Person alerts, last session (bars set before the person was ever rendered: at least 5 of 6, at most 2 of 44)</td><td>6 of 6 living-room photos with her in view; 0 of the 44 photos without her (24 of them taken while she was in the house). The software arm flew the empty house: 0 alerts in 49 rooms</td></tr>
+  <tr><td>Loop timing, every session (bars: transport median 1.5 ms, p99 3.0 ms; simulator lag median 40 ms, p99 70 ms)</td><td>transport median 0.40 to 0.84 ms, p99 0.83 to 1.62 ms; simulator lag median 20 ms in every flight, worst p99 36 to 40 ms; 0 late steps</td></tr>
+  <tr><td>Nano work beside the chip</td><td>its own copy of the floor-plan route on the CPU in 9 to 15 ms per patrol, to follow the patrol and time the photos; per room, a 3D render on the second computer (0.4 to 0.7 s) and the vision model on the Nano's GPU (about 1 to 2 s for the sentence, under 1 s for the person question), 50 rooms per 10 patrols, about 7 to 8% of the chip patrols' time</td></tr>
+  <tr><td>What a description costs the flight loop</td><td>chip transport +0.01 to +0.02 ms while the vision model runs; the chip's own time per decision moved by at most 0.003 ms (about 2 ms median)</td></tr>
+</table>
+<h3>The part worth knowing</h3>
+<p>The pilot and the vision model do not share a world. The chip steers from a depth view of the house's walls and furniture, and its route strip comes from the floor plan alone (drawn by the flight relay), so it has to see the lamp and the plant itself. The woman exists only in the photoreal camera views, so the pilot never sees her; only the vision model does, and the drone's path stays well clear of where she stands. A sentry that had to avoid people would need them in the pilot's view too.</p>
+<p>The brain on the Nano decides that a room has been checked from the drone's position, not from the flight's outcome. On the one patrol where the drone clipped the lamp, it had already passed every room, so the glasses still said "Patrol complete: 5 rooms checked".</p>
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Host versus chip: the chip makes every steering decision from the depth picture and a route strip; PX4's own controller turns each decision into motor commands. The flight relay on a second computer draws the route strip from the floor plan, runs the PX4 simulator and renders the photos. The Nano relays frames to the chip, keeps its own copy of the route to follow the patrol and time the photos, and runs the vision model (Qwen2.5-VL 3B) on its GPU; its route copy does not steer the drone. The Mac serves the glasses page. The Patrol button on the glasses starts the session; the other buttons do not reach the drone.</li>
+  <li>Simulation only: PX4's built-in simulator, run at 0.6 of real time so every decision fits the loop's timing (the film plays in real time, so the drone looks slower than it flies in the simulator), with sensor noise at one tenth of its standard setting (no comparison with a real drone's sensors was made). At three tenths the same pilot finished 18 of 20 test flights in software, and it has not been flown at the standard setting. The route strip and the photo positions use the simulator's true position, not the drone's own estimate.</li>
+  <li>The photos are renders. One person model in one pose and one spot, in daylight. The yes or no question to the vision model names what it is looking for, and its descriptions are its own reading and sometimes wrong: twice it described her as walking or looking out of a window while she stood still.</li>
+  <li>Three of the four sessions fly one house; the 30 new houses are the stronger test of the pilot. The 3D view in the film is a replay of a recorded flight, not a measurement.</li>
+  <li>From about 1:13 PM the brain's messages to the glasses timed out 38 times, most likely because the Wi-Fi link between the Nano and the Mac slowed; the chip patrols kept all five room checks, and one software patrol lost one. No power was measured and no speed comparison is claimed.</li>
+</ul>
+</div>
+<h3>Check it yourself</h3>
+<ul>
+  <li>Each chip session was preregistered, independently reviewed and preflighted, and run as a single attempt on the operator's go; the person test's bars were filed before the person was first rendered. Separately written recounts from the raw files agreed on every number in every session. Two departures from the plan are recorded with the results: in the second showcase session the sealed readout crashed in a descriptive section and was rerun with that one line fixed outside the seal (the rows were unaffected), and in the person session one answer was read before its photo, against the planned order. Run records, raw files and the recounts are kept with the lab's internal audit; public evidence bundles follow.</li>
+  <li>Research index: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/RESEARCH_INDEX.md">akd1500-lab/docs/RESEARCH_INDEX.md</a>.</li>
+  <li>Earlier simulated-drone entries: <a href="../2026-12-05-akd1500-flies-a-simulated-drone/">the chip flies a simulated drone</a> and <a href="../2026-12-14-akd1500-two-drones-each-learn-their-own-drift/">two drones, each learning its own drift</a> (different pilots).</li>
+  <li>Earlier entries: <a href="../../">all entries</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

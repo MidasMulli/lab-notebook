@@ -9,11 +9,11 @@
 <meta property="og:url" content="https://midasmulli.github.io/lab-notebook/">
 <meta property="og:title" content="Lab notebook · learning on real edge hardware">
 <meta property="og:description" content="An independent lab studying on-chip learning, closed-loop control and heterogeneous inference on BrainChip&#x27;s AKD1500, Jetson Orin Nano and Apple&#x27;s Neural Engine, with controls, source records and explicit limits.">
-<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/card.jpg">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lab notebook · learning on real edge hardware">
 <meta name="twitter:description" content="An independent lab studying on-chip learning, closed-loop control and heterogeneous inference on BrainChip&#x27;s AKD1500, Jetson Orin Nano and Apple&#x27;s Neural Engine, with controls, source records and explicit limits.">
-<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/card.jpg">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/card.jpg">
 <link rel="alternate" type="application/atom+xml" title="Lab notebook" href="feed.xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -29,17 +29,17 @@
 <div class="arcs-heading">Research arcs (click to filter)</div>
 <section class="arcs" aria-label="Research arcs">
   <button type="button" class="arc-card" data-filter="flight">
-    <div class="arc-kicker"><span>AKD1500 · PX4</span><span class="cnt">7 entries</span></div>
+    <div class="arc-kicker"><span>AKD1500 · PX4</span><span class="cnt">8 entries</span></div>
     <div class="arc-title">Closed-loop flight and in-flight drift learning</div>
     <p class="arc-desc">From depth and colour pilots to two PX4 quadcopters sharing one AKD1500 and each learning its own hidden drift in flight.</p>
   </button>
   <button type="button" class="arc-card" data-filter="camera">
-    <div class="arc-kicker"><span>AKD1500 · Vision</span><span class="cnt">5 entries</span></div>
+    <div class="arc-kicker"><span>AKD1500 · Vision</span><span class="cnt">6 entries</span></div>
     <div class="arc-title">Live camera and on-chip visual memory</div>
     <p class="arc-desc">From a single mug update and convolution part filters to live MacBook camera lessons with a new encoder (303 of 360 vs 233).</p>
   </button>
   <button type="button" class="arc-card" data-filter="concurrency">
-    <div class="arc-kicker"><span>Jetson · Co-scheduling</span><span class="cnt">5 entries</span></div>
+    <div class="arc-kicker"><span>Jetson · Co-scheduling</span><span class="cnt">6 entries</span></div>
     <div class="arc-title">Heterogeneous concurrency and full-chip scale</div>
     <p class="arc-desc">Keeping a busy GPU or 4B LLM intact beside the AKD1500 (0.3% vs 6.7% slowdown), live cell scoring and a 31-unit EEG network.</p>
   </button>
@@ -51,19 +51,28 @@
 </section>
 
 <div class="filter-bar" role="toolbar" aria-label="Filter entries by topic">
-  <button type="button" class="filter-btn active" data-filter="all">All (24)</button>
-  <button type="button" class="filter-btn" data-filter="flight">Flight &amp; PX4 (7)</button>
+  <button type="button" class="filter-btn active" data-filter="all">All (25)</button>
+  <button type="button" class="filter-btn" data-filter="flight">Flight &amp; PX4 (8)</button>
   <button type="button" class="filter-btn" data-filter="learning">On-chip learning (13)</button>
-  <button type="button" class="filter-btn" data-filter="camera">Camera &amp; vision (5)</button>
-  <button type="button" class="filter-btn" data-filter="concurrency">Concurrency &amp; scale (5)</button>
+  <button type="button" class="filter-btn" data-filter="camera">Camera &amp; vision (6)</button>
+  <button type="button" class="filter-btn" data-filter="concurrency">Concurrency &amp; scale (6)</button>
   <button type="button" class="filter-btn" data-filter="games">Real-time 60 Hz (5)</button>
   <button type="button" class="filter-btn" data-filter="ane">Neural Engine (2)</button>
-  <span class="filter-count" id="filter-count">Showing 24 of 24</span>
+  <span class="filter-count" id="filter-count">Showing 25 of 25</span>
 </div>
 
 <div id="entries">
+<article class="entry-card" data-arcs="flight camera concurrency">
+  <a href="entries/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/"><img src="assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/card.jpg" alt="Four panels: the Sentry card on Meta Ray-Ban Display glasses with a photo of a woman in the living room and an amber alert, the same flight in 3D, the chip input pixels and its chosen move, and telemetry" loading="lazy"></a>
+  <div>
+    <div class="date">2026-12-17</div>
+    <h2><a href="entries/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/">The AKD1500 steered a sentry drone through a simulated house while a Jetson Nano sent each room to Meta Ray-Ban Display glasses: 59 of 60 patrols, every decision exact; a person in the living room was flagged 6 of 6 times, with no false alarms in the 44 views without her</a></h2>
+    <p>A home sentry drone in a PX4 simulator, steered by the AKD1500 along a route drawn from the floor plan, and watched through Meta Ray-Ban Display glasses. A Jetson Nano followed each patrol and a small vision model on its GPU described every room. Across four chip sessions the drone finished 59 of 60 patrols with every chip decision equal to an exact software copy; when a woman stood in the living room the glasses showed an amber alert on all 6 patrols she was there.</p>
+    <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">Jetson</span><span class="tag">glasses</span>
+  </div>
+</article>
 <article class="entry-card" data-arcs="camera learning">
-  <a href="entries/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/"><img src="assets/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/card.jpg" alt="The AKD Sandbox app during the live session: a white mug in the camera, the chip's answer cup, and the panel checking the chip against two software models"></a>
+  <a href="entries/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/"><img src="assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/card.jpg" alt="The AKD Sandbox app during the live session: a white mug in the camera, the chip's answer cup, and the panel checking the chip against two software models"></a>
   <div>
     <div class="date">2026-12-16</div>
     <h2><a href="entries/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/">The AKD1500 learned desk objects from a laptop camera, on the chip: 7 of 10 right, every step exact; on 400 held-out photos the new encoder scored 303 of 360, the old one 233</a></h2>
