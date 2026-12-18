@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AKD1500 decided both when and what to learn in live 60 Hz Pong without host labels: 8 of 8 returns, 0 play-frame edits, and a matched CPU load check · Lab notebook</title>
+<meta name="description" content="With on-chip learning kept on continuously and a constant class, the AKD1500 edited its memory only on the two post-miss frames carrying a ball-out cue and reached 8 of 8 first returns (vs 0 of 8 without the cue), matching host-taught Stage B. Under heavy GPU and CPU load, both the chip (780 us) and a real-time CPU copy (9.8 us) held 60 Hz with 0 late ticks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-03-akd1500-decides-when-and-what-to-learn-pong/">
+<meta property="og:title" content="An AKD1500 decided both when and what to learn in live 60 Hz Pong without host labels: 8 of 8 returns, 0 play-frame edits, and a matched CPU load check">
+<meta property="og:description" content="With on-chip learning kept on continuously and a constant class, the AKD1500 edited its memory only on the two post-miss frames carrying a ball-out cue and reached 8 of 8 first returns (vs 0 of 8 without the cue), matching host-taught Stage B. Under heavy GPU and CPU load, both the chip (780 us) and a real-time CPU copy (9.8 us) held 60 Hz with 0 late ticks.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="An AKD1500 decided both when and what to learn in live 60 Hz Pong without host labels: 8 of 8 returns, 0 play-frame edits, and a matched CPU load check">
+<meta name="twitter:description" content="With on-chip learning kept on continuously and a constant class, the AKD1500 edited its memory only on the two post-miss frames carrying a ball-out cue and reached 8 of 8 first returns (vs 0 of 8 without the cue), matching host-taught Stage B. Under heavy GPU and CPU load, both the chip (780 us) and a real-time CPU copy (9.8 us) held 60 Hz with 0 late ticks.">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>An AKD1500 decided both when and what to learn in live 60 Hz Pong without host labels: 8 of 8 returns, 0 play-frame edits, and a matched CPU load check</h1>
+  <div class="meta">2026-12-03 · <span class="tag">AKD1500</span><span class="tag">on-chip learning</span><span class="tag">real-time</span></div>
+  <div class="meta">Written December 18, 2026 from the closed records.</div>
+</div></header>
+<main><div class="wrap">
+
+<p class="claim">Limits first: the input wiring that routes the ball-out cue into the learning window was compiled once by design, it is one paddle against a wall on a fixed 32-rally court, and a matched CPU copy runs roughly 80x faster per decision at this small size. Within that, with learning kept on continuously and a single constant class, the AKD1500 changed its stored memory only on the two frames carrying its own miss cue, left every play frame untouched, and reached 8 of 8 evaluation returns (vs 0 of 8 when the cue stayed off), matching our earlier host-taught Stage B run without any host lesson timing or teacher label. In a paired heavy-load check, both the chip loop and a real-time CPU copy held 60 Hz with 0 late decisions.</p>
+
+<h3>Numbers: self-teaching Pong (SELF1)</h3>
+<table>
+  <tr><th>Measure</th><th>Online (miss cue active)</th><th>No-consequence control (cue off)</th></tr>
+  <tr><td>Learning-on chip jobs</td><td>2,338</td><td>868</td></tr>
+  <tr><td>Post-miss frames sent with active cue</td><td>2</td><td>0 (32 inactive out frames)</td></tr>
+  <tr><td>Memory edits made by the chip</td><td>2 (rallies 0 and 1, on the out frames only; 0 edits on any play frame)</td><td>0</td></tr>
+  <tr><td>First-serve returns (E0 / E1 / E2)</td><td>6 / 8, 8 / 8, 8 / 8 (54 total play returns)</td><td>0 / 8, 0 / 8, 0 / 8 (0 total)</td></tr>
+  <tr><td>Payloads and inputs equal to frozen forecast</td><td>2,338 / 2,338</td><td>868 / 868</td></tr>
+  <tr><td>Post-rally memory snapshots equal to forecast</td><td>32 / 32</td><td>32 / 32</td></tr>
+  <tr><td>Late 60 Hz decisions / wake slips > 2 ms</td><td>0 / 0 (worst slip 1.8 us; worst decision 0.80 ms)</td><td>0 / 0 (worst slip 14.5 us; worst decision 0.80 ms)</td></tr>
+</table>
+
+<h3>Numbers: matched heavy-load check (SELF1_LOAD)</h3>
+<p>Load holder on the Jetson Orin Nano: a 4B LLM (Q4_K_M) running continuously on the GPU (83 to 99% GR3D median) plus 6 CPU workers (100% CPU median across all 6 cores, ~5.3 of 7.5 GB RAM in use).</p>
+<table>
+  <tr><th>Leg (all 2,338 jobs, 2 edits, 6/8/8 returns exact)</th><th>Priority &amp; load</th><th>Decision median / p99 / max</th><th>Worst slip</th><th>Slips &gt; 2 ms / late</th></tr>
+  <tr><td>Chip (AKD1500), no load</td><td>SCHED_FIFO 50, core 2, idle</td><td>737 / 762 / 799 us</td><td>1.8 us</td><td>0 / 0</td></tr>
+  <tr><td>Chip (AKD1500), loaded</td><td>SCHED_FIFO 50, core 2, loaded</td><td>780 / 833 / 937 us</td><td>34.7 us</td><td>0 / 0</td></tr>
+  <tr><td>CPU twin, loaded (leg 1 / leg 2)</td><td>SCHED_FIFO 50, core 2, loaded</td><td>9.8 / 22.2 / 46.9 us (leg 2: 9.7 / 18.4 / 70.3 us)</td><td>3.4 us / 0.3 us</td><td>0 / 0</td></tr>
+  <tr><td>CPU twin, loaded (normal priority)</td><td>Normal OS priority, core 2, loaded</td><td>11.1 / 20.0 / 24.3 us</td><td>23.9 ms</td><td>585 / 2</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>In <a href="../2026-11-30-akd1500-pong-match-and-live-learning/">Stage B</a> three days earlier, the host watched for each miss, paused to decide the right paddle direction, and sent a labelled teaching pulse. Here the host never picked a lesson time, a teaching label, a memory record or a weight: it only stepped the court and showed the post-miss court with the ball-out cue on. All 3,206 learning-on payloads matched the exact forecast, removing the host's two choices with the same 8 of 8 outcome.</p>
+<p>The heavy-load check is equally informative: the chip's median decision time rose only 6% (737 to 780 us) under 99% GPU and 100% CPU load, and held 60 Hz cleanly. At equal real-time priority, however, the CPU twin ran in ~10 us (about 80x faster) and also missed zero deadlines. At this tiny model size, OS scheduling priority rather than silicon offload decided whether 60 Hz held.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>The input routing that directs the ball-out cue into the learning window was compiled once by the host; the chip did not invent that wiring.</li>
+  <li>One paddle against a wall, fixed 32-rally schedule, designed comparison cues. No claim of generality beyond this court.</li>
+  <li>The C++ software twin of the exact rule reproduces every payload and memory snapshot. This proves autonomous silicon execution of a designed self-teaching loop, not a new learning principle or a speed win over CPU.</li>
+  <li>The chip loop was tested only at SCHED_FIFO 50 on core 2, not at normal OS priority. Its host thread wakes on the same scheduler, so no host-scheduling independence is claimed.</li>
+  <li>No effect on the co-running LLM's token speed was measured in this run, and no electrical power was measured.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Both SELF1 and SELF1_LOAD were pre-registered, reviewed, preflighted, run as single physical attempts on the operator's go, and independently recounted from raw logs (independent recounts agreed on every claim; returns follow from byte-identical payloads and inputs). Raw records and recounts stay in the lab's internal audit; public evidence bundles follow.</li>
+  <li>Earlier Pong entries: <a href="../2026-11-30-akd1500-pong-match-and-live-learning/">Stage A and Stage B live learning</a> and <a href="../2026-11-30-akd1500-two-learners-pong/">two cores learning in one match</a>.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

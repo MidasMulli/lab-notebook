@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What two months on a physical AKD1500 actually showed: mechanism, task value, and where a CPU still wins · Lab notebook</title>
+<meta name="description" content="A cross-arc synthesis of two months of pre-registered AKD1500 hardware runs on a Jetson Orin Nano: separating proven on-chip learning mechanisms, closed-loop task wins, honest value misses, and where a CPU or GPU remains faster.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-18-akd1500-what-two-months-on-silicon-showed/">
+<meta property="og:title" content="What two months on a physical AKD1500 actually showed: mechanism, task value, and where a CPU still wins">
+<meta property="og:description" content="A cross-arc synthesis of two months of pre-registered AKD1500 hardware runs on a Jetson Orin Nano: separating proven on-chip learning mechanisms, closed-loop task wins, honest value misses, and where a CPU or GPU remains faster.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What two months on a physical AKD1500 actually showed: mechanism, task value, and where a CPU still wins">
+<meta name="twitter:description" content="A cross-arc synthesis of two months of pre-registered AKD1500 hardware runs on a Jetson Orin Nano: separating proven on-chip learning mechanisms, closed-loop task wins, honest value misses, and where a CPU or GPU remains faster.">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>What two months on a physical AKD1500 actually showed: mechanism, task value, and where a CPU still wins</h1>
+  <div class="meta">2026-12-18 · <span class="tag">AKD1500</span><span class="tag">synthesis</span><span class="tag">on-chip learning</span></div>
+</div></header>
+<main><div class="wrap">
+
+<p class="claim">Limits first: this page summarizes closed, pre-registered hardware runs on one AKD1500 M.2 card hosted on a Jetson Orin Nano between October 14 and December 18, 2026. Every flight in our record is PX4 software-in-the-loop simulation with the physical chip in the loop; no physical drone has flown yet. This page introduces no new hardware run and claims no electrical energy win. Putting all arcs side by side shows a clear split: the chip supports a broad set of autonomous on-chip learning mechanisms, delivers genuine simulated closed-loop flight gains and steady card timing under GPU load beside heavy vision or language models, and still loses raw single-network speed to an idle Jetson CPU core or GPU.</p>
+
+<h3>Three separate questions, answered from the record</h3>
+<table>
+  <tr><th>Question</th><th>What the hardware runs support</th><th>Where the evidence stops or fails</th></tr>
+  <tr><td>1. What learning mechanisms run bit-exact on the chip?</td><td>Single-class record self-allocation, input-gated learning with constant mode, prediction-error gating (<a href="../2026-11-16-akd1500-error-gated-teaching-live/">2 of 48 gates opened</a>), self-timed and self-labelled live Pong learning (<a href="../2026-12-03-akd1500-decides-when-and-what-to-learn-pong/">8/8</a>), plastic admission managers, dual-source consensus protection, teacher-to-student transfer and revision, contradiction retirement without bank reset, 32-step host-sleeping SRAM feedback loops, multi-bank selective repair, and isolated multi-memory programs beside a live pilot.</td><td>Where a CPU copy was run on those October and December synthetic mechanism tests, it also passed, usually faster. Bitwise hardware exactness proves substrate capability, not a task or efficiency win over software.</td></tr>
+  <tr><td>2. Where did on-chip learning clearly improve a real or closed-loop task?</td><td>In-flight drift adaptation on simulated PX4 software-in-the-loop quadcopters (physical chip in the loop, no real aircraft): <a href="../2026-12-11-akd1500-learns-a-hidden-drift-in-flight/">single drone (+0.267)</a>, <a href="../2026-12-14-akd1500-two-drones-each-learn-their-own-drift/">two drones on one chip (+0.385 / +0.365)</a>, and <a href="../2026-12-18-akd1500-two-room-memories-in-flight/">two room-specific memories in a simulated house sentry (17 of 60 [0.283] vs 1 of 60 [0.017], +0.267, 11 better / 9 tied / 0 worse)</a>. Separately, upgrading the on-chip visual encoder (E5p) raised 400-photo CORe50 recall from <a href="../2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/">233 to 303 of 360</a> (p = 0.014).</td><td>Documented misses stand beside those wins: new-scene world-model recall (0 hits), sealed Mario confirmation (+2.66 pp missed its 5 pp bar), changing-physics Pong (12/48 missed 65%), later-session E5p re-learning (46/60 with or without new lessons), and spatial-relation convolution learning (unlearned in two attempts).</td></tr>
+  <tr><td>3. How does the chip compare on speed and concurrency on a Jetson Orin Nano?</td><td>Timing stays near-flat when the Nano GPU is saturated: <a href="../2026-12-01-akd1500-llm-concurrency/">0.3% 4B LLM decode loss vs 6.7% on GPU</a>, <a href="../2026-12-09-akd1500-px4-size-sweep-and-gpu-load/">+0.03 ms p99 under TensorRT + CPU load while Jetson CPU slowed 1.354x</a>, and <a href="../2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/">59 of 60 simulated sentry patrols across four sessions (30 + 10 + 9 + 10)</a>, with chip time moving at most 0.003 ms while Qwen2.5-VL 3B ran on the Nano GPU in the three glasses sessions.</td><td>On raw latency, an idle in-process CPU core beats the chip on our tested pilots (<a href="../2026-12-09-akd1500-px4-size-sweep-and-gpu-load/">0.60 ms chip equals 0.60 ms in-process Akida software forward, and 0.27 to 0.28 ms ONNX Runtime on one CPU core</a>), on 60 Hz Pong (<a href="../2026-12-03-akd1500-decides-when-and-what-to-learn-pong/">9.8 us vs 780 us under matched real-time priority</a>), and on larger host-staged programs (3 to 4x per-MAC staging tax above about 1 MB).</td></tr>
+</table>
+
+<h3>The unbridged gap that shapes what comes next</h3>
+<p>Looking across the full notebook exposes a clean split between our <a href="../2026-10-25-akd1500-autonomous-plasticity-primitives/">October and November autonomous plasticity primitives</a> and our December vision and flight systems. Almost every self-gating and memory-management mechanism (admission managers, dual-source consensus, contradiction retirement, teacher-to-student transfer, and chip-decided teaching) was qualified on small synthetic streams or Pong, while the December drone and camera systems still leaned on the host to decide when to teach and which memory to address.</p>
+<p>Bringing those halves together points to three concrete next steps now that the <a href="../2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/">physical Holybro X500 V2 parts are ordered</a>: (1) retraining and validating the sentry pilot for the real X500 geometry, depth-camera field of view and sensor noise before flight; (2) moving from host-routed room memories toward shared on-chip perception feeding multiple isolated memories; and (3) wiring chip-initiated gating, consensus and retirement into real embodied learning loops rather than keeping them confined to synthetic streams.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Every result summarized here inherits the stated boundary of its source entry. Every flight study used PX4 software-in-the-loop simulation with the physical chip in the loop; no real aircraft has flown.</li>
+  <li>No calibrated card-only electrical power claim is made; power measurement work is parked.</li>
+  <li>Every speed comparison depends on network family, quantisation, memory staging and host scheduling priority; none establishes a universal chip ceiling.</li>
+  <li>Internal toolchain work and unpublished internal tests are excluded from this public summary.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Full chronological index of public studies and preserved failures: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/RESEARCH_INDEX.md">akd1500-lab/docs/RESEARCH_INDEX.md</a>.</li>
+  <li>October archive with portable software-only audit scripts: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/history/through-20261025.md">akd1500-lab/docs/history/through-20261025.md</a>.</li>
+  <li>November release: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/NOVEMBER_2026.md">akd1500-lab/docs/NOVEMBER_2026.md</a>.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

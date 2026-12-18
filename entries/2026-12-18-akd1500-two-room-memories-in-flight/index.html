@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One AKD1500 flew a simulated house sentry drone and learned separate drift corrections for two rooms in simulated flight: 17 of 60 patrols completed with learning on vs 1 of 60 off · Lab notebook</title>
+<meta name="description" content="One program on the AKD1500 held the house sentry pilot and two separate on-chip learning memories, one for the dining room and one for the living room. Across 20 unseen houses with room-specific sideways drift, patrols completed rose from 1 of 60 (0.017) with learning off to 17 of 60 (0.283) with learning on (+0.267, 11 houses better, 9 tied, 0 worse), with all 45,276 pilot outputs and 1,561 learning steps exact.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-18-akd1500-two-room-memories-in-flight/">
+<meta property="og:title" content="One AKD1500 flew a simulated house sentry drone and learned separate drift corrections for two rooms in simulated flight: 17 of 60 patrols completed with learning on vs 1 of 60 off">
+<meta property="og:description" content="One program on the AKD1500 held the house sentry pilot and two separate on-chip learning memories, one for the dining room and one for the living room. Across 20 unseen houses with room-specific sideways drift, patrols completed rose from 1 of 60 (0.017) with learning off to 17 of 60 (0.283) with learning on (+0.267, 11 houses better, 9 tied, 0 worse), with all 45,276 pilot outputs and 1,561 learning steps exact.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="One AKD1500 flew a simulated house sentry drone and learned separate drift corrections for two rooms in simulated flight: 17 of 60 patrols completed with learning on vs 1 of 60 off">
+<meta name="twitter:description" content="One program on the AKD1500 held the house sentry pilot and two separate on-chip learning memories, one for the dining room and one for the living room. Across 20 unseen houses with room-specific sideways drift, patrols completed rose from 1 of 60 (0.017) with learning off to 17 of 60 (0.283) with learning on (+0.267, 11 houses better, 9 tied, 0 worse), with all 45,276 pilot outputs and 1,561 learning steps exact.">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>One AKD1500 flew a simulated house sentry drone and learned separate drift corrections for two rooms in simulated flight: 17 of 60 patrols completed with learning on vs 1 of 60 off</h1>
+  <div class="meta">2026-12-18 · <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">PX4</span><span class="tag">on-chip learning</span></div>
+</div></header>
+<main><div class="wrap">
+
+<p class="claim">Limits first: the houses, physics and depth camera are simulated (PX4 software-in-the-loop), the disturbance is a room-dependent sideways drift added to the velocity command, the host builds each memory's input and selects which room memory runs on each step, and the comparison is the same chip with learning off rather than a software estimator. Within that, one AKD1500 held the house sentry pilot and two isolated on-chip learning memories in one resident program (one for the dining room, one for the living room). Across 20 houses, each flown for three patrols with learning on and three with learning off, completion rose from 1 of 60 (0.017) with learning off to 17 of 60 (0.283) with learning on (paired +0.267, 95% bootstrap interval +0.150 to +0.383; 11 houses better, 9 tied, 0 worse). Absolute completion under drift remained low, and no physical drone has flown. All 45,276 pilot decisions and 1,561 learning steps matched independent replays exactly.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Measure</th><th>Learning on (arm Q)</th><th>Learning off (arm F, same chip and houses)</th></tr>
+  <tr><td>Patrol completion rate (20 houses x 3 patrols)</td><td>17 of 60 (0.283)</td><td>1 of 60 (0.017)</td></tr>
+  <tr><td>Paired house difference (Q minus F)</td><td colspan="2">+0.267, 95% bootstrap interval +0.150 to +0.383 (11 houses better, 9 tied, 0 worse)</td></tr>
+  <tr><td>Pilot decisions checked (all 45,276 ticks)</td><td colspan="2">45,276 / 45,276 chip outputs bitwise equal to a fresh Akida software forward on the logged inputs</td></tr>
+  <tr><td>On-chip learning jobs checked</td><td>1,561 (bank A 1,065, bank B 496): every score, reset and snapshot exact against an independent replay; 0 faults across 118 room visits</td><td>0 learning jobs, 0 calm-zone trims</td></tr>
+  <tr><td>Pre-flight isolation probe on recorded frames (V2S probe)</td><td colspan="2">Same resident program: pilot 2.016 ms median / 2.112 ms p99, learn step 0.269 ms median / 0.278 ms p99; no change to the idle memory at any snapshot; 1,068 + 300 pilot outputs and 753 learning scores exact</td></tr>
+  <tr><td>Live simulator timing</td><td>Gap share > 100 ms: 5 / 25,779 (0.019%), max gap 108 ms</td><td>Gap share > 100 ms: 8 / 19,497 (0.041%)</td></tr>
+  <tr><td>Relay summary latency (worst patrol)</td><td colspan="2">20 ms median, 40 ms 99th percentile; 0 kernel faults; card released cleanly</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>Earlier hallway drift runs (<a href="../2026-12-11-akd1500-learns-a-hidden-drift-in-flight/">single drone</a> and <a href="../2026-12-14-akd1500-two-drones-each-learn-their-own-drift/">two drones</a>) needed one correction per drone. A house patrol has rooms with different air currents, so one shared correction fights the wrong room. Putting two isolated learning memories beside the sentry pilot in one resident chip program let each room build its own trim without overwriting the other.</p>
+<p>An earlier flight attempt on the same setup finished +0.233 (+0.133 to +0.333; 0 / 0.15 / 0.55 by patrol with learning on vs 0 / 0 / 0 off), but withheld its claim under a pre-registered trim-audit clause because 3 of 120 room visits fired their opening learning job on the exact tick the drone entered the room. Fixing that logging rule and running a fresh pre-registered rerun cleared every row with 0 faults across all 118 room visits. One bank-B job was routed while the drone was outside the living room (logged as descriptive).</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Simulated houses, PX4 software-in-the-loop physics and depth views. No real aircraft flew here.</li>
+  <li>The host builds each memory's lean input from the pilot's steering, chooses which room memory to query or update on each tick, and turns the chip's reply into the flown trim. It is not an on-chip visual encoder fanning directly into the two memories.</li>
+  <li>The comparison is the same chip with learning off, not a software drift estimator.</li>
+  <li>Absolute completion with learning on (17 of 60, 0.283) remains low and recovers part of the room-drift loss across repeated patrols rather than matching calm-air patrols; an earlier software study on the float parent showed most recovery landing on patrols 2 and 3 as memories fill.</li>
+  <li>Per-tick latency arrays were not saved during the simulated flight; the 20 / 40 ms figures come from the relay's per-patrol summaries. No power or speed advantage over CPU is claimed.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Both the pre-flight isolation probe and the simulated room-learning rerun were pre-registered, independently reviewed and preflighted, run as single attempts, and independently recounted from the raw chip logs with agreement on every row. Raw logs and recounts stay in the lab's internal audit; public evidence bundles follow.</li>
+  <li>Related entries: <a href="../2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/">sentry patrol to Meta Ray-Ban Display glasses</a>, <a href="../2026-12-14-akd1500-two-drones-each-learn-their-own-drift/">two drones learning drift</a>, and <a href="../2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/">the physical X500 build check</a>.</li>
+  <li>Research index: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/RESEARCH_INDEX.md">akd1500-lab/docs/RESEARCH_INDEX.md</a>.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

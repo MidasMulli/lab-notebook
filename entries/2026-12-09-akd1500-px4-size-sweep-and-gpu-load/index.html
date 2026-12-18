@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PX4 simulated flight gates, GPU-load timing and a 9-size sweep on the AKD1500: +0.03 ms under GPU load, 3 to 4x host-staging cost above 1 MB, and an in-process CPU still wins raw latency · Lab notebook</title>
+<meta name="description" content="Three sealed simulated PX4 flight gates with the physical chip (216,015 chip outputs bitwise exact, 0 late ticks) plus a nine-size pilot sweep from 1.8M to 102M multiply-accumulates (91 KB to 5.67 MB). Under GPU+CPU load the chip moved +0.03 ms while Jetson CPU slowed 1.354x, yet one in-process CPU core remained faster at every tested size.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-09-akd1500-px4-size-sweep-and-gpu-load/">
+<meta property="og:title" content="PX4 simulated flight gates, GPU-load timing and a 9-size sweep on the AKD1500: +0.03 ms under GPU load, 3 to 4x host-staging cost above 1 MB, and an in-process CPU still wins raw latency">
+<meta property="og:description" content="Three sealed simulated PX4 flight gates with the physical chip (216,015 chip outputs bitwise exact, 0 late ticks) plus a nine-size pilot sweep from 1.8M to 102M multiply-accumulates (91 KB to 5.67 MB). Under GPU+CPU load the chip moved +0.03 ms while Jetson CPU slowed 1.354x, yet one in-process CPU core remained faster at every tested size.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PX4 simulated flight gates, GPU-load timing and a 9-size sweep on the AKD1500: +0.03 ms under GPU load, 3 to 4x host-staging cost above 1 MB, and an in-process CPU still wins raw latency">
+<meta name="twitter:description" content="Three sealed simulated PX4 flight gates with the physical chip (216,015 chip outputs bitwise exact, 0 late ticks) plus a nine-size pilot sweep from 1.8M to 102M multiply-accumulates (91 KB to 5.67 MB). Under GPU+CPU load the chip moved +0.03 ms while Jetson CPU slowed 1.354x, yet one in-process CPU core remained faster at every tested size.">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>PX4 simulated flight gates, GPU-load timing and a 9-size sweep on the AKD1500: +0.03 ms under GPU load, 3 to 4x host-staging cost above 1 MB, and an in-process CPU still wins raw latency</h1>
+  <div class="meta">2026-12-09 · <span class="tag">AKD1500</span><span class="tag">PX4</span><span class="tag">concurrency</span><span class="tag">scale</span></div>
+  <div class="meta">Written December 18, 2026 from the closed records.</div>
+</div></header>
+<main><div class="wrap">
+
+<p class="claim">Limits first: courses, physics and depth are simulated (PX4 software-in-the-loop), the larger sweep networks use tiled untrained weights, and no power was measured. Within that, three sealed PX4 flight sessions on a Jetson Orin Nano produced 216,015 of 216,015 chip outputs bitwise equal to software with 0 late ticks, and chip step time moved +0.03 ms at p99 while a TensorRT ResNet-50 and two CPU workers slowed the Jetson's own CPU cores by 1.354x. Across a separate nine-size sweep from 1.8M to 102M multiply-accumulates (91 KB to 5.67 MB), every size ran bitwise exact on the chip via host-RAM staging above about 1 MB, host staging cost 3.1 to 3.9x per multiply-accumulate, and a single in-process ONNX Runtime CPU core remained faster than the chip at every size.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>Session / benchmark</th><th>Chip result</th><th>Reference / comparison</th></tr>
+  <tr><td>R1 gate, pilot R0 (Dec 8, 316 flights)</td><td>135,264 / 135,264 outputs bitwise exact; 0 late ticks; completion 0.380</td><td>Software arm completion 0.266 (descriptive; identical outputs)</td></tr>
+  <tr><td>P4 gate, pilot P3-BASE (Dec 9, 80 flights)</td><td>40,119 / 40,119 outputs exact; 0 late ticks; completion 0.550</td><td>Software arm completion 0.450 (descriptive)</td></tr>
+  <tr><td>Load gate, R0 under TRT ResNet-50 + 2 CPU workers (Dec 9, 80 flights)</td><td>40,632 / 40,632 exact; 0 late ticks; chip p99 moved +0.03 ms; completion 0.475</td><td>Jetson CPU arithmetic loop slowed 1.354x (1.18x GPU alone) while OS reported full clock; CPU pilot cost GPU job 0.6% throughput</td></tr>
+  <tr><td>Flying pilot latency correction (small 24x32x3 net, 5 of 32 units)</td><td>Chip 0.51 to 0.60 ms</td><td>In-process Akida software forward 0.60 ms (GPU busy); ONNX Runtime 1 CPU core 0.27 to 0.28 ms</td></tr>
+  <tr><td>Nine-size sweep (Dec 9, 1.8M to 102M MAC, 91 KB to 5.67 MB)</td><td>11 / 11 arm-by-variant runs exact (300 / 300 frames each); 75 to 78 ms near 100M MAC (host-staged)</td><td>1 CPU core 13 to 15 ms near 100M MAC (GPU busy; 10 to 11 ms idle). No latency crossover at load on or off</td></tr>
+  <tr><td>Host-RAM staging vs card-RAM staging (two sizes run both ways)</td><td>+1.067 ms (3.10x) and +4.301 ms (3.88x); ~0.78 ms vs ~0.21 ms per million MAC</td><td>Host staging clears single-pass programs above ~1 MB (verified to 5.67 MB), at a 3 to 4x compute-scaling cost</td></tr>
+  <tr><td>Host CPU per inference</td><td>Chip path used 2 to 3x less host CPU than 1-core CPU forward (polling thread ~7.6% of job latency on host-staged runs)</td><td>Saves under 5% of one core at 15 Hz for sizes that fit the 66.7 ms tick; the three ~100M MAC variants missed the 66.7 ms tick</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>Two corrections came directly out of these runs. First, an earlier reading that the chip was about 1 ms faster than a CPU compared the chip against a software forward reached over a localhost RPC hop. Moving the same forward in-process brought Akida software to 0.60 ms (matching the chip) and ONNX Runtime on one CPU core to 0.27 ms. Second, programs larger than about 1 MB do run cleanly on a single pass via host-RAM staging, verified bit-exact up to 5.67 MB, but the 3.1 to 3.9x per-MAC penalty means large host-staged models fall further behind the Jetson CPU rather than crossing over ahead of it.</p>
+<p>What the chip actually bought on the Jetson was timing stability under heavy GPU load: +0.03 ms at p99 while the Jetson's own CPU arithmetic loop took 1.354x as long (1.18x with the GPU load alone) with no drop in reported OS clock frequency.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Simulated PX4 flight courses and perfect depth for R1, P4 and the load gate. Completion gaps between chip and software arms are descriptive because outputs were bitwise identical.</li>
+  <li>One registered row failed on the load gate: the kernel-log continuity check could not be proven because root-run tegrastats under load flooded the ring buffer (reproduced without the card; persistent journal showed 0 faults). That row stays failed as registered.</li>
+  <li>Larger sweep variants used tiled, untrained weights, batch size 1, and no background load during the sweep itself. Two even larger variants did not map in one pass due to layout rather than a proven chip ceiling.</li>
+  <li>These timings describe one network family (5 to 27 of 32 units) and our current staging path, not a universal chip limit. No power was measured.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>All four sessions (R1, P4, Load gate, Crossover phase B) were pre-registered, sealed and independently recounted from raw logs. Summary records are indexed in <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/RESEARCH_INDEX.md">akd1500-lab/docs/RESEARCH_INDEX.md</a> and <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/README.md">akd1500-lab/README.md</a>.</li>
+  <li>Follow-on PX4 entries: <a href="../2026-12-10-akd1500-flies-a-hallway-pilot/">hallway pilot</a>, <a href="../2026-12-11-akd1500-flies-two-drones-at-once/">two drones at once</a>, and <a href="../2026-12-11-akd1500-learns-a-hidden-drift-in-flight/">in-flight drift learning</a>.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

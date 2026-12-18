@@ -5,8 +5,29 @@
   <id>https://midasmulli.github.io/lab-notebook/</id>
   <link href="https://midasmulli.github.io/lab-notebook/" rel="alternate" type="text/html"/>
   <link href="https://midasmulli.github.io/lab-notebook/feed.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-18T19:12:50Z</updated>
+  <updated>2026-12-18T23:00:00Z</updated>
   <author><name>MidasMulli</name><uri>https://github.com/MidasMulli</uri></author>
+  <entry>
+    <title>What two months on a physical AKD1500 actually showed: mechanism, task value, and where a CPU still wins</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-18-akd1500-what-two-months-on-silicon-showed/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-18-akd1500-what-two-months-on-silicon-showed/" rel="alternate" type="text/html"/>
+    <updated>2026-12-18T23:00:00Z</updated>
+    <summary>A cross-arc synthesis of our closed AKD1500 runs from October 14 through December 18: separating autonomous on-chip learning mechanisms, simulated closed-loop flight gains, documented misses, steady timing under GPU load, and where an idle Jetson CPU core still wins raw speed.</summary>
+    <category term="AKD1500"/>
+    <category term="synthesis"/>
+    <category term="on-chip learning"/>
+  </entry>
+  <entry>
+    <title>One AKD1500 flew a simulated house sentry drone and learned separate drift corrections for two rooms in simulated flight: 17 of 60 patrols completed with learning on vs 1 of 60 off</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-18-akd1500-two-room-memories-in-flight/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-18-akd1500-two-room-memories-in-flight/" rel="alternate" type="text/html"/>
+    <updated>2026-12-18T22:55:00Z</updated>
+    <summary>One program held the sentry pilot and two isolated learning memories (dining room and living room). Across 20 houses with room-dependent drift, completion rose from 1 of 60 (0.017) to 17 of 60 (0.283) (paired +0.267, 11 better, 9 tied, 0 worse), with all 45,276 pilot outputs and 1,561 learning steps exact.</summary>
+    <category term="AKD1500"/>
+    <category term="drone"/>
+    <category term="PX4"/>
+    <category term="on-chip learning"/>
+  </entry>
   <entry>
     <title>The parts for a real AKD1500 drone are ordered: a Holybro X500 with a depth camera, its wiring, weight and balance checked on paper before anything arrives</title>
     <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/</id>
@@ -84,6 +105,17 @@
     <category term="Jetson"/>
   </entry>
   <entry>
+    <title>PX4 simulated flight gates, GPU-load timing and a 9-size sweep on the AKD1500: +0.03 ms under GPU load, 3 to 4x host-staging cost above 1 MB, and an in-process CPU still wins raw latency</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-09-akd1500-px4-size-sweep-and-gpu-load/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-09-akd1500-px4-size-sweep-and-gpu-load/" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T21:30:00Z</updated>
+    <summary>216,015 chip outputs bitwise exact across three sealed simulated PX4 sessions with the physical chip (+0.03 ms p99 under GPU+CPU load while Jetson CPU slowed 1.354x), plus a nine-size sweep from 91 KB to 5.67 MB. Host staging scales to 5.67 MB at a 3 to 4x per-MAC cost, and one in-process CPU core stays faster at every size (0.27 vs 0.51 ms).</summary>
+    <category term="AKD1500"/>
+    <category term="PX4"/>
+    <category term="concurrency"/>
+    <category term="scale"/>
+  </entry>
+  <entry>
     <title>An AKD1500 kept a crosswind correction in its own learning memory while flying a simulated drone: 6 of 10 courses against 0 of 10 with the memory never written</title>
     <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/</id>
     <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/" rel="alternate" type="text/html"/>
@@ -126,6 +158,16 @@
     <category term="drone"/>
     <category term="closed loop"/>
     <category term="Jetson"/>
+  </entry>
+  <entry>
+    <title>An AKD1500 decided both when and what to learn in live 60 Hz Pong without host labels: 8 of 8 returns, 0 play-frame edits, and a matched CPU load check</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-03-akd1500-decides-when-and-what-to-learn-pong/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-03-akd1500-decides-when-and-what-to-learn-pong/" rel="alternate" type="text/html"/>
+    <updated>2026-12-03T14:50:00Z</updated>
+    <summary>Learning stayed on continuously at a constant class; the chip edited its memory only on the two post-miss cue frames (2,338/2,338 payloads exact, 32/32 banks exact, 0 late ticks), matching host-taught Stage B. Under heavy GPU+CPU load, both the chip (780 us) and a matched real-time CPU copy (9.8 us) held 60 Hz.</summary>
+    <category term="AKD1500"/>
+    <category term="on-chip learning"/>
+    <category term="real-time"/>
   </entry>
   <entry>
     <title>An AKD1500 classified every cell in two time-lapse dishes as the frames arrived, and the host kept a live notebook from its calls; the chip also scored every nucleus of a screening plate</title>
@@ -258,6 +300,16 @@
     <category term="AKD1500"/>
     <category term="on-chip learning"/>
     <category term="biology"/>
+  </entry>
+  <entry>
+    <title>October 2026 archive: autonomous on-chip learning primitives qualified on physical AKD1500 silicon</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-10-25-akd1500-autonomous-plasticity-primitives/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-10-25-akd1500-autonomous-plasticity-primitives/" rel="alternate" type="text/html"/>
+    <updated>2026-10-25T20:00:00Z</updated>
+    <summary>Index of the October 23 to 25 foundation studies: input-gated learning, plastic admission control, dual-source consensus protection, teacher-to-student transfer and revision, contradiction retirement, single-class self-allocation, and 32-step host-sleeping SRAM feedback. Synthetic mechanism proofs where CPU controls also passed.</summary>
+    <category term="AKD1500"/>
+    <category term="on-chip learning"/>
+    <category term="archive"/>
   </entry>
   <entry>
     <title>A decision model on the Neural Engine, and the test that a broken port still passes</title>

@@ -29,17 +29,17 @@
 <div class="arcs-heading">Research arcs (click to filter)</div>
 <section class="arcs" aria-label="Research arcs">
   <button type="button" class="arc-card" data-filter="flight">
-    <div class="arc-kicker"><span>AKD1500 · PX4</span><span class="cnt">9 entries</span></div>
+    <div class="arc-kicker"><span>AKD1500 · PX4</span><span class="cnt">12 entries</span></div>
     <div class="arc-title">Closed-loop flight and in-flight drift learning</div>
     <p class="arc-desc">From depth and colour pilots to two PX4 quadcopters sharing one AKD1500 and each learning its own hidden drift in flight.</p>
   </button>
   <button type="button" class="arc-card" data-filter="camera">
-    <div class="arc-kicker"><span>AKD1500 · Vision</span><span class="cnt">6 entries</span></div>
+    <div class="arc-kicker"><span>AKD1500 · Vision</span><span class="cnt">7 entries</span></div>
     <div class="arc-title">Live camera and on-chip visual memory</div>
     <p class="arc-desc">From a single mug update and convolution part filters to live MacBook camera lessons with a new encoder (303 of 360 vs 233).</p>
   </button>
   <button type="button" class="arc-card" data-filter="concurrency">
-    <div class="arc-kicker"><span>Jetson · Co-scheduling</span><span class="cnt">6 entries</span></div>
+    <div class="arc-kicker"><span>Jetson · Co-scheduling</span><span class="cnt">9 entries</span></div>
     <div class="arc-title">Heterogeneous concurrency and full-chip scale</div>
     <p class="arc-desc">Keeping a busy GPU or 4B LLM intact beside the AKD1500 (0.3% vs 6.7% slowdown), live cell scoring and a 31-unit EEG network.</p>
   </button>
@@ -51,17 +51,35 @@
 </section>
 
 <div class="filter-bar" role="toolbar" aria-label="Filter entries by topic">
-  <button type="button" class="filter-btn active" data-filter="all">All (26)</button>
-  <button type="button" class="filter-btn" data-filter="flight">Flight &amp; PX4 (9)</button>
-  <button type="button" class="filter-btn" data-filter="learning">On-chip learning (13)</button>
-  <button type="button" class="filter-btn" data-filter="camera">Camera &amp; vision (6)</button>
-  <button type="button" class="filter-btn" data-filter="concurrency">Concurrency &amp; scale (6)</button>
-  <button type="button" class="filter-btn" data-filter="games">Real-time 60 Hz (5)</button>
+  <button type="button" class="filter-btn active" data-filter="all">All (31)</button>
+  <button type="button" class="filter-btn" data-filter="flight">Flight &amp; PX4 (12)</button>
+  <button type="button" class="filter-btn" data-filter="learning">On-chip learning (17)</button>
+  <button type="button" class="filter-btn" data-filter="camera">Camera &amp; vision (7)</button>
+  <button type="button" class="filter-btn" data-filter="concurrency">Concurrency &amp; scale (9)</button>
+  <button type="button" class="filter-btn" data-filter="games">Real-time 60 Hz (7)</button>
   <button type="button" class="filter-btn" data-filter="ane">Neural Engine (2)</button>
-  <span class="filter-count" id="filter-count">Showing 26 of 26</span>
+  <span class="filter-count" id="filter-count">Showing 31 of 31</span>
 </div>
 
 <div id="entries">
+<article class="entry-card" data-arcs="flight learning camera concurrency games">
+  <a href="entries/2026-12-18-akd1500-what-two-months-on-silicon-showed/" class="claim">Oct 14 to Dec 18<br>2 months on silicon<br><small>mechanism · value · speed</small></a>
+  <div>
+    <div class="date">2026-12-18</div>
+    <h2><a href="entries/2026-12-18-akd1500-what-two-months-on-silicon-showed/">What two months on a physical AKD1500 actually showed: mechanism, task value, and where a CPU still wins</a></h2>
+    <p>A cross-arc synthesis of our closed AKD1500 runs from October 14 through December 18: separating autonomous on-chip learning mechanisms, simulated closed-loop flight gains, documented misses, steady timing under GPU load, and where an idle Jetson CPU core still wins raw speed.</p>
+    <span class="tag">AKD1500</span><span class="tag">synthesis</span><span class="tag">on-chip learning</span>
+  </div>
+</article>
+<article class="entry-card" data-arcs="flight learning">
+  <a href="entries/2026-12-18-akd1500-two-room-memories-in-flight/" class="claim">2 room banks<br>17 / 60 vs 1 / 60<br><small>+0.267 · 11 better · 0 worse</small></a>
+  <div>
+    <div class="date">2026-12-18</div>
+    <h2><a href="entries/2026-12-18-akd1500-two-room-memories-in-flight/">One AKD1500 flew a simulated house sentry drone and learned separate drift corrections for two rooms in simulated flight: 17 of 60 patrols completed with learning on vs 1 of 60 off</a></h2>
+    <p>One program held the sentry pilot and two isolated learning memories (dining room and living room). Across 20 houses with room-dependent drift, completion rose from 1 of 60 (0.017) to 17 of 60 (0.283) (paired +0.267, 11 better, 9 tied, 0 worse), with all 45,276 pilot outputs and 1,561 learning steps exact. Host builds bank inputs and routes rooms; simulated PX4.</p>
+    <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">PX4</span><span class="tag">on-chip learning</span>
+  </div>
+</article>
 <article class="entry-card" data-arcs="flight">
   <a href="entries/2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/"><img src="assets/2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/card.jpg" alt="A 3D render of the Holybro X500 V2 drone build: carbon frame, four motors and props, a Jetson heatsink on top, the depth camera on the nose and the battery under the rails" loading="lazy"></a>
   <div>
@@ -81,7 +99,7 @@
   </div>
 </article>
 <article class="entry-card" data-arcs="camera learning">
-  <a href="entries/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/"><img src="assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/card.jpg" alt="The AKD Sandbox app during the live session: a white mug in the camera, the chip's answer cup, and the panel checking the chip against two software models"></a>
+  <a href="entries/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/"><img src="assets/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/card.jpg" alt="The AKD Sandbox app during the live session: a white mug in the camera, the chip's answer cup, and the panel checking the chip against two software models"></a>
   <div>
     <div class="date">2026-12-16</div>
     <h2><a href="entries/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/">The AKD1500 learned desk objects from a laptop camera, on the chip: 7 of 10 right, every step exact; on 400 held-out photos the new encoder scored 303 of 360, the old one 233</a></h2>
@@ -130,6 +148,16 @@
   </div>
 </article>
 
+<article class="entry-card" data-arcs="flight concurrency">
+  <a href="entries/2026-12-09-akd1500-px4-size-sweep-and-gpu-load/" class="claim">9 sizes<br>+0.03 ms<br><small>1.8M to 102M MAC · load check</small></a>
+  <div>
+    <div class="date">2026-12-09</div>
+    <h2><a href="entries/2026-12-09-akd1500-px4-size-sweep-and-gpu-load/">PX4 simulated flight gates, GPU-load timing and a 9-size sweep on the AKD1500: +0.03 ms under GPU load, 3 to 4x host-staging cost above 1 MB, and an in-process CPU still wins raw latency</a></h2>
+    <p>216,015 chip outputs bitwise exact across three sealed simulated PX4 sessions with the physical chip (+0.03 ms p99 under GPU+CPU load while Jetson CPU slowed 1.354x), plus a nine-size sweep from 91 KB to 5.67 MB. Host staging scales to 5.67 MB at a 3 to 4x per-MAC cost, and one in-process CPU core stays faster at every size (0.27 vs 0.51 ms).</p>
+    <span class="tag">AKD1500</span><span class="tag">PX4</span><span class="tag">concurrency</span><span class="tag">scale</span>
+  </div>
+</article>
+
 <article class="entry-card" data-arcs="flight learning">
   <a href="entries/2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/"><img src="assets/2026-12-07-akd1500-keeps-a-crosswind-correction-in-its-memory/card.jpg" alt="Live capture: the colour camera, the chip input, its steering scores, the aisle from above and the chip's memory panel with the settled correction"></a>
   <div>
@@ -167,6 +195,16 @@
     <h2><a href="entries/2026-12-05-akd1500-flies-a-simulated-drone/">An AKD1500 flew a simulated drone through 10 unseen cluttered courses in a closed loop: 8 flown end to end on the first version, 9 on the second, every chip output exact</a></h2>
     <p>Fifteen times a second the chip scored nine steering moves from a small depth image and the drone took the top one. Every output matched the software copy. The camera feed, not the chip, was the fix that made flying possible. Simulated world and depth camera, trained off the chip, learning off.</p>
     <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">closed loop</span><span class="tag">Jetson</span>
+  </div>
+</article>
+
+<article class="entry-card" data-arcs="games learning concurrency">
+  <a href="entries/2026-12-03-akd1500-decides-when-and-what-to-learn-pong/" class="claim">SELF1<br>8 / 8 returns<br><small>0 host labels · 0 play edits</small></a>
+  <div>
+    <div class="date">2026-12-03</div>
+    <h2><a href="entries/2026-12-03-akd1500-decides-when-and-what-to-learn-pong/">An AKD1500 decided both when and what to learn in live 60 Hz Pong without host labels: 8 of 8 returns, 0 play-frame edits, and a matched CPU load check</a></h2>
+    <p>Learning stayed on continuously at a constant class; the chip edited its memory only on the two post-miss cue frames (2,338/2,338 payloads exact, 32/32 banks exact, 0 late ticks), matching host-taught Stage B. Under heavy GPU+CPU load, both the chip (780 us) and a matched real-time CPU copy (9.8 us) held 60 Hz.</p>
+    <span class="tag">AKD1500</span><span class="tag">on-chip learning</span><span class="tag">real-time</span>
   </div>
 </article>
 
@@ -297,6 +335,16 @@
     <h2><a href="entries/2026-11-16-akd1500-label-free-atlas/">An AKD1500 learned a cell-profile memory without labels, filmed live</a></h2>
     <p>8,192 unlabelled mouse-cell profiles, 60 source labels for a host readout, and 9,511 cells from another mouse: 63.6 to 69.0% balanced agreement, versus 18.3 to 23.1% for untrained memory.</p><p class="meta">Sped-up preview. The entry includes the full real-time take.</p>
     <span class="tag">AKD1500</span><span class="tag">on-chip learning</span><span class="tag">biology</span>
+  </div>
+</article>
+
+<article class="entry-card" data-arcs="learning">
+  <a href="entries/2026-10-25-akd1500-autonomous-plasticity-primitives/" class="claim">Oct archive<br>9 primitives<br><small>gating · consensus · transfer</small></a>
+  <div>
+    <div class="date">2026-10-25</div>
+    <h2><a href="entries/2026-10-25-akd1500-autonomous-plasticity-primitives/">October 2026 archive: autonomous on-chip learning primitives qualified on physical AKD1500 silicon</a></h2>
+    <p>Index of the October 23 to 25 foundation studies: input-gated learning, plastic admission control, dual-source consensus protection, teacher-to-student transfer and revision, contradiction retirement, single-class self-allocation, and 32-step host-sleeping SRAM feedback. Synthetic mechanism proofs where CPU controls also passed.</p>
+    <span class="tag">AKD1500</span><span class="tag">on-chip learning</span><span class="tag">archive</span>
   </div>
 </article>
 

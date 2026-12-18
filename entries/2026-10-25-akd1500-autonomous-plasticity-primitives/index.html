@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>October 2026 archive: autonomous on-chip learning primitives qualified on physical AKD1500 silicon · Lab notebook</title>
+<meta name="description" content="Index of our October 23 to 25, 2026 physical AKD1500 foundation studies: input-gated learning, plastic admission control, dual-source consensus protection, teacher-to-student transfer and revision, contradiction retirement, single-class self-allocation, and 32-step host-sleeping SRAM feedback loops.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-10-25-akd1500-autonomous-plasticity-primitives/">
+<meta property="og:title" content="October 2026 archive: autonomous on-chip learning primitives qualified on physical AKD1500 silicon">
+<meta property="og:description" content="Index of our October 23 to 25, 2026 physical AKD1500 foundation studies: input-gated learning, plastic admission control, dual-source consensus protection, teacher-to-student transfer and revision, contradiction retirement, single-class self-allocation, and 32-step host-sleeping SRAM feedback loops.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="October 2026 archive: autonomous on-chip learning primitives qualified on physical AKD1500 silicon">
+<meta name="twitter:description" content="Index of our October 23 to 25, 2026 physical AKD1500 foundation studies: input-gated learning, plastic admission control, dual-source consensus protection, teacher-to-student transfer and revision, contradiction retirement, single-class self-allocation, and 32-step host-sleeping SRAM feedback loops.">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>October 2026 archive: autonomous on-chip learning primitives qualified on physical AKD1500 silicon</h1>
+  <div class="meta">2026-10-25 · <span class="tag">AKD1500</span><span class="tag">on-chip learning</span><span class="tag">archive</span></div>
+  <div class="meta">Written December 18, 2026 from the closed records.</div>
+</div></header>
+<main><div class="wrap">
+
+<p class="claim">Limits first: every study summarized below is a small, synthetic mechanism qualification on one physical AKD1500 hosted on a Jetson Orin Nano, where matched CPU dictionary or neural controls also passed (and ran faster). None establishes a CPU speed or calibrated energy advantage. Together, however, these October 23 to 25 runs established the core autonomous on-chip plasticity building blocks that underpin the later November and December experiments, with portable numeric archives and software-only audit scripts published in <code>akd1500-lab</code>.</p>
+
+<h3>Qualified mechanisms (all physical silicon, independently reconstructed)</h3>
+<table>
+  <tr><th>Mechanism</th><th>Physical result</th><th>Control / stated limit</th></tr>
+  <tr><td>Input-gated learning (constant mode and class)</td><td>Learning stayed enabled continuously; queries left memory unchanged while outcome inputs triggered edits. 6/6 changed-rule checks, 42/42 retained, 576/576 sealed trajectory predictions.</td><td>511/576 for frozen and disconnected-feedback controls; CPU faster; GPU co-running showed no resource advantage.</td></tr>
+  <tr><td>Learning controls learning (plastic admission manager)</td><td>A plastic manager bank controlled whether a separate protected consequence bank was allowed to learn: 120/120 revisit, 480/480 held-out ordering.</td><td>170/480 always-open, 150/480 frozen; freezing or severing the manager dropped 96/96 to 30/96. CPU repeat-admission also passed 480/480.</td></tr>
+  <tr><td>Dual-source consensus protection</td><td>Two learned source cohorts regulated student memory updates: disagreement kept student RAM unchanged (864/864) and corroboration admitted revisions (864/864); swapped faulty source 288/288.</td><td>Agreement is not truth: when both sources were given the same false fact, recall dropped to 0/72. CPU agreement also passed.</td></tr>
+  <tr><td>Teacher-to-student transfer and repeated revision</td><td>A learned source bank transferred associations into separate student banks at constant class 0 with zero host outcome decode (288/288 vs 0/288 cut/frozen), and later revised students across 12 reversals (3,456/3,456 with teacher path silent).</td><td>2,592/3,456 for frozen/cut-link controls; synthetic 4 to 6 cue domain; CPU dictionaries also passed.</td></tr>
+  <tr><td>Contradiction and record reuse without bank reset</td><td>Prediction-error gate plus contradictory teaching retired obsolete responses across 12 alternating reversals in an 8-record bank while protecting two unrelated memories: 1,728/1,728 read-only probes.</td><td>1,001/1,728 without retirement, 1,299/1,728 frozen. Separate overloaded-bank pressure test failed (48/96); general eviction remains open.</td></tr>
+  <tr><td>Single-class record self-allocation</td><td>32 plastic records shared one constant class; the chip selected which record to allocate and update with no context-ID label: 80/80 allocations, 20/20 original IDs retained, 640/640 held-out windows.</td><td>20/80 for trained-frozen bank; engineered 4-symbol basis; CPU dictionary passed.</td></tr>
+  <tr><td>SRAM-carried context and host-sleeping feedback</td><td>Outputs stayed in device SRAM across steps: 480/480 same-symbol context disambiguation, 1,280/1,280 learned transition trajectories (vs 309/1,280 frozen), 120/120 resident reversals, and 32 dependent learning steps while the Nano worker slept.</td><td>Finite programmed cycles and schedules; CPU controls passed.</td></tr>
+  <tr><td>Selective upstream repair across connected banks</td><td>Three connected plastic populations on six units: recognition-only repair recovered 64/64 changed signals while retaining 64/64 old signals and leaving downstream banks byte-identical (vs 16/64 frozen).</td><td>All-fully-connected path; a separate mixed-layer handoff failed and is preserved in the archive.</td></tr>
+  <tr><td>Large-bank addressing guard and host-sleep offload</td><td>Caught a high-address learning alias above record 6,500 on external-weight memory and verified a bounded class-window workaround across 11,264 allocated records (24/24 updates exact, 0 host weight writes). Separately, sleeping between completion checks cut caller CPU by 95% (7.69 to 0.36 ms).</td><td>Class-window host dispatcher; optimized CPU still ran faster (1.23 ms vs 7.93 ms on 64x64 images).</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p>This notebook began publishing standalone entries in November, so without this archive index it is easy to miss how much autonomous on-chip machinery was already verified before the drone and live-camera campaigns began. Equally important are the preserved failures alongside them: overloaded-bank eviction pressure, mixed-layer handoff collapse, high-address external-memory aliasing, and an October 28 new-scene world-model screen that returned 0 memory hits and failed its usefulness gate.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>All mechanisms above were tested on synthetic cues or compact features, with engineered encodings and finite host-paced schedules.</li>
+  <li>Matched CPU controls passed every accuracy gate and beat the chip on raw per-call speed.</li>
+  <li>No calibrated card-only electrical power measurement is established by these runs.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Full October 2026 write-up, preserved failures, release videos and hardware-free audit commands: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/history/through-20261025.md">akd1500-lab/docs/history/through-20261025.md</a>.</li>
+  <li>October 28 baselines and failed new-scene usefulness screen: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/STATUS.md">akd1500-lab/docs/STATUS.md</a>.</li>
+  <li>Later autonomous learning entries: <a href="../2026-11-16-akd1500-error-gated-teaching-live/">prediction-error gating live</a> and <a href="../2026-12-03-akd1500-decides-when-and-what-to-learn-pong/">chip decides when and what to learn in Pong</a>.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
