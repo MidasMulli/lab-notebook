@@ -5,8 +5,18 @@
   <id>https://midasmulli.github.io/lab-notebook/</id>
   <link href="https://midasmulli.github.io/lab-notebook/" rel="alternate" type="text/html"/>
   <link href="https://midasmulli.github.io/lab-notebook/feed.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-17T20:30:00Z</updated>
+  <updated>2026-12-18T19:12:50Z</updated>
   <author><name>MidasMulli</name><uri>https://github.com/MidasMulli</uri></author>
+  <entry>
+    <title>The parts for a real AKD1500 drone are ordered: a Holybro X500 with a depth camera, its wiring, weight and balance checked on paper before anything arrives</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/" rel="alternate" type="text/html"/>
+    <updated>2026-12-18T19:12:50Z</updated>
+    <summary>A real indoor drone for the chip that has been flying our simulated house patrols: a Holybro X500 V2 with a Pixhawk 6C, a Jetson Orin Nano Super carrying the AKD1500 card, an OAK-D Pro depth camera and an optical-flow sensor. Nothing is built yet; the wiring, weight, balance and settings were checked against the makers&#x27; documents, and six problems turned up on paper.</summary>
+    <category term="AKD1500"/>
+    <category term="drone"/>
+    <category term="build"/>
+  </entry>
   <entry>
     <title>The AKD1500 steered a sentry drone through a simulated house while a Jetson Nano sent each room to Meta Ray-Ban Display glasses: 59 of 60 patrols, every decision exact; a person in the living room was flagged 6 of 6 times, with no false alarms in the 44 views without her</title>
     <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/</id>

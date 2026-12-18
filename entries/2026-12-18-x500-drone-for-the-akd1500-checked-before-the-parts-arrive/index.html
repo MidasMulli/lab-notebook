@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The parts for a real AKD1500 drone are ordered: a Holybro X500 with a depth camera, its wiring, weight and balance checked on paper before anything arrives</title>
+<meta name="description" content="A real indoor drone for the chip that has been flying our simulated house patrols: a Holybro X500 V2 with a Pixhawk 6C, a Jetson Orin Nano Super carrying the AKD1500 card, an OAK-D Pro depth camera and an optical-flow sensor. Nothing is built yet; this is the design, checked against the makers&#x27; documents so arrival-day measurements have something fixed to compare against.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/">
+<meta property="og:title" content="The parts for a real AKD1500 drone are ordered: a Holybro X500 with a depth camera, its wiring, weight and balance checked on paper before anything arrives">
+<meta property="og:description" content="A real indoor drone for the chip that has been flying our simulated house patrols: a Holybro X500 V2 with a Pixhawk 6C, a Jetson Orin Nano Super carrying the AKD1500 card, an OAK-D Pro depth camera and an optical-flow sensor. Nothing is built yet; this is the design, checked against the makers&#x27; documents so arrival-day measurements have something fixed to compare against.">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The parts for a real AKD1500 drone are ordered: a Holybro X500 with a depth camera, its wiring, weight and balance checked on paper before anything arrives">
+<meta name="twitter:description" content="A real indoor drone for the chip that has been flying our simulated house patrols: a Holybro X500 V2 with a Pixhawk 6C, a Jetson Orin Nano Super carrying the AKD1500 card, an OAK-D Pro depth camera and an optical-flow sensor. Nothing is built yet; this is the design, checked against the makers&#x27; documents so arrival-day measurements have something fixed to compare against.">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/card.jpg">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>The parts for a real AKD1500 drone are ordered: a Holybro X500 with a depth camera, its wiring, weight and balance checked on paper before anything arrives</h1>
+  <div class="meta">2026-12-18 · <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">build</span></div>
+</div></header>
+<main><div class="wrap">
+<figure><video src="../../assets/2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/x500_build_story_1080p60.mp4" poster="../../assets/2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/poster.jpg" controls playsinline preload="metadata"></video>
+<figcaption>A 3D render of the build, not a photo: every part at its published size, shown exploded with its name, assembled, turned once, then exploded again. Made for the "Will she fly?" post.</figcaption></figure>
+<p class="claim">Limits first: nothing here has been built, weighed, powered or flown. On 18 December we ordered the parts for a real indoor drone to carry the AKD1500 that has been flying our simulated house patrols, and checked the design against the makers' own documents: the wiring, each connector and pin the makers publish (a few are unpublished and will be checked on arrival), the power rails, the weight and balance, and the flight controller settings. The numbers below are what arrival day will be measured against.</p>
+<h3>Numbers</h3>
+<table>
+  <tr><th>Design number</th><th>Value</th><th>Basis</th></tr>
+  <tr><td>Wheelbase, motor to motor across</td><td>500 mm</td><td>published (Holybro)</td></tr>
+  <tr><td>Span with props, straight / corner to corner</td><td>607.6 / 754.0 mm</td><td>derived from 10 in (254 mm) props; Holybro prints 260 mm, to be measured</td></tr>
+  <tr><td>Gap each side in a 32 in (813 mm) doorway, flying straight</td><td>about 103 mm</td><td>derived; about 29 mm turned 45 degrees; with 260 mm props about 100 mm and 26 mm</td></tr>
+  <tr><td>All-up weight</td><td>1,901.9 g</td><td>sum of published figures (the camera&#x27;s from a dealer, as Luxonis publishes none); 111 g (5.8%) estimated; Holybro does not say what its 610 g frame weight includes</td></tr>
+  <tr><td>Hover</td><td>about 52% throttle, about 15.6 A for the motors</td><td>derived from Holybro&#x27;s 16 V motor table</td></tr>
+  <tr><td>Thrust to weight</td><td>2.80 on the motor test; 2.52 at the props&#x27; rated 1.2 kg</td><td>derived</td></tr>
+  <tr><td>Hover time on one 5,200 mAh pack</td><td>about 13.8 to 14.4 minutes</td><td>estimate: 80% of the pack, hovering, 16 V motor table plus estimated electronics (Jetson 15 to 25 W)</td></tr>
+  <tr><td>Balance point</td><td>0.25 mm from the motor centre in the 3D model</td><td>derived (five estimated weights, planned positions); to be weighed</td></tr>
+  <tr><td>Depth camera view vs front props</td><td>clear by about 20 mm (6.3 degrees)</td><td>derived from the 3D model</td></tr>
+  <tr><td>Optical-flow sensor view</td><td>nothing within 33.5 mm of its cone</td><td>derived from the 3D model</td></tr>
+</table>
+<p><strong>The parts:</strong> Holybro X500 V2 frame with 2216 KV920 motors, 20 A ESCs and 10 in props; Pixhawk 6C flight controller on PX4 v1.18; Holybro PM06 V2 power module; NVIDIA Jetson Orin Nano Super with the BrainChip AKD1500 M.2 card in its underside slot; Luxonis OAK-D Pro depth camera (fixed focus) facing forward; Holybro H-Flow optical-flow and distance sensor facing down; RadioMaster RP3 receiver and Pocket radio; two Matek regulators (12 V for the Jetson, 5.2 V for the camera); Tattu 5,200 mAh 4S battery.</p>
+<h3>The part worth knowing</h3>
+<p>Six problems turned up on paper, before a screw was turned:</p>
+<ol>
+  <li>The depth camera&#x27;s infrared dot projector, the reason for choosing this camera, needs more power than Luxonis says a USB port supplies. Luxonis asks for their Y adapter and a separate 5 V supply, so a second small regulator was added.</li>
+  <li>Standard PX4 firmware for this flight controller does not read the radio receiver&#x27;s default signal, so the receiver is set to SBUS output instead, with no custom firmware.</li>
+  <li>The depth camera mount is drilled for other cameras. The OAK-D Pro gets two holes drilled 75 mm apart, from a printed 1:1 template with a scale bar.</li>
+  <li>The power module&#x27;s lead is rated 30 A continuous (60 A for under a minute), while all four motors at full throttle draw about 65 A. Hovering needs about 18 A in total, motors plus electronics (estimated), so indoor flying is fine; full-throttle bursts are avoided.</li>
+  <li>Newer units of this flight controller carry a different motion sensor pair. PX4 v1.18 has a driver for one of the new pair (DSK320X), not the other (BMI423); the start-up log will show which board arrived.</li>
+  <li>Our simulated drone is smaller than the real one (a 0.30 m collision radius against a 0.377 m prop-tip radius), sees a wider view (90 by 74 degrees against the camera&#x27;s 80 by 55) and has no stereo depth noise. The simulator is being moved to the real size, view and handling before the chip flies the real drone.</li>
+</ol>
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Nothing has been assembled, weighed, powered or flown. Every number above is from makers&#x27; documents, arithmetic on them, or a 3D model, and is marked as such.</li>
+  <li>The video and images are 3D renders, not photographs. The AKD1500 close-up shows the Jetson lifted off the drone so the card under it can be seen; the lettering on the chip is drawn.</li>
+  <li>Flight time and hover throttle come from Holybro&#x27;s bench table at 16 V; a real pack sits near 14.8 V, so expect less.</li>
+  <li>Five weights are estimated (power board, camera mount, AKD1500 card, Y adapter, wiring); a weigh-in sheet is ready for arrival day.</li>
+  <li>Host versus chip, when it flies: the Jetson reads the depth camera and hands the depth picture to the AKD1500, which makes the steering decisions, as it does in the simulator; the flight controller turns each decision into motor commands. None of that has run on the real hardware yet.</li>
+</ul>
+</div>
+<h3>Check it yourself</h3>
+<ul>
+  <li>The X post: <a href="https://x.com/NickLo641579/status/2133964803127562606">x.com/NickLo641579/status/2133964803127562606</a> (2026-12-18).</li>
+  <li>Makers' documents used: <a href="https://holybro.com/products/x500-v2-kits">Holybro X500 V2 kit</a>, <a href="https://cdn.shopify.com/s/files/1/0604/5905/7341/files/X500MotorSpec.png">X500 motor and prop specification sheet</a>, <a href="https://docs.holybro.com/autopilot/pixhawk-6c/technical-specification">Pixhawk 6C technical specification</a>, <a href="https://docs.holybro.com/autopilot/pixhawk-6c/pixhawk-6c-ports">Pixhawk 6C ports</a>, <a href="https://holybro.com/products/micro-power-module-pm06-v2">PM06 V2</a>, <a href="https://docs.holybro.com/power-module-and-pdb/power-module/connector-and-wire-rating">Holybro connector and wire rating</a>, <a href="https://docs.holybro.com/peripherals/h-flow-dronecan/overview">H-Flow</a>, <a href="https://github.com/PX4/PX4-Autopilot/tree/v1.18.0">PX4 v1.18.0 source</a>, <a href="https://docs.luxonis.com/hardware/products/OAK-D%20Pro">OAK-D Pro</a>, <a href="https://github.com/luxonis/oak-hardware/tree/master/DM9098_OAK-D-Pro">OAK-D Pro datasheet</a>, <a href="https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/hardware_layout.html">Jetson Orin Nano developer kit hardware layout (NVIDIA docs; the carrier board specification behind the weight and power figures is login-gated)</a>, <a href="https://www.mateksys.com/?portfolio=bec12s-pro">Matek BEC12S-Pro</a>, <a href="https://radiomasterrc.com/products/rp3-expresslrs-2-4ghz-nano-receiver">RadioMaster RP3</a>, <a href="https://www.expresslrs.org/software/serial-protocols/">ExpressLRS serial protocols</a>.</li>
+  <li>Not published: the sourced parts sheet (every value with its maker link and status) and the build pack (wiring schematic, port and pin map, PX4 settings, bring-up steps) are in the lab's records.</li>
+  <li>The chip in the simulator: <a href="../2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/">the sentry patrol</a> and <a href="../2026-12-14-akd1500-two-drones-each-learn-their-own-drift/">two drones each learning their own drift</a>.</li>
+  <li>Earlier entries: <a href="../../">all entries</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
