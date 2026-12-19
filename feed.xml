@@ -5,8 +5,52 @@
   <id>https://midasmulli.github.io/lab-notebook/</id>
   <link href="https://midasmulli.github.io/lab-notebook/" rel="alternate" type="text/html"/>
   <link href="https://midasmulli.github.io/lab-notebook/feed.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-18T23:00:00Z</updated>
+  <updated>2026-12-19T18:35:00Z</updated>
   <author><name>MidasMulli</name><uri>https://github.com/MidasMulli</uri></author>
+  <entry>
+    <title>A live lab cockpit on Meta Ray-Ban Display glasses without Developer Mode, plus a measured hardware and Web API map</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/" rel="alternate" type="text/html"/>
+    <updated>2026-12-19T18:35:00Z</updated>
+    <summary>Five-mode WebGL2 and WebSocket cockpit running on Meta Ray-Ban Display in Shortcut Web App mode (no Developer Mode), paired with an on-device hardware probe (Adreno 621, WebGL2 and WebGPU, 58.1 Hz head IMU, 139.6 ms median WSS RTT, 6 WebMCP tools registered with no voice invocation observed yet, raw mic blocked, and wrist-sensor fallback to head IMU) plus a public-safe explanation of the S2R-M 60 / 56 / 50 of 60 simulation line.</summary>
+    <category term="glasses"/>
+    <category term="telemetry"/>
+    <category term="WebGL2"/>
+    <category term="WebMCP"/>
+  </entry>
+  <entry>
+    <title>A host-free 8-core emergent plastic mesh for the Agilex 5 DE25-Nano: Quartus 26.1 fits (147 MHz, 0 DSPs), bit-exact RTL, and where linear RLS still wins</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/" rel="alternate" type="text/html"/>
+    <updated>2026-12-19T18:30:00Z</updated>
+    <summary>An 8-core M20K local-competition plastic mesh in Verilog with zero external bank_id pin, zero multipliers and zero DRAM traffic. Real Quartus Prime Pro 26.1.0 Final fits on A5EB013BB23BE4SCS close at 147.23 MHz with an Avalon-MM wrapper (21.9% ALMs, 16 of 358 M20K, 0 of 376 DSPs, 197 ns), with 1,000 of 1,000 bit-exact RTL transactions, 7.0x hidden-context and 63x continual-learning wins, and an honest linear FP64 RLS win on real PX4 kinematics. Board ordered, not yet on bench.</summary>
+    <category term="FPGA"/>
+    <category term="Agilex 5"/>
+    <category term="on-chip learning"/>
+    <category term="emergent mesh"/>
+  </entry>
+  <entry>
+    <title>Local-relaxation predictive coding vs Backprop + SIGReg on an RTX 2080 Ti: higher latent rank without SIGReg (13.65 vs 10.58), lower rollout accuracy, and a 19 to 27x GPU settling penalty</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-19-local-relaxation-world-model-vs-sigreg/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-19-local-relaxation-world-model-vs-sigreg/" rel="alternate" type="text/html"/>
+    <updated>2026-12-19T18:25:00Z</updated>
+    <summary>On synthetic 32D nonlinear dynamics with 8 distractor dims, grounded local predictive coding prevents collapse without backprop or SIGReg (13.65 of 16 effective rank; ungrounded PC collapses to 2.5% MPC) and 4 competing experts cut 4-room drift MSE by 20%. Honest mixed result: 2-layer Backprop+SIGReg still beats 1-layer PC on 10-step rollout MSE (0.0264 vs 0.1020) and MPC (87.5% vs 67.5%), while K=15 settling takes 1,147 to 1,666 us on GPU vs 61 us feedforward.</summary>
+    <category term="world model"/>
+    <category term="predictive coding"/>
+    <category term="on-chip learning"/>
+    <category term="FPGA"/>
+  </entry>
+  <entry>
+    <title>A self-gated local plasticity core from Verilog to a DRC and LVS clean 130 nm GDSII layout: 767 logic cells, 0 errors, not yet taped out</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-18-sky130-plastic-cell-rtl-to-gdsii/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-18-sky130-plastic-cell-rtl-to-gdsii/" rel="alternate" type="text/html"/>
+    <updated>2026-12-19T02:50:00Z</updated>
+    <summary>A zero-dollar local RTL-to-GDSII dry run on SkyWater SKY130A 130 nm (LibreLane 3.0.17, 80 of 80 stages): 4-slot self-gated associative plasticity cell in one 161 x 111.52 um Tiny Tapeout tile, 767 logic cells (54.1% stdcell core util), 150,755 flattened polygons (gdstk), 0 Magic DRC, 0 Netgen LVS, 0 antenna, 1,027 of 1,027 bit-exact simulation cycles, 69.1 MHz typical / 48.9 MHz slow corner. Dry run only; not submitted to a shuttle.</summary>
+    <category term="ASIC"/>
+    <category term="SKY130"/>
+    <category term="on-chip learning"/>
+    <category term="GDSII"/>
+  </entry>
   <entry>
     <title>What two months on a physical AKD1500 actually showed: mechanism, task value, and where a CPU still wins</title>
     <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-18-akd1500-what-two-months-on-silicon-showed/</id>

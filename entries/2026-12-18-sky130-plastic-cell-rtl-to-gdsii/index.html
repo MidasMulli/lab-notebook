@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A self-gated local plasticity core from Verilog to a DRC and LVS clean 130 nm GDSII layout: 767 logic cells, 0 errors, not yet taped out · Lab notebook</title>
+<meta name="description" content="A local end-to-end RTL-to-GDSII dry run on SkyWater SKY130A 130 nm using the open-source Tiny Tapeout LibreLane 3.0.17 flow: a 4-slot self-gated associative plasticity core in one 161 x 111.52 um tile with 767 logic cells, 0 DRC/LVS/antenna errors, and 1,027 of 1,027 bit-exact simulation cycles. Not submitted to a shuttle.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-18-sky130-plastic-cell-rtl-to-gdsii/">
+<meta property="og:title" content="A self-gated local plasticity core from Verilog to a DRC and LVS clean 130 nm GDSII layout: 767 logic cells, 0 errors, not yet taped out">
+<meta property="og:description" content="A local end-to-end RTL-to-GDSII dry run on SkyWater SKY130A 130 nm using the open-source Tiny Tapeout LibreLane 3.0.17 flow: a 4-slot self-gated associative plasticity core in one 161 x 111.52 um tile with 767 logic cells, 0 DRC/LVS/antenna errors, and 1,027 of 1,027 bit-exact simulation cycles. Not submitted to a shuttle.">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-18-sky130-plastic-cell-rtl-to-gdsii/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A self-gated local plasticity core from Verilog to a DRC and LVS clean 130 nm GDSII layout: 767 logic cells, 0 errors, not yet taped out">
+<meta name="twitter:description" content="A local end-to-end RTL-to-GDSII dry run on SkyWater SKY130A 130 nm using the open-source Tiny Tapeout LibreLane 3.0.17 flow: a 4-slot self-gated associative plasticity core in one 161 x 111.52 um tile with 767 logic cells, 0 DRC/LVS/antenna errors, and 1,027 of 1,027 bit-exact simulation cycles. Not submitted to a shuttle.">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-18-sky130-plastic-cell-rtl-to-gdsii/card.jpg">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · Custom silicon</div>
+  <h1>A self-gated local plasticity core from Verilog to a DRC and LVS clean 130 nm GDSII layout: 767 logic cells, 0 errors, not yet taped out</h1>
+  <div class="meta">2026-12-18 · <span class="tag">ASIC</span><span class="tag">SKY130</span><span class="tag">on-chip learning</span><span class="tag">GDSII</span></div>
+</div></header>
+<main><div class="wrap">
+<figure><img src="../../assets/2026-12-18-sky130-plastic-cell-rtl-to-gdsii/sky130_die_and_zoom.jpg" alt="Left: full 161 by 111.52 micrometer SkyWater SKY130A 130 nm GDSII layout showing standard cell rows and Metal 1 through Metal 4 routing. Right: 5x microscope zoom showing individual 130 nm polysilicon transistor gates, diffusion, vias, and local metal tracks.">
+<figcaption>Real SkyWater <code>sky130A</code> 130 nm foundry mask geometry rendered directly from the final 1.9 MB GDSII output of LibreLane 3.0.17 (80 of 80 stages, compiled locally on omarchy). Left: full 1x1 Tiny Tapeout tile (161.00 x 111.52 um). Right: 5x microscope zoom (32 x 32 um) showing individual 130 nm polysilicon gates, active silicon diffusion, vias, and Metal 1 to 3 tracks. Dry run only; no shuttle slot has been booked and no physical silicon die exists.</figcaption></figure>
+
+<p class="claim">Limits first: this is a local $0 RTL-to-GDSII dry run using the open-source Tiny Tapeout SkyWater 130 nm (<code>sky130A</code>) flow; no silicon shuttle has been paid for and no physical chip has been fabricated. Within those limits: we translated the autonomous local-plasticity primitives from our October to December AKD1500 studies (prediction-error gating, 2-hit consensus filtering, contradiction retirement, and zero-edit quiet frames) into clean Verilog (<code>tt_um_midas_plastic_cell</code>), verified 1,027 of 1,027 simulation cycles bit-exact against a Python twin, and completed all 80 LibreLane 3.0.17 physical sign-off stages in 2 minutes 23 seconds with 0 Magic DRC errors, 0 Netgen LVS errors, and 0 antenna violations.</p>
+
+<h3>Numbers (LibreLane sign-off, GDS geometry, and RTL verification)</h3>
+<table>
+  <tr><th>Measure</th><th>Value</th><th>Basis</th></tr>
+  <tr><td>Die / core area</td><td>161.00 x 111.52 um (17,954.7 um&sup2;) / 16,493.3 um&sup2; core</td><td>final <code>metrics.json</code> (1x1 Tiny Tapeout tile)</td></tr>
+  <tr><td>Standard cells</td><td>767 active logic cells (74 D-flip-flops, 511 multi-input comb, 32 inverters, 23 clock buffers, 127 timing-repair buffers) + 225 well taps = 992 stdcells (54.1% core utilization) + 2,217 fill/decap cells (3,209 total instances)</td><td>final <code>metrics.json</code> (767 = 992 stdcells minus 225 well taps)</td></tr>
+  <tr><td>Physical mask geometry</td><td>150,755 flattened GDSII polygons (144,147 boundary records + 6,608 paths; 1,971,778 B GDS), 18,794 um (18.79 mm) routed wirelength (Metals 1 to 4)</td><td>final GDS via <code>gdstk top.get_polygons()</code> and final <code>metrics.json</code></td></tr>
+  <tr><td>Physical sign-off checks</td><td>Magic DRC: 0 errors; Netgen LVS: 0 errors (0 device, 0 net diffs); Antenna: 0 nets, 0 pins</td><td>final <code>metrics.json</code> (LibreLane 3.0.17 sign-off)</td></tr>
+  <tr><td>Hold timing (all corners)</td><td>0 violations across all corners (+0.114 ns worst at FF -40 C / 1.95 V; +0.333 ns nominal typical)</td><td>final <code>metrics.json</code> (OpenSTA multi-corner sign-off)</td></tr>
+  <tr><td>Setup timing (20 ns / 50 MHz target)</td><td>Typical (25 C, 1.80 V): +5.52 ns nominal (69.1 MHz Fmax; +5.48 ns max-rc = 68.9 MHz). Slow corner (SS 100 C, 1.60 V): -0.451 ns (48.9 MHz Fmax; clean at 40 MHz)</td><td>Fmax derived from OpenSTA corner slacks in final <code>metrics.json</code></td></tr>
+  <tr><td>Estimated power (typical STA at 50 MHz)</td><td>0.594 mW total (0.386 mW internal, 0.208 mW switching, 17.6 nW static leakage)</td><td>final <code>metrics.json</code> (OpenSTA estimate, not measured silicon)</td></tr>
+  <tr><td>Functional verification</td><td>Verilator <code>-Wall</code>: 0 errors, 0 warnings; Icarus Verilog vs Python golden twin: 1,027 of 1,027 cycles (2,054 pre/post-edge assertions, 0 mismatches)</td><td>Verilator lint and Icarus Verilog sim log (27 directed + 1,000 randomized cycles)</td></tr>
+</table>
+
+<h3>What the tile implements</h3>
+<p>The cell holds 4 hardware associative prototype slots directly in on-chip D-flip-flops (8-bit feature template, 2-bit class tag, valid bit, 2-bit confidence counter, zero external RAM), a parallel 4 x 8-bit XNOR-popcount similarity engine with deterministic argmax, a local prediction-error gate (quiet query frames produce zero weight edits), an optional 2-hit consensus staging buffer that rejects isolated single-frame noisy cues, in-place contradiction retirement when full, and a full cycle-accurate audit readback mode.</p>
+
+<h3>The part worth knowing</h3>
+<p>Running a real foundry PDK flow locally took under three minutes and immediately showed two physical realities that software diagrams hide: first, flip-flop state is expensive in area compared to SRAM (4 tiny 8-bit slots already consume 74 flip-flops and 54.1% of a 1x1 tile); second, registering the combinational output bus is the trivial fix that closes 50 MHz across the worst-case 100 C slow corner instead of missing by 0.451 ns. Seeing that exact area-versus-memory tradeoff firsthand is what motivated moving immediately to an Agilex 5 FPGA with 358 hardened M20K SRAM blocks for our <a href="../2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/">8-core emergent plastic mesh</a>.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Dry run only: compiled locally to GDSII to test the end-to-end open-source ASIC flow; no shuttle slot has been ordered and no physical die exists.</li>
+  <li>Toy storage capacity: 4 x 8-bit prototype slots is a minimal mechanism testbed, not a deployable vision or flight controller.</li>
+  <li>Slow-corner timing: misses a 50 MHz clock by 0.451 ns at SS 100 C / 1.60 V (48.9 MHz Fmax); passes cleanly at 40 MHz as routed, or at 50 MHz if outputs are registered.</li>
+  <li>Power is an OpenSTA typical-corner estimate only, not a physical measurement.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Next step in this silicon arc: <a href="../2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/">DE25-Nano 8-core emergent plastic mesh Quartus 26.1 fit (2026-12-19)</a>.</li>
+  <li>AKD1500 plasticity primitives that inspired this cell: <a href="../2026-10-25-akd1500-autonomous-plasticity-primitives/">October 2026 archive</a> and <a href="../2026-12-03-akd1500-decides-when-and-what-to-learn-pong/">SELF1 chip-decided Pong learning (2026-12-03)</a>.</li>
+  <li>Open-source flow used: <a href="https://tinytapeout.com/">Tiny Tapeout</a>, <a href="https://github.com/google/skywater-pdk">SkyWater SKY130 PDK</a>, and LibreLane 3.0.17.</li>
+  <li>Not published yet: the Verilog source, verification script and 1.9 MB GDSII archive remain in the lab's local build directory.</li>
+  <li>Earlier entries: <a href="../../">all entries</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

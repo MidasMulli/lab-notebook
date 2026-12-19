@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local-relaxation predictive coding vs Backprop + SIGReg on an RTX 2080 Ti: higher latent rank without SIGReg (13.65 vs 10.58), lower rollout accuracy, and a 19 to 27x GPU settling penalty · Lab notebook</title>
+<meta name="description" content="Testing whether local predictive-coding relaxation prevents world-model collapse without backprop or SIGReg on noisy nonlinear dynamics: grounded PC reaches 13.65 of 16 effective rank (ungrounded PC collapses to 2.5% MPC), competing experts cut 4-room MSE by 20%, Backprop+SIGReg still wins rollout and MPC accuracy, and K=15 settling takes 1,147 to 1,666 us on an RTX 2080 Ti.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-19-local-relaxation-world-model-vs-sigreg/">
+<meta property="og:title" content="Local-relaxation predictive coding vs Backprop + SIGReg on an RTX 2080 Ti: higher latent rank without SIGReg (13.65 vs 10.58), lower rollout accuracy, and a 19 to 27x GPU settling penalty">
+<meta property="og:description" content="Testing whether local predictive-coding relaxation prevents world-model collapse without backprop or SIGReg on noisy nonlinear dynamics: grounded PC reaches 13.65 of 16 effective rank (ungrounded PC collapses to 2.5% MPC), competing experts cut 4-room MSE by 20%, Backprop+SIGReg still wins rollout and MPC accuracy, and K=15 settling takes 1,147 to 1,666 us on an RTX 2080 Ti.">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-19-local-relaxation-world-model-vs-sigreg/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local-relaxation predictive coding vs Backprop + SIGReg on an RTX 2080 Ti: higher latent rank without SIGReg (13.65 vs 10.58), lower rollout accuracy, and a 19 to 27x GPU settling penalty">
+<meta name="twitter:description" content="Testing whether local predictive-coding relaxation prevents world-model collapse without backprop or SIGReg on noisy nonlinear dynamics: grounded PC reaches 13.65 of 16 effective rank (ungrounded PC collapses to 2.5% MPC), competing experts cut 4-room MSE by 20%, Backprop+SIGReg still wins rollout and MPC accuracy, and K=15 settling takes 1,147 to 1,666 us on an RTX 2080 Ti.">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-19-local-relaxation-world-model-vs-sigreg/card.jpg">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · World models</div>
+  <h1>Local-relaxation predictive coding vs Backprop + SIGReg on an RTX 2080 Ti: higher latent rank without SIGReg (13.65 vs 10.58), lower rollout accuracy, and a 19 to 27x GPU settling penalty</h1>
+  <div class="meta">2026-12-19 · <span class="tag">world model</span><span class="tag">predictive coding</span><span class="tag">on-chip learning</span><span class="tag">FPGA</span></div>
+</div></header>
+<main><div class="wrap">
+<figure><img src="../../assets/2026-12-19-local-relaxation-world-model-vs-sigreg/pc_vs_sigreg_bench.png" alt="Two-panel chart: left shows effective latent rank out of 16 and closed-loop MPC success across five models in Experiment A; right shows measured batch=1 latency on an RTX 2080 Ti in microseconds versus an analytical Agilex 5 cycle model">
+<figcaption>Left: Experiment A anti-collapse test on synthetic 32-dimensional nonlinear dynamics (24 state dims plus 8 high-variance pure nuisance distractors, 80 unseen MPC episodes per arm). Grounded local predictive coding (PC) reaches higher latent rank than Backprop+SIGReg with zero backprop and zero SIGReg, while ungrounded PC collapses completely and 2-layer Backprop+SIGReg still wins rollout and MPC accuracy. Right: measured RTX 2080 Ti CUDA <code>batch=1</code> latency showing a 19 to 27x penalty for K=15 iterative settling over 1-pass feedforward inference; the 0.60 us Agilex 5 bar is an analytical cycle model, not compiled RTL.</figcaption></figure>
+
+<p class="claim">Limits first: this is a synthetic 32-dimensional benchmark run on one RTX 2080 Ti GPU (80 unseen MPC episodes per arm); no FPGA RTL has been written or compiled for this world model yet, and the Agilex 5 latency figure is an analytical cycle estimate only. The outcome is genuinely mixed: grounded predictive coding prevented representation collapse without backprop or SIGReg (13.65 of 16 effective rank vs 10.58 for Backprop+SIGReg, and under 1.3 percentage points loss under Q4.12 fixed-point quantisation), and four competing local PC experts cut 4-room drift rollout MSE by 20% with zero room labels; however, 2-layer nonlinear Backprop+SIGReg still beat our 1-layer PC prototype cleanly on 10-step rollout accuracy and closed-loop MPC success.</p>
+
+<h3>Experiment A: single-room anti-collapse (<code>D_z = 16</code>, 80 unseen MPC episodes)</h3>
+<table>
+  <tr><th>Model</th><th class="num">Eff. rank (/16)</th><th class="num">Min dim std</th><th class="num">State probe R&sup2;</th><th class="num">10-step vel MSE</th><th class="num">MPC success</th><th class="num">Wall crash</th><th class="num">RTX 2080 Ti <code>batch=1</code></th></tr>
+  <tr><td>Backprop JEPA, no SIGReg</td><td class="num">6.02</td><td class="num">0.236</td><td class="num">0.959</td><td class="num">0.0663</td><td class="num">77.5%</td><td class="num">6.2%</td><td class="num">61.0 us</td></tr>
+  <tr><td>Backprop JEPA + SIGReg (2-layer MLP)</td><td class="num">10.58</td><td class="num">0.563</td><td class="num">0.959</td><td class="num">0.0264</td><td class="num">87.5%</td><td class="num">0.0%</td><td class="num">60.9 us</td></tr>
+  <tr><td>Ungrounded passive PC (ablation)</td><td class="num">6.54</td><td class="num">0.004</td><td class="num">0.946</td><td class="num">0.2527</td><td class="num">2.5%</td><td class="num">96.3%</td><td class="num">126.0 us</td></tr>
+  <tr><td>Grounded PC (0 backprop, 0 SIGReg, FP32)</td><td class="num">13.65</td><td class="num">0.364</td><td class="num">0.950</td><td class="num">0.1020</td><td class="num">67.5%</td><td class="num">12.5%</td><td class="num">1,147.0 us</td></tr>
+  <tr><td>Grounded PC Q4.12 (FPGA fixed-point sim)</td><td class="num">13.62</td><td class="num">0.363</td><td class="num">0.950</td><td class="num">0.1053</td><td class="num">66.2%</td><td class="num">13.8%</td><td class="num">1,644.1 us</td></tr>
+</table>
+
+<h3>Experiment B: 4-room non-stationary drift (zero <code>bank_id</code>, 80 unseen MPC episodes)</h3>
+<table>
+  <tr><th>Model</th><th class="num">Eff. rank (/16)</th><th class="num">State probe R&sup2;</th><th class="num">10-step vel MSE</th><th class="num">MPC success</th><th class="num">Wall crash</th><th class="num">RTX 2080 Ti <code>batch=1</code></th></tr>
+  <tr><td>Backprop JEPA + SIGReg (2-layer MLP)</td><td class="num">12.45</td><td class="num">0.933</td><td class="num">0.0404</td><td class="num">90.0%</td><td class="num">2.5%</td><td class="num">62.7 us</td></tr>
+  <tr><td>1-expert Grounded PC Q4.12</td><td class="num">13.60</td><td class="num">0.811</td><td class="num">0.0776</td><td class="num">76.2%</td><td class="num">3.7%</td><td class="num">1,648.6 us</td></tr>
+  <tr><td>4-expert competing Grounded PC Q4.12 (0 SIGReg)</td><td class="num">13.59</td><td class="num">0.821</td><td class="num">0.0624</td><td class="num">80.0%</td><td class="num">7.5%</td><td class="num">1,666.4 us</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p><strong>1. Settling alone does not prevent collapse; grounding does.</strong> Passive ungrounded predictive coding collapsed to a mean latent standard deviation of 0.0058 (min 0.0039) and crashed into walls on 96.3% of MPC episodes. Grounding the local energy function stopped collapse completely without any global variance-covariance regularizer like SIGReg, lifting effective rank to 13.65 of 16 while surviving Q4.12 fixed-point quantisation with almost no drop.</p>
+<p><strong>2. Two concrete reasons Backprop+SIGReg still won rollout accuracy.</strong> First, this initial PC prototype used a 1-layer linear generative decoder against a 2-layer nonlinear observation map, giving it half the representational depth of the 2-layer MLP comparator. Second, unweighted observation error treated all 32 input dimensions equally, spending latent capacity chasing the 8 high-variance pure nuisance distractors. Adding local per-dimension inverse-variance precision weights and a 2-layer local PC hierarchy is the clear next software test before committing FPGA silicon to it.</p>
+<p><strong>3. The hardware wedge exposed by the RTX 2080 Ti timer.</strong> At <code>batch = 1</code>, running K=15 sequential local settling iterations on small 32 x 16 matrices took 1,147 to 1,666 us on CUDA (19x to 27x slower than 1-pass feedforward inference at 60.9 us) because kernel-launch overhead dominates tiny iterative loops. All 3,600 bytes of Q4.12 weights fit permanently inside 2 of 358 M20K blocks on an Agilex 5 FPGA (analytical estimate: 150 cycles = 0.60 us at 250 MHz across 32 of 376 AI Tensor Blocks, zero DRAM traffic). Whether that hardware advantage translates into a better world model depends entirely on closing the rollout accuracy gap first.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Synthetic benchmark only: 32-dimensional nonlinear toy dynamics with 8 distractor channels and 80 unseen MPC episodes per condition; not tested on real camera pixels or PX4 flight loops.</li>
+  <li>Honest accuracy deficit: 2-layer Backprop+SIGReg outperformed all PC arms on 10-step rollout MSE (0.0264 vs 0.1020 in Exp A; 0.0404 vs 0.0624 in Exp B) and MPC success (87.5% vs 67.5%; 90.0% vs 80.0%).</li>
+  <li>FPGA latency is analytical, not compiled: the 0.60 us Agilex 5 figure is a cycle calculation (150 cycles at 250 MHz), not a Quartus fit or physical board run.</li>
+  <li>GPU latency was measured with standard eager PyTorch CUDA loops at <code>batch = 1</code>; fused custom CUDA kernels or CUDA Graphs would reduce GPU launch overhead, though not eliminate memory traffic for larger models.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Companion FPGA hardware fit: <a href="../2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/">DE25-Nano 8-core emergent plastic mesh Quartus 26.1 fit (2026-12-19)</a>.</li>
+  <li>Not published yet: the benchmark script (<code>pc_world_model_bench.py</code>) and raw JSON record (<code>pc_world_model_results.json</code>) remain in the lab's local records while we test 2-layer precision-weighted PC.</li>
+  <li>Earlier entries: <a href="../../">all entries</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

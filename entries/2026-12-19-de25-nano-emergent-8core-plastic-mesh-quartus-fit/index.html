@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A host-free 8-core emergent plastic mesh for the Agilex 5 DE25-Nano: Quartus 26.1 fits (147 MHz, 0 DSPs), bit-exact RTL, and where linear RLS still wins · Lab notebook</title>
+<meta name="description" content="An 8-core local-competition M20K plastic mesh compiled with Quartus Prime Pro 26.1.0 for the Terasic DE25-Nano (Agilex 5 A5EB013BB23BE4SCS): 147.23 MHz Avalon-MM fit, 22% ALMs, 16 M20K, 0 DSPs, 1,000 of 1,000 bit-exact RTL transactions, strong continual-learning gains, and an honest linear RLS win on real PX4 kinematics. Board ordered, not yet on bench.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/">
+<meta property="og:title" content="A host-free 8-core emergent plastic mesh for the Agilex 5 DE25-Nano: Quartus 26.1 fits (147 MHz, 0 DSPs), bit-exact RTL, and where linear RLS still wins">
+<meta property="og:description" content="An 8-core local-competition M20K plastic mesh compiled with Quartus Prime Pro 26.1.0 for the Terasic DE25-Nano (Agilex 5 A5EB013BB23BE4SCS): 147.23 MHz Avalon-MM fit, 22% ALMs, 16 M20K, 0 DSPs, 1,000 of 1,000 bit-exact RTL transactions, strong continual-learning gains, and an honest linear RLS win on real PX4 kinematics. Board ordered, not yet on bench.">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A host-free 8-core emergent plastic mesh for the Agilex 5 DE25-Nano: Quartus 26.1 fits (147 MHz, 0 DSPs), bit-exact RTL, and where linear RLS still wins">
+<meta name="twitter:description" content="An 8-core local-competition M20K plastic mesh compiled with Quartus Prime Pro 26.1.0 for the Terasic DE25-Nano (Agilex 5 A5EB013BB23BE4SCS): 147.23 MHz Avalon-MM fit, 22% ALMs, 16 M20K, 0 DSPs, 1,000 of 1,000 bit-exact RTL transactions, strong continual-learning gains, and an honest linear RLS win on real PX4 kinematics. Board ordered, not yet on bench.">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/card.jpg">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · Agilex 5 FPGA</div>
+  <h1>A host-free 8-core emergent plastic mesh for the Agilex 5 DE25-Nano: Quartus 26.1 fits (147 MHz, 0 DSPs), bit-exact RTL, and where linear RLS still wins</h1>
+  <div class="meta">2026-12-19 · <span class="tag">FPGA</span><span class="tag">Agilex 5</span><span class="tag">on-chip learning</span><span class="tag">emergent mesh</span></div>
+</div></header>
+<main><div class="wrap">
+<figure><img src="../../assets/2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/de25_mesh_fit_and_bench.png" alt="Two-panel chart: left shows Quartus Prime Pro 26.1.0 slow-corner Fmax and ALM utilization for four Agilex 5 designs up to 233.64 MHz single-core and 147.23 MHz 8-core Avalon-MM; right shows Suites E1 through E4 MAE comparing monolithic 128-slot SRAM, global FP64 RLS, and the 8-core emergent mesh">
+<figcaption>Left: real Quartus Prime Pro 26.1.0 Build 110 Final timing and resource fits for <code>A5EB013BB23BE4SCS</code> (Terasic DE25-Nano, board ordered and not yet on the bench). Right: falsifiable benchmark MAE across Suites E1 to E4 comparing a matched-SRAM monolithic 128-slot bank, global FP64 RLS, and the host-free 8-core emergent mesh (zero external <code>bank_id</code> pin). Emergent specialization wins cleanly on E1 to E3 (including 7.0x on overlapping hidden context and 63x on 6-room retention), while global FP64 RLS still wins on smooth real PX4 velocity kinematics (E4).</figcaption></figure>
+
+<p class="claim">Limits first: the Terasic DE25-Nano FPGA board (<code>Agilex 5 A5EB013BB23BE4SCS</code>) is ordered and has not arrived on the bench; no physical FPGA run or electrical power measurement has happened yet. Within those limits: we built and verified an 8-core local-competition plastic mesh in Verilog with zero <code>bank_id</code> input pin, zero multipliers and zero external DRAM traffic, closed timing in real Quartus Prime Pro 26.1.0 Final models at 147.23 MHz with an Avalon-MM bus wrapper (10,261 of 46,800 ALMs, 16 of 358 M20K blocks, 0 of 376 DSPs, 29 cycles = 197 ns), verified 1,000 of 1,000 bus transactions bit-exact against a Python twin, and mapped both where emergent specialization beats matched baselines (7.0x to 63x) and where smooth linear FP64 RLS still wins.</p>
+
+<h3>Why build this right after our AKD1500 two-room study</h3>
+<p>In our <a href="../2026-12-18-akd1500-two-room-memories-in-flight/">December 18 two-room simulated flight study</a>, keeping separate room memories prevented interference, but the host still had to tell the hardware which room bank to address on every tick. This custom FPGA architecture removes the <code>bank_id</code> pin from the hardware interface completely. A multiplier-free ternary front end broadcasts a shared feature vector to 8 parallel M20K micro-columns (16 x 80-bit slots each, 128 slots total). Columns compete via 1-cycle winner-take-all similarity plus a local temporal eligibility trace, inhibit contradicted rivals locally, and recruit an empty specialist column only when two corroborated surprise frames clear a 2-hit novelty filter (blocking single-frame outliers).</p>
+
+<h3>Real Quartus Prime Pro 26.1.0 Final Fits (<code>A5EB013BB23BE4SCS</code>)</h3>
+<p>All four compiles ran locally on omarchy with Quartus Prime Pro 26.1.0 Build 110 (Final timing models, virtual pins, 0 compile errors).</p>
+<table>
+  <tr><th>Compiled RTL design</th><th class="num">Slow-corner Fmax</th><th class="num">ALMs (of 46,800)</th><th class="num">Registers (FFs)</th><th class="num">M20K (of 358)</th><th class="num">DSPs (of 376)</th><th>Notes</th></tr>
+  <tr><td>1-Core hybrid plastic v1</td><td class="num">121.67 MHz</td><td class="num">2,504 (5.4%)</td><td class="num">4,134</td><td class="num">2</td><td class="num">0</td><td>Hit wide combinational read-mux wall (8.44 ns data delay)</td></tr>
+  <tr><td>1-Core hybrid plastic v2 (pipelined)</td><td class="num">233.64 MHz</td><td class="num">2,250 (4.8%)</td><td class="num">4,811</td><td class="num">2</td><td class="num">0</td><td>Pipelining nearly doubled Fmax and shrank ALMs; hold +0.000 ns</td></tr>
+  <tr><td>8-Core emergent mesh (standalone)</td><td class="num">150.40 MHz</td><td class="num">10,355 (22.1%)</td><td class="num">12,017</td><td class="num">16 (4.5%)</td><td class="num">0</td><td>27 cycles query (180 ns), 29 cycles full learn (193 ns); hold +0.006 ns</td></tr>
+  <tr><td>8-Core emergent mesh + 32-bit Avalon-MM CSR</td><td class="num">147.23 MHz</td><td class="num">10,261 (21.9%)</td><td class="num">13,469</td><td class="num">16 (4.5%)</td><td class="num">0</td><td>10,240 memory bits; hold +0.001 ns; MPW +2.791 ns; 197 ns at 147 MHz (232 ns at 125 MHz HPS clock)</td></tr>
+</table>
+
+<h3>RTL parity and falsifiable benchmarks</h3>
+<p>Both the standalone mesh and the Avalon-MM wrapper passed Verilator 5.044 <code>--lint-only -Wall</code> with 0 errors and 0 warnings, and Icarus Verilog bit-exact simulation on 1,000 of 1,000 transactions (0 mismatches across 4,000 output assertions: prediction, winning core, error gate, and write flag). In the Python benchmarks below, <code>mono_1bank_128</code> has the exact same 128-slot total SRAM capacity in one shared bank, and <code>oracle_bank_id</code> is a cheating comparator handed ground-truth room labels.</p>
+<table>
+  <tr><th>Benchmark suite</th><th class="num">Frozen backbone</th><th class="num">Monolithic 128-slot</th><th class="num">Global FP64 RLS</th><th class="num">Oracle <code>bank_id</code></th><th class="num">Emergent 8-core (0 label)</th><th>Key outcome</th></tr>
+  <tr><td>E1: 4-room spatial interleaved + 15% &plusmn;110 outliers (MAE)</td><td class="num">51.25</td><td class="num">14.53</td><td class="num">15.45</td><td class="num">17.08</td><td class="num">0.00 (spatial) / 12.73 (trace)</td><td>Recruited exactly 4 of 8 cores; NMI 1.000, Purity 1.000 in spatial mode; rejected 77 outlier/uncorroborated frames</td></tr>
+  <tr><td>E2: 4-regime hidden context, 100% identical input distribution (Fast-15 Revisit MAE)</td><td class="num">52.50</td><td class="num">53.98</td><td class="num">56.65</td><td class="num">5.40</td><td class="num">7.67</td><td>7.0x lower revisit error than monolithic SRAM and 7.4x lower than RLS (overall MAE 11.37 vs 19.63 mono; Purity 90.7%, NMI 0.701; 104 frames rejected)</td></tr>
+  <tr><td>E3: 6-room sequential continual stream (Room-0 Retention MAE / All-6 MAE)</td><td class="num">50.00 / 47.50</td><td class="num">49.60 / 13.06</td><td class="num">59.25 / 33.52</td><td class="num">n/a</td><td class="num">0.79 / 0.45</td><td>63x lower Room-0 forgetting than matched 128-slot monolithic SRAM; recruited exactly 6 of 8 cores (NMI 1.000, Purity 1.000, 100% sign accuracy)</td></tr>
+  <tr><td>E4: Real PX4 drift telemetry (<code>fl2e.npz</code>, 17,407 steps, next-step MAE)</td><td class="num">16.35</td><td class="num">5.15</td><td class="num">2.98</td><td class="num">4.03</td><td class="num">4.76</td><td>Emergent beats monolithic (5.15) and frozen (16.35), while global FP64 RLS wins cleanly on smooth linear kinematics; residuals stayed small so 1 core absorbed the stream</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p><strong>1. Real synthesis caught a 2x timing wall before the board even shipped.</strong> Our initial single-core RTL synthesized cleanly in Verilator, but real Quartus Prime Pro placement exposed an 8.44 ns combinational read-mux bottleneck that capped slow-corner Fmax at 121.67 MHz. Pipelining the mux jumped Fmax to 233.64 MHz while shrinking ALM usage from 2,504 to 2,250. On the full 8-core mesh, the single-cycle 8-way combinational winner-take-all reduction sets the 150.40 MHz / 147.23 MHz limit, leaving 78% of ALMs, 95.5% of M20K blocks and 100% of the 376 DSP/AI Tensor Blocks free.</p>
+<p><strong>2. Emergent specialization is not a free lunch on smooth linear signals.</strong> On discrete regime switches, overlapping hidden contexts and continual room sequences (E1 to E3), local competition and 2-hit novelty recruitment dramatically outperformed both monolithic SRAM and global RLS. On Suite E4 (real simulated PX4 velocity residuals), the drift evolved smoothly and stayed below the novelty recruitment bar, so 1 core absorbed it (4.76 MAE vs 5.15 monolithic) while continuous 64-bit floating-point RLS won at 2.98 MAE.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>No physical FPGA run yet: the Terasic DE25-Nano is ordered (Mouser P0804). Arrival-day verification scripts (JTAG-to-Avalon TCL and HPS mmap Python) are written and bus-simulated, not yet run on silicon.</li>
+  <li>Standalone virtual-pin compiles: Quartus fits above use 2 virtual pins on <code>A5EB013BB23BE4SCS</code> without the full Platform Designer HPS/DDR pinout integrated yet; final board-level Fmax may shift once HPS interconnects are routed (147.23 MHz currently leaves 18% headroom above a 125 MHz HPS clock).</li>
+  <li>Synthetic vs real streams: Suites E1 to E3 are clean synthetic regime benchmarks designed to isolate interference, hidden-context overlap and outlier rejection; Suite E4 shows that real smooth flight residuals favor continuous linear estimators unless sharp regime boundaries exist.</li>
+  <li>No power measurement is claimed.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Related entries: <a href="../2026-12-18-sky130-plastic-cell-rtl-to-gdsii/">SkyWater SKY130 130 nm plastic cell GDSII dry run (2026-12-18)</a>, <a href="../2026-12-19-local-relaxation-world-model-vs-sigreg/">Local-relaxation world model vs Backprop + SIGReg (2026-12-19)</a>, and <a href="../2026-12-18-akd1500-two-room-memories-in-flight/">AKD1500 two room memories in simulated flight (2026-12-18)</a>.</li>
+  <li>Seen in the glasses cockpit: <a href="../2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/">Meta Ray-Ban Display Lab OS (2026-12-19)</a> visualizes this fitted 8-core mesh in <code>SILICON</code> mode.</li>
+  <li>Not published yet: the RTL sources, Quartus reports and benchmark scripts are in the lab's local build records while we wait for physical DE25-Nano hardware bring-up before cutting a public release.</li>
+  <li>Earlier entries: <a href="../../">all entries</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

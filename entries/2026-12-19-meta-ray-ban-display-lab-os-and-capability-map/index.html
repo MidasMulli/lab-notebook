@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A live lab cockpit on Meta Ray-Ban Display glasses without Developer Mode, plus a measured hardware and Web API map · Lab notebook</title>
+<meta name="description" content="A five-mode WebGL2 and WebSocket lab cockpit running on Meta Ray-Ban Display glasses in Shortcut Web App mode (no Developer Mode), paired with an on-device hardware and Web API capability probe and honest standby labeling.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/">
+<meta property="og:title" content="A live lab cockpit on Meta Ray-Ban Display glasses without Developer Mode, plus a measured hardware and Web API map">
+<meta property="og:description" content="A five-mode WebGL2 and WebSocket lab cockpit running on Meta Ray-Ban Display glasses in Shortcut Web App mode (no Developer Mode), paired with an on-device hardware and Web API capability probe and honest standby labeling.">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A live lab cockpit on Meta Ray-Ban Display glasses without Developer Mode, plus a measured hardware and Web API map">
+<meta name="twitter:description" content="A five-mode WebGL2 and WebSocket lab cockpit running on Meta Ray-Ban Display glasses in Shortcut Web App mode (no Developer Mode), paired with an on-device hardware and Web API capability probe and honest standby labeling.">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/card.jpg">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · Meta Ray-Ban Display</div>
+  <h1>A live lab cockpit on Meta Ray-Ban Display glasses without Developer Mode, plus a measured hardware and Web API map</h1>
+  <div class="meta">2026-12-19 · <span class="tag">glasses</span><span class="tag">telemetry</span><span class="tag">WebGL2</span><span class="tag">WebMCP</span></div>
+</div></header>
+<main><div class="wrap">
+<figure><video src="../../assets/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/mrbd_lab_os_live_30fps.mp4" poster="../../assets/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/poster.jpg" controls muted playsinline preload="metadata" aria-label="Uncut 60.1 s (1,803 frames) Meta Ray-Ban Display screen recording cycling through BUILD, FLIGHT standby, SILICON model simulation, LAB live telemetry, and HOLO modes"></video>
+<figcaption>Uncut 60.1 s (1,803 frames) native Display Recording (30 fps, silent) captured directly on Meta Ray-Ban Display glasses in Shortcut Web App mode (no Developer Mode), filmed against a dark screen so the additive waveguide HUD is legible. The glasses render the 3D Three.js WebGL2 scenes and head-tracked 3DoF camera locally on their Adreno 621 GPU; a Python server on the Mac collects live 4-host telemetry and pushes JSON updates over WebSocket. Correction on one visible string: the LAB panel's bottom row reads "6 voice tools LIVE", which overstates what was tested; all 6 WebMCP tools registered without error, and no voice invocation from Meta AI has been observed in logs yet.</figcaption></figure>
+
+<p class="claim">Limits first: this is a Shortcut Web App running in the glasses' built-in WebView without Developer Mode, not a native Meta SDK app; no physical X500 drone or DE25-Nano FPGA board is running on the bench yet, so FLIGHT stays on explicit standby and SILICON animates a software simulation of our Quartus-fitted mesh. Within those limits: we measured the glasses' real hardware and browser API surface on device (Qualcomm Adreno 621 with WebGL2 and WebGPU, 58.1 Hz head IMU, live WebSocket at 139.6 ms median RTT, 6 WebMCP tools registered, raw microphone blocked, and wrist-sensor fallback to the head IMU) and built a five-mode lab cockpit driven by live 4-host telemetry.</p>
+
+<h3>Measured hardware and Web API map (on-device probe, 2026-12-19)</h3>
+<p>Every row below was captured directly from the glasses' WebView (<code>Android 16; Greatwhite Build/BQ2A.260925.001-BP2A.250705.008; wv</code>, <code>Chrome/156.0.8078.79</code>) in Shortcut mode, without Developer Mode enabled.</p>
+<table>
+  <tr><th>Capability</th><th>Status</th><th>Measured value</th></tr>
+  <tr><td>Display and optical mode</td><td>Live</td><td>600 x 600 px, <code>dpr = 1</code>, portrait-primary, additive waveguide (<code>#000000</code> renders transparent)</td></tr>
+  <tr><td>GPU, WebGL and WebGPU</td><td>Live</td><td>Qualcomm Adreno 621 (OpenGL ES 3.2), WebGL2, <code>MAX_TEXTURE_SIZE = 8192</code>, <code>navigator.gpu = true</code>, 4 CPU cores, 2 GB RAM</td></tr>
+  <tr><td>Head orientation (<code>DeviceOrientationEvent</code>)</td><td>Live (gesture-gated)</td><td><code>requestPermission()</code> returned <code>granted</code>; 58.1 Hz (233 events in 4 s, <code>absolute: true</code>)</td></tr>
+  <tr><td>Head motion (<code>DeviceMotionEvent</code>)</td><td>Live (gesture-gated)</td><td><code>requestPermission()</code> returned <code>granted</code>; 57.1 Hz (16 ms interval, measured gravity norm 9.79 m/s&sup2;)</td></tr>
+  <tr><td>Generic Sensor API (<code>RelativeOrientationSensor</code>)</td><td>Live (head IMU only)</td><td>Started cleanly (<code>accelerometer</code>, <code>gyroscope</code>, <code>magnetometer</code> granted); see wrist-sensor trap below</td></tr>
+  <tr><td>WebMCP (<code>document.modelContext</code>)</td><td>Registered only</td><td>API present (<code>registerTool</code>, <code>getTools</code>, <code>executeTool</code>, <code>ontoolchange</code>, <code>when</code>); all 6 lab tools registered with 0 errors (<code>registerOk: true</code>). No Meta AI voice invocation has been observed in logs yet</td></tr>
+  <tr><td>Live WebSocket (<code>wss://</code> over Tailscale)</td><td>Live</td><td>101 Switching Protocols; p50 RTT 139.6 ms (5 samples: 123.7 to 186.9 ms); HTTP ping p50 161.0 ms (5 samples: 119.9 to 177.3 ms); <code>EventSource</code> present</td></tr>
+  <tr><td>Raw microphone (<code>getUserMedia</code>)</td><td>Blocked in Shortcut mode</td><td><code>NotFoundError: Requested device not found</code>; <code>enumerateDevices()</code> lists only <code>audiooutput</code> (<code>speechSynthesis</code> present)</td></tr>
+  <tr><td>WebXR (6DoF)</td><td>Absent</td><td><code>navigator.xr</code> is undefined; 3DoF rotational head tracking only, no onboard 6DoF room SLAM in WebView</td></tr>
+  <tr><td>Native Display Recording</td><td>Capped by firmware</td><td>30 fps (976 x 1296 observed), 60 s clip ceiling</td></tr>
+</table>
+
+<h3>Five cockpit modes: what is live versus standby or simulated</h3>
+<table>
+  <tr><th>Mode</th><th>Data status</th><th>What runs on the glasses and host</th></tr>
+  <tr><td><code>BUILD</code></td><td>Live persisted checklist + 3D model</td><td>Interactive 3D render of the ordered <a href="../2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/">Holybro X500 V2 + AKD1500 build</a> with 12 step-by-step bench cards synced and persisted to disk on the Mac server.</td></tr>
+  <tr><td><code>FLIGHT</code></td><td>Standby (no telemetry)</td><td>Shows <code>NO TELEMETRY · BENCH STANDBY</code> and <code>--</code> across all six telemetry fields until a live X500 MAVLink/AKD1500 feed streams to the local ingestion endpoint. No synthetic "LIVE" numbers are fabricated.</td></tr>
+  <tr><td><code>SILICON</code></td><td>Software simulation (badged <code>SIM MODEL</code>)</td><td>3D visualization of our <a href="../2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/">8-core DE25-Nano emergent plastic mesh</a> (6-room competition, 0 <code>bank_id</code> pin, interactive novelty injection) annotated with the real Quartus Prime Pro 26.1.0 Avalon-MM fit (147.23 MHz, 197 ns per 29-cycle tick). Not live FPGA hardware; the board is ordered.</td></tr>
+  <tr><td><code>LAB</code></td><td>Live 4-host WebSocket telemetry (CST)</td><td>Polls four lab machines every 15 s (Mac host load and Sentry service state, GB10 GPU temp and utilization, omarchy RTX 2080 Ti temp and disk headroom, Jetson Orin Nano temp and AKD1500 PCIe presence) plus a sanitized simulation status summary, formatted in Dallas time (CST).</td></tr>
+  <tr><td><code>HOLO</code></td><td>Live 3DoF head tracking</td><td>Room-pinned additive 3D inspection view (X500 V2, 360-degree ring, AI core, 0.4 m calibration cube) using the glasses' head IMU with one-tap gaze re-pin and off-screen directional chevrons.</td></tr>
+</table>
+
+<h3>What the "60 / 56 / 50 of 60" line in the LAB capture means</h3>
+<p>Readers watching the live capture will see a yellow card in the <code>LAB</code> panel reading <code>PX4 S2R-M · 60 / 56 / 50 of 60 · ROBUST IN SIMULATION (third bar met exactly at the line)</code>. The drone's pilot is still developed in simulation only. Its network runs on Akida's arithmetic through BrainChip's software backend (MetaTF), with PX4's software-in-the-loop flight stack and the X500's modeled mass and inertia (1.902 kg from published component figures). On a scanned indoor test room it completes 60 of 60 patrols in the baseline condition, 56 of 60 with a 100 ms reaction delay, and 50 of 60 with everyday changes: people and open doors, placed where the planner can keep 0.30 m beyond the props and never fly over a person. That last number passes our pre-registered bar exactly at the line, so it is a bare pass. With simulated depth-camera noise it completes none, and the real camera has not been tested. No physical aircraft has flown yet.</p>
+
+<h3>The part worth knowing</h3>
+<p>Two practical findings came straight from testing on the physical glasses rather than reading documentation:</p>
+<ol>
+  <li><strong>The wrist-sensor option silently falls back to the head IMU in Shortcut mode.</strong> Both <code>new RelativeOrientationSensor()</code> and <code>new RelativeOrientationSensor({ sensorId: "emg-wrist" })</code> started without error and returned smooth quaternions, which initially looked like live Neural Band wrist tracking. Tilting the wrist while holding the head still produced no rotation, while moving the head rotated the 3D scene immediately. On current Shortcut firmware without Developer Mode, the unrecognized <code>sensorId</code> key is ignored and both calls bind to the glasses' own head IMU. We relabeled the UI toggle to honest <code>HEAD</code> tracking and defaulted 3D inspection views to smooth auto-spin for clean capture.</li>
+  <li><strong>Pinch-and-hold plus wrist twist is reserved by Meta OS for system volume.</strong> In Shortcut Web App mode, directional swipes (<code>ArrowLeft</code>, <code>ArrowRight</code>, <code>ArrowUp</code>, <code>ArrowDown</code>) and quick single taps (<code>Enter</code>) navigate menus cleanly, while holding a pinch brings up the OS volume slider. Designing the cockpit around a four-button bottom dock avoids fighting system gestures.</li>
+</ol>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Host versus glasses: the glasses' Adreno 621 GPU renders Three.js WebGL2, reads the head IMU and runs the WebSocket client; the Mac server polls lab hosts over SSH, reads only a sanitized public status JSON for the simulation summary, persists the build checklist and broadcasts updates over WebSocket.</li>
+  <li>WebMCP registration is not proven voice control: <code>document.modelContext.registerTool()</code> succeeded for all 6 tools (0 errors), and the on-screen LAB row in the recorded video says "6 voice tools LIVE", which is too strong. No Meta AI voice tool call has been observed in server or client logs yet.</li>
+  <li>Standby and simulation boundaries: <code>FLIGHT</code> shows <code>--</code> until physical X500 telemetry exists; <code>SILICON</code> animates a software model using our Quartus timing fit until the DE25-Nano board arrives; the S2R-M numbers are simulation-only with 0 of 60 patrols passing under simulated depth noise and no real camera test yet.</li>
+  <li>3DoF only: turning your head keeps holograms directionally pinned; walking translates them with you because WebXR 6DoF SLAM is absent in Shortcut WebView.</li>
+  <li>Security and privacy: private server URLs, capability paths, Tailscale hostnames, and private test-room geometry are excluded from this notebook.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>The X post with the uncut 60.1 s (1,803 frames) glasses capture: <a href="https://x.com/NickLo641579/status/2134352966823845994">x.com/NickLo641579/status/2134352966823845994</a> (2026-12-19).</li>
+  <li>Related hardware builds shown in the cockpit: <a href="../2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/">Holybro X500 V2 + AKD1500 pre-build check (2026-12-18)</a> and <a href="../2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/">DE25-Nano 8-core emergent plastic mesh Quartus 26.1 fit (2026-12-19)</a>.</li>
+  <li>Earlier Meta Ray-Ban Display integration: <a href="../2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/">AKD1500 simulated sentry patrol to Meta Ray-Ban Display glasses (2026-12-17)</a>.</li>
+  <li>Not published: the cockpit server deployment, capability URL, and raw on-device probe log (<code>probe_reports.jsonl</code>) remain in the lab's private build records.</li>
+  <li>Earlier entries: <a href="../../">all entries</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

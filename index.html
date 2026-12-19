@@ -9,11 +9,11 @@
 <meta property="og:url" content="https://midasmulli.github.io/lab-notebook/">
 <meta property="og:title" content="Lab notebook · learning on real edge hardware">
 <meta property="og:description" content="An independent lab studying on-chip learning, closed-loop control and heterogeneous inference on BrainChip&#x27;s AKD1500, Jetson Orin Nano and Apple&#x27;s Neural Engine, with controls, source records and explicit limits.">
-<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/card.jpg">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lab notebook · learning on real edge hardware">
 <meta name="twitter:description" content="An independent lab studying on-chip learning, closed-loop control and heterogeneous inference on BrainChip&#x27;s AKD1500, Jetson Orin Nano and Apple&#x27;s Neural Engine, with controls, source records and explicit limits.">
-<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/card.jpg">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/card.jpg">
 <link rel="alternate" type="application/atom+xml" title="Lab notebook" href="feed.xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -39,7 +39,7 @@
     <p class="arc-desc">From a single mug update and convolution part filters to live MacBook camera lessons with a new encoder (303 of 360 vs 233).</p>
   </button>
   <button type="button" class="arc-card" data-filter="concurrency">
-    <div class="arc-kicker"><span>Jetson · Co-scheduling</span><span class="cnt">9 entries</span></div>
+    <div class="arc-kicker"><span>Jetson · Co-scheduling</span><span class="cnt">10 entries</span></div>
     <div class="arc-title">Heterogeneous concurrency and full-chip scale</div>
     <p class="arc-desc">Keeping a busy GPU or 4B LLM intact beside the AKD1500 (0.3% vs 6.7% slowdown), live cell scoring and a 31-unit EEG network.</p>
   </button>
@@ -51,17 +51,55 @@
 </section>
 
 <div class="filter-bar" role="toolbar" aria-label="Filter entries by topic">
-  <button type="button" class="filter-btn active" data-filter="all">All (31)</button>
+  <button type="button" class="filter-btn active" data-filter="all">All (35)</button>
   <button type="button" class="filter-btn" data-filter="flight">Flight &amp; PX4 (12)</button>
-  <button type="button" class="filter-btn" data-filter="learning">On-chip learning (17)</button>
+  <button type="button" class="filter-btn" data-filter="learning">On-chip learning (20)</button>
   <button type="button" class="filter-btn" data-filter="camera">Camera &amp; vision (7)</button>
-  <button type="button" class="filter-btn" data-filter="concurrency">Concurrency &amp; scale (9)</button>
+  <button type="button" class="filter-btn" data-filter="concurrency">Concurrency &amp; scale (10)</button>
   <button type="button" class="filter-btn" data-filter="games">Real-time 60 Hz (7)</button>
+  <button type="button" class="filter-btn" data-filter="silicon">Custom silicon &amp; FPGA (3)</button>
+  <button type="button" class="filter-btn" data-filter="glasses">Glasses (2)</button>
   <button type="button" class="filter-btn" data-filter="ane">Neural Engine (2)</button>
-  <span class="filter-count" id="filter-count">Showing 31 of 31</span>
+  <span class="filter-count" id="filter-count">Showing 35 of 35</span>
 </div>
 
 <div id="entries">
+<article class="entry-card" data-arcs="concurrency glasses">
+  <a href="entries/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/"><img src="assets/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/card.jpg" alt="Side-by-side live Meta Ray-Ban Display glasses captures: left shows the 3D DE25-Nano emergent mesh simulation in SILICON mode; right shows live 4-host lab telemetry and S2R-M status in LAB mode" loading="lazy"></a>
+  <div>
+    <div class="date">2026-12-19</div>
+    <h2><a href="entries/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/">A live lab cockpit on Meta Ray-Ban Display glasses without Developer Mode, plus a measured hardware and Web API map</a></h2>
+    <p>Five-mode WebGL2 and WebSocket cockpit running on Meta Ray-Ban Display in Shortcut Web App mode (no Developer Mode), paired with an on-device hardware probe (Adreno 621, WebGL2 and WebGPU, 58.1 Hz head IMU, 139.6 ms median WSS RTT, 6 WebMCP tools registered with no voice invocation observed yet, raw mic blocked, and wrist-sensor fallback to head IMU) plus a public-safe explanation of the S2R-M 60 / 56 / 50 of 60 simulation line.</p>
+    <span class="tag">glasses</span><span class="tag">telemetry</span><span class="tag">WebGL2</span><span class="tag">WebMCP</span>
+  </div>
+</article>
+<article class="entry-card" data-arcs="learning silicon">
+  <a href="entries/2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/"><img src="assets/2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/card.jpg" alt="Two-panel chart showing Quartus Prime Pro 26.1.0 Agilex 5 timing and resource fits up to 233.64 MHz single-core and 147.23 MHz 8-core Avalon-MM alongside Suites E1 to E4 benchmark MAE" loading="lazy"></a>
+  <div>
+    <div class="date">2026-12-19</div>
+    <h2><a href="entries/2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/">A host-free 8-core emergent plastic mesh for the Agilex 5 DE25-Nano: Quartus 26.1 fits (147 MHz, 0 DSPs), bit-exact RTL, and where linear RLS still wins</a></h2>
+    <p>An 8-core M20K local-competition plastic mesh in Verilog with zero external bank_id pin, zero multipliers and zero DRAM traffic. Real Quartus Prime Pro 26.1.0 Final fits on A5EB013BB23BE4SCS close at 147.23 MHz with an Avalon-MM wrapper (21.9% ALMs, 16 of 358 M20K, 0 of 376 DSPs, 197 ns), with 1,000 of 1,000 bit-exact RTL transactions, 7.0x hidden-context and 63x continual-learning wins, and an honest linear FP64 RLS win on real PX4 kinematics. Board ordered, not yet on bench.</p>
+    <span class="tag">FPGA</span><span class="tag">Agilex 5</span><span class="tag">on-chip learning</span><span class="tag">emergent mesh</span>
+  </div>
+</article>
+<article class="entry-card" data-arcs="learning silicon">
+  <a href="entries/2026-12-19-local-relaxation-world-model-vs-sigreg/"><img src="assets/2026-12-19-local-relaxation-world-model-vs-sigreg/card.jpg" alt="Two-panel chart comparing effective latent rank and MPC success for predictive coding vs Backprop+SIGReg on the left and RTX 2080 Ti batch=1 latency vs an analytical Agilex 5 estimate on the right" loading="lazy"></a>
+  <div>
+    <div class="date">2026-12-19</div>
+    <h2><a href="entries/2026-12-19-local-relaxation-world-model-vs-sigreg/">Local-relaxation predictive coding vs Backprop + SIGReg on an RTX 2080 Ti: higher latent rank without SIGReg (13.65 vs 10.58), lower rollout accuracy, and a 19 to 27x GPU settling penalty</a></h2>
+    <p>On synthetic 32D nonlinear dynamics with 8 distractor dims, grounded local predictive coding prevents collapse without backprop or SIGReg (13.65 of 16 effective rank; ungrounded PC collapses to 2.5% MPC) and 4 competing experts cut 4-room drift MSE by 20%. Honest mixed result: 2-layer Backprop+SIGReg still beats 1-layer PC on 10-step rollout MSE (0.0264 vs 0.1020) and MPC (87.5% vs 67.5%), while K=15 settling takes 1,147 to 1,666 us on GPU vs 61 us feedforward.</p>
+    <span class="tag">world model</span><span class="tag">predictive coding</span><span class="tag">on-chip learning</span><span class="tag">FPGA</span>
+  </div>
+</article>
+<article class="entry-card" data-arcs="learning silicon">
+  <a href="entries/2026-12-18-sky130-plastic-cell-rtl-to-gdsii/"><img src="assets/2026-12-18-sky130-plastic-cell-rtl-to-gdsii/card.jpg" alt="SkyWater SKY130A 130 nm GDSII layout: full 161 by 111.52 um Tiny Tapeout tile on the left and 5x transistor-level microscope zoom on the right" loading="lazy"></a>
+  <div>
+    <div class="date">2026-12-18</div>
+    <h2><a href="entries/2026-12-18-sky130-plastic-cell-rtl-to-gdsii/">A self-gated local plasticity core from Verilog to a DRC and LVS clean 130 nm GDSII layout: 767 logic cells, 0 errors, not yet taped out</a></h2>
+    <p>A zero-dollar local RTL-to-GDSII dry run on SkyWater SKY130A 130 nm (LibreLane 3.0.17, 80 of 80 stages): 4-slot self-gated associative plasticity cell in one 161 x 111.52 um Tiny Tapeout tile, 767 logic cells (54.1% stdcell core util), 150,755 flattened polygons (gdstk), 0 Magic DRC, 0 Netgen LVS, 0 antenna, 1,027 of 1,027 bit-exact simulation cycles, 69.1 MHz typical / 48.9 MHz slow corner. Dry run only; not submitted to a shuttle.</p>
+    <span class="tag">ASIC</span><span class="tag">SKY130</span><span class="tag">on-chip learning</span><span class="tag">GDSII</span>
+  </div>
+</article>
 <article class="entry-card" data-arcs="flight learning camera concurrency games">
   <a href="entries/2026-12-18-akd1500-what-two-months-on-silicon-showed/" class="claim">Oct 14 to Dec 18<br>2 months on silicon<br><small>mechanism · value · speed</small></a>
   <div>
@@ -89,7 +127,7 @@
     <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">build</span>
   </div>
 </article>
-<article class="entry-card" data-arcs="flight camera concurrency">
+<article class="entry-card" data-arcs="flight camera concurrency glasses">
   <a href="entries/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/"><img src="assets/2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/card.jpg" alt="Four panels: the Sentry card on Meta Ray-Ban Display glasses with a photo of a woman in the living room and an amber alert, the same flight in 3D, the chip input pixels and its chosen move, and telemetry" loading="lazy"></a>
   <div>
     <div class="date">2026-12-17</div>
