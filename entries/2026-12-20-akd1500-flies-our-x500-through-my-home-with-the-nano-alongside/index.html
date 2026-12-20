@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AKD1500 flew the pilot trained on a simulated X500 through a simulation of my home on the drone's own sensors, while the Jetson Nano's GPU checked every room: 10 of 10 patrols, every decision exact, 6 of 6 person alerts and no false alarms · Lab notebook</title>
+<meta name="description" content="A photoreal simulation of the operator's living room, kitchen and dining nook. The pilot trained on the X500's weight, size and handling and the OAK-D Pro's field of view flew ten patrols on the AKD1500 with GPS off, finding its way on optical flow, a downward range sensor, a barometer and motion sensors. Beside the chip, the Jetson Nano's GPU described all 30 room photos and flagged the person in the living room on all 6 patrols she was there, with no false alarms in 24 views without her.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-20-akd1500-flies-our-x500-through-my-home-with-the-nano-alongside/">
+<meta property="og:title" content="The AKD1500 flew the pilot trained on a simulated X500 through a simulation of my home on the drone's own sensors, while the Jetson Nano's GPU checked every room">
+<meta property="og:description" content="Ten patrols, every chip decision exact, GPS off; the Nano's GPU described all 30 room photos and flagged the person on all 6 patrols she was there, with no false alarms in 24 views without her. Simulation.">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-20-akd1500-flies-our-x500-through-my-home-with-the-nano-alongside/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The AKD1500 flew the pilot trained on a simulated X500 through a simulation of my home on the drone's own sensors, while the Jetson Nano's GPU checked every room">
+<meta name="twitter:description" content="Ten patrols, every chip decision exact, GPS off; the Nano's GPU described all 30 room photos and flagged the person on all 6 patrols she was there, with no false alarms in 24 views without her. Simulation.">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-20-akd1500-flies-our-x500-through-my-home-with-the-nano-alongside/card.jpg">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · AKD1500</div>
+  <h1>The AKD1500 flew the pilot trained on a simulated X500 through a simulation of my home on the drone's own sensors, while the Jetson Nano's GPU checked every room: 10 of 10 patrols, every decision exact, 6 of 6 person alerts and no false alarms</h1>
+  <div class="meta">2026-12-20 · <span class="tag">AKD1500</span><span class="tag">drone</span><span class="tag">Jetson</span><span class="tag">PX4</span></div>
+</div></header>
+<main><div class="wrap">
+<figure><video src="../../assets/2026-12-20-akd1500-flies-our-x500-through-my-home-with-the-nano-alongside/great_room_patrol_720p60.mp4" poster="../../assets/2026-12-20-akd1500-flies-our-x500-through-my-home-with-the-nano-alongside/card.jpg" controls muted playsinline preload="metadata" aria-label="An X500 drone flies through a photoreal living room, kitchen and dining nook with blue camera-view lines and green downward sensor lines; panels show the chip's live decisions, a height graph and the Nano's photo of each room"></video><figcaption>Two chip patrols from the session (12-20, 1:48 to 2:01 PM), patrol 1 then patrol 3, played at simulator real time; the 3D view is a replay of the paths the chip flew, drawn with the X500 build model at true size in a photoreal render of the room model. Blue: the OAK-D Pro's field of view, the rays stopping where they meet the room. Green lines: the H-Flow's downward view; green disc: where the drone's own estimate puts it. Bottom right: the chip's panel recorded live during the flight. Bottom left: true height, the drone's own height estimate and the distance to the surface below (drawn from the room geometry). Top right: each room photo the Nano's GPU looked at, its first sentence and its answer to "is there a person?", shown when the answer was logged. The chip makes every steering decision; the Nano's GPU runs the vision model and its CPU follows the patrol; a second computer runs the simulator and renders the views.</figcaption></figure>
+<p class="claim">Limits first: this is a simulation of a model of the room, built from a scan, with the drone's sensors simulated, motion-sensor noise at a tenth of the standard setting, and no noise model for the depth camera yet. Within those limits: with GPS off, the pilot trained on the X500's weight, size and handling and on the OAK-D Pro's field of view flew ten patrols on the AKD1500, every decision equal to an exact software copy and inside the loop's designed timing, while the Jetson Nano's GPU described every room photo and flagged the person in the living room on all 6 patrols she was there, with no false alarms in the 24 views without her.</p>
+<h3>Numbers</h3>
+<table>
+  <tr><th>Chip session (12-20)</th><th>Patrols finished, chip</th><th>Same patrols, software copy</th><th>Chip decisions equal to the software copy</th></tr>
+  <tr><td>The great room, 10 variants once each, chip alone (packet54)</td><td>10 of 10</td><td>10 of 10</td><td>2,321 of 2,321</td></tr>
+  <tr><td>The great room, one variant 10 times, the Nano's GPU and CPU working beside the chip, a person on 6 patrols (packet55)</td><td>10 of 10</td><td>9 of 10 (one ended at a lamp)</td><td>2,306 of 2,306</td></tr>
+</table>
+<table>
+  <tr><th>Measure (packet55)</th><th>Result</th></tr>
+  <tr><td>Person alerts (bars set before data: at least 5 of 6, at most 2 of 24)</td><td>6 of 6 living-room photos with her in view; 0 of the 24 photos without her (living room 0 of 4, kitchen and dining 0 of 20). Photos were read before the answers; a second reader read them blind and agreed</td></tr>
+  <tr><td>The Nano's work beside the chip</td><td>30 of 30 room check-ins; describing a photo 1.0 to 1.7 s and the person question 0.6 to 0.7 s on its GPU, 56.6 s of GPU work in the 781 s chip session (7.2%); route plan from the floor plan 6 to 11 ms per patrol on its CPU</td></tr>
+  <tr><td>Loop timing with the Nano working (bars: transport median 1.5 ms, p99 3.0 ms; the designed 60 ms sensing-to-command delay held; no late decisions)</td><td>transport median 0.42 ms, p99 1.02 ms; delay 60 ms median on every flight, worst p99 64 ms; 0 late decisions</td></tr>
+  <tr><td>The drone's own height estimate against the truth, worst moment of each patrol</td><td>median 0.106 m, worst 0.321 m, while the distance to the surface below dropped to 0.35 to 0.92 m over the counters and island</td></tr>
+</table>
+<h3>The part worth knowing</h3>
+<p>The path to this flight was not straight. The morning's flight on the drone's own sensors used an older pilot trained on a lighter simulated quad; with the X500's handling it ended 4 of 15 test patrols at a wall, so it flew the stock quad. The operator's point was that the pilot has to be trained on the real build, so the next two chip sessions used the pilot trained on the X500 itself, in the room it will fly. Review caught a timing check in the plan that would have flagged a fault by chance about one time in three, and it was replaced before the flight.</p>
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>Host versus chip: the chip makes every steering decision from a depth picture and a route strip. PX4's estimator turns the flow, range, barometer and motion-sensor readings into the drone's position and height; each patrol's horizontal estimate starts from the true spot. The depth picture is rendered from where the drone really is, with the OAK-D's field of view but without its noise; with the noise model this pilot finished 0 of 60 in software, which is the open sim-to-real gap. The Nano's route plan does not steer the drone.</li>
+  <li>Simulation only: PX4's built-in simulator at 0.3 of real time, with a designed 60 ms delay between sensing and command, the latency the pilot was trained for. Flow and range noise are assumed. The room is a model built from a scan; furniture is fitted models.</li>
+  <li>Person test: one person model in one pose and one spot, renders not camera images, a yes or no question that names what it looks for. The pilot never sees her. The kitchen photos were close views of the island top. The room photos come from a level virtual camera aimed at each room, not from the OAK-D Pro's forward colour view; modelling that camera as mounted, and a turn toward each room, is the next step for the simulation. The photos travel on the same wired link as the chip's traffic; the timing held.</li>
+  <li>One variant flown ten times in the concurrency session; the patrols share one estimator run. No power was measured and no speed comparison is claimed.</li>
+</ul>
+</div>
+<h3>Check it yourself</h3>
+<ul>
+  <li>Each chip session was preregistered, independently reviewed and preflighted, and run as a single attempt on the operator's go; separately written recounts from the raw files agreed on every row and number, including a blind reading of the person photos. One departure is recorded: two of the 30 answers (both negatives) were seen before their photos were read.</li>
+  <li>Research index: <a href="https://github.com/MidasMulli/akd1500-lab/blob/main/docs/RESEARCH_INDEX.md">akd1500-lab/docs/RESEARCH_INDEX.md</a>.</li>
+  <li>The X post: <a href="https://x.com/NickLo641579/status/2134767915475833189">x.com/NickLo641579/status/2134767915475833189</a> (2026-12-20).</li>
+  <li>The earlier sentry flights: <a href="../2026-12-17-akd1500-flies-a-sentry-patrol-to-meta-glasses/">to Meta glasses</a> (12-17). The real drone: <a href="../2026-12-18-x500-drone-for-the-akd1500-checked-before-the-parts-arrive/">the X500 build</a>.</li>
+  <li>Earlier entries: <a href="../../">all entries</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

@@ -5,8 +5,19 @@
   <id>https://midasmulli.github.io/lab-notebook/</id>
   <link href="https://midasmulli.github.io/lab-notebook/" rel="alternate" type="text/html"/>
   <link href="https://midasmulli.github.io/lab-notebook/feed.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-19T18:35:00Z</updated>
+  <updated>2026-12-20T21:48:00Z</updated>
   <author><name>MidasMulli</name><uri>https://github.com/MidasMulli</uri></author>
+  <entry>
+    <title>The AKD1500 flew the pilot trained on a simulated X500 through a simulation of my home on the drone's own sensors, while the Jetson Nano's GPU checked every room: 10 of 10 patrols, every decision exact, 6 of 6 person alerts and no false alarms</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-20-akd1500-flies-our-x500-through-my-home-with-the-nano-alongside/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-20-akd1500-flies-our-x500-through-my-home-with-the-nano-alongside/" rel="alternate" type="text/html"/>
+    <updated>2026-12-20T21:48:00Z</updated>
+    <summary>A photoreal simulation of a room in my home, flown by the pilot trained on the X500's weight, size and handling and the OAK-D Pro's field of view, with GPS off. The AKD1500 made every steering decision (2,306 of 2,306 equal to an exact software copy, inside the loop's timing) while the Nano's GPU described all 30 room photos and flagged the person on all 6 patrols she was there, with no false alarms in 24 views without her. Limits first: simulation, no depth-camera noise model yet.</summary>
+    <category term="AKD1500"/>
+    <category term="drone"/>
+    <category term="Jetson"/>
+    <category term="PX4"/>
+  </entry>
   <entry>
     <title>A live lab cockpit on Meta Ray-Ban Display glasses without Developer Mode, plus a measured hardware and Web API map</title>
     <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-19-meta-ray-ban-display-lab-os-and-capability-map/</id>
