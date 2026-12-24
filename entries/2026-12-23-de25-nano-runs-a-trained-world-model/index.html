@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A trained world model now plans on the DE25-Nano FPGA: 65, 62 and 62 of 80 simulated flights reach the goal, and every decision equals the software copy · Lab notebook</title>
+<meta name="description" content="The board arrived. A small world model trained with local updates and no backpropagation picks every move of a simulated drone on the Agilex 5 chip: 8,008 of 8,008 decisions equal to software, 44.4 microseconds each. With the wrong or a blank predictor it drops to 40 and 13 of 80. Limits first: a simple simulated 2-D world, the true position is given, and the chip does not learn in this image.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-23-de25-nano-runs-a-trained-world-model/">
+<meta property="og:title" content="A trained world model now plans on the DE25-Nano FPGA: 65, 62 and 62 of 80 simulated flights reach the goal, and every decision equals the software copy">
+<meta property="og:description" content="The board arrived. A small world model trained with local updates and no backpropagation picks every move of a simulated drone on the Agilex 5 chip: 8,008 of 8,008 decisions equal to software, 44.4 microseconds each. With the wrong or a blank predictor it drops to 40 and 13 of 80. Limits first: a simple simulated 2-D world, the true position is given, and the chip does not learn in this image.">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-23-de25-nano-runs-a-trained-world-model/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A trained world model now plans on the DE25-Nano FPGA: 65, 62 and 62 of 80 simulated flights reach the goal, and every decision equals the software copy">
+<meta name="twitter:description" content="The board arrived. A small world model trained with local updates and no backpropagation picks every move of a simulated drone on the Agilex 5 chip: 8,008 of 8,008 decisions equal to software, 44.4 microseconds each. With the wrong or a blank predictor it drops to 40 and 13 of 80. Limits first: a simple simulated 2-D world, the true position is given, and the chip does not learn in this image.">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-23-de25-nano-runs-a-trained-world-model/card.jpg">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · Agilex 5 FPGA</div>
+  <h1>A trained world model now plans on the DE25-Nano FPGA: 65, 62 and 62 of 80 simulated flights reach the goal, and every decision equals the software copy</h1>
+  <div class="meta">2026-12-23 · <span class="tag">FPGA</span><span class="tag">Agilex 5</span><span class="tag">world model</span><span class="tag">planning</span></div>
+</div></header>
+<main><div class="wrap">
+<figure><img src="../../assets/2026-12-23-de25-nano-runs-a-trained-world-model/goals.png" alt="Bar chart of goals reached in 80 simulated flights: perfect look-ahead in software 76; trained model on the FPGA 65, 62 and 62 for three training seeds; another room&#x27;s predictor 40; blank predictor 13">
+<figcaption>Goals reached in the same 80 simulated flights. For the blue and grey bars the FPGA chose every move, while a computer simulated the drone and sent the inputs over USB. The outlined bar is software only: the same 24 candidate moves, judged with the simulated world's own physics.</figcaption></figure>
+
+<p class="claim">The Terasic DE25-Nano we were waiting for in our December 19 entries is on the bench and runs a trained world model. For each decision the chip works out which of four rooms it is in, imagines 24 candidate moves five steps ahead and picks one. Over three training seeds it reached the goal in 65, 62 and 62 of 80 simulated flights, and all 8,008 decisions in the five test runs matched an exact software copy in room, move and cost.</p>
+
+<h3>Numbers</h3>
+<table>
+  <tr><th>80 flights each, the chip picks every move</th><th class="num">Goals</th><th class="num">Crashes</th><th class="num">Right room</th></tr>
+  <tr><td>Trained model, seed 0</td><td class="num">65</td><td class="num">4</td><td class="num">1,523 of 1,523</td></tr>
+  <tr><td>Trained model, seed 1</td><td class="num">62</td><td class="num">3</td><td class="num">1,601 of 1,601</td></tr>
+  <tr><td>Trained model, seed 2</td><td class="num">62</td><td class="num">4</td><td class="num">1,536 of 1,549</td></tr>
+  <tr><td>Control: another room's predictor (seed 0)</td><td class="num">40</td><td class="num">30</td><td class="num">1,585 of 1,585</td></tr>
+  <tr><td>Control: blank predictor (seed 0)</td><td class="num">13</td><td class="num">62</td><td class="num">1,750 of 1,750</td></tr>
+  <tr><td>Software only: look-ahead with the true physics</td><td class="num">76</td><td class="num">0</td><td class="num">given</td></tr>
+</table>
+<table>
+  <tr><th>On the chip</th><th class="num">Measured</th></tr>
+  <tr><td>One decision</td><td class="num">6,657 clock ticks at 150 MHz = 44.4 us</td></tr>
+  <tr><td>One decision including the USB cable</td><td class="num">4.9 to 5.0 ms</td></tr>
+  <tr><td>Separate test decisions, every intermediate value compared</td><td class="num">211 of 211 equal</td></tr>
+  <tr><td>Same test with one row of weights damaged</td><td class="num">19 of 40 equal, as a failing control should</td></tr>
+  <tr><td>Chip used (Quartus Prime Pro 26.1 fit)</td><td class="num">4,699 of 46,800 ALMs, 24 of 376 DSP blocks, 31 of 358 M20K</td></tr>
+</table>
+
+<h3>The part worth knowing</h3>
+<p><strong>1. Matching the software proves the arithmetic, not the model.</strong> The two control rows also match the software on every decision, and they fly badly. What shows that the trained predictor matters is the drop from 65 goals to 40 and 13 when it is swapped or blanked while everything else stays the same.</p>
+<p><strong>2. One seed flattered us.</strong> In our earlier software evaluation this model reached 87.5% of goals. Retraining it reproduced that number exactly, and two more seeds gave 68.8% and 77.5%. The single figure was the best of the three, so this entry reports all of them.</p>
+<p><strong>3. The cable is the slow part.</strong> The chip decides in 44.4 microseconds, but a round trip over USB takes about 5 milliseconds, roughly a hundred times longer.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li>The world is a simple simulated 2-D drone with four rooms. No camera, no real flight.</li>
+  <li>The planner is given the true position and the goal. The model supplies the room and the predicted velocities.</li>
+  <li>Training ran on a computer, with local updates and no backpropagation. The chip does not learn in this image.</li>
+  <li>Training saw the rooms in blocks, one room after another, which may make finding them easier. A mixed stream has not been tested.</li>
+  <li>No conventional model has been flown with this planner. In our December 19 software evaluation (one seed each) a backpropagation network with SIGReg reached 93.8% of goals when trained on all rooms mixed and 65.0% when trained on them one after another. This model reached 87.5% in that evaluation.</li>
+  <li>The controls ran on the chip for seed 0 only. No power was measured, and there is no speed comparison with other hardware.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Related entries: <a href="../2026-12-19-local-relaxation-world-model-vs-sigreg/">Local-relaxation world model vs Backprop + SIGReg (2026-12-19)</a>, about an earlier version of this model, and <a href="../2026-12-19-de25-nano-emergent-8core-plastic-mesh-quartus-fit/">DE25-Nano 8-core mesh, Quartus fit (2026-12-19)</a>, a different design that has not run on the board yet.</li>
+  <li>Not published yet: the design source, weights, test decisions and logs are in the lab's local records.</li>
+  <li>Checked inside the lab with AI assistance; no outside replication.</li>
+  <li>Earlier entries: <a href="../../">all entries</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

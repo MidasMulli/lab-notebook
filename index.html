@@ -29,7 +29,7 @@
 <div class="arcs-heading">Research arcs (click to filter)</div>
 <section class="arcs" aria-label="Research arcs">
   <button type="button" class="arc-card" data-filter="flight">
-    <div class="arc-kicker"><span>AKD1500 · PX4</span><span class="cnt">12 entries</span></div>
+    <div class="arc-kicker"><span>AKD1500 · PX4</span><span class="cnt">13 entries</span></div>
     <div class="arc-title">Closed-loop flight and in-flight drift learning</div>
     <p class="arc-desc">From depth and colour pilots to two PX4 quadcopters sharing one AKD1500 and each learning its own hidden drift in flight.</p>
   </button>
@@ -39,7 +39,7 @@
     <p class="arc-desc">From a single mug update and convolution part filters to live MacBook camera lessons with a new encoder (303 of 360 vs 233).</p>
   </button>
   <button type="button" class="arc-card" data-filter="concurrency">
-    <div class="arc-kicker"><span>Jetson · Co-scheduling</span><span class="cnt">10 entries</span></div>
+    <div class="arc-kicker"><span>Jetson · Co-scheduling</span><span class="cnt">11 entries</span></div>
     <div class="arc-title">Heterogeneous concurrency and full-chip scale</div>
     <p class="arc-desc">Keeping a busy GPU or 4B LLM intact beside the AKD1500 (0.3% vs 6.7% slowdown), live cell scoring and a 31-unit EEG network.</p>
   </button>
@@ -51,19 +51,28 @@
 </section>
 
 <div class="filter-bar" role="toolbar" aria-label="Filter entries by topic">
-  <button type="button" class="filter-btn active" data-filter="all">All (35)</button>
-  <button type="button" class="filter-btn" data-filter="flight">Flight &amp; PX4 (12)</button>
+  <button type="button" class="filter-btn active" data-filter="all">All (37)</button>
+  <button type="button" class="filter-btn" data-filter="flight">Flight &amp; PX4 (13)</button>
   <button type="button" class="filter-btn" data-filter="learning">On-chip learning (20)</button>
   <button type="button" class="filter-btn" data-filter="camera">Camera &amp; vision (7)</button>
-  <button type="button" class="filter-btn" data-filter="concurrency">Concurrency &amp; scale (10)</button>
+  <button type="button" class="filter-btn" data-filter="concurrency">Concurrency &amp; scale (11)</button>
   <button type="button" class="filter-btn" data-filter="games">Real-time 60 Hz (7)</button>
-  <button type="button" class="filter-btn" data-filter="silicon">Custom silicon &amp; FPGA (3)</button>
+  <button type="button" class="filter-btn" data-filter="silicon">Custom silicon &amp; FPGA (4)</button>
   <button type="button" class="filter-btn" data-filter="glasses">Glasses (2)</button>
   <button type="button" class="filter-btn" data-filter="ane">Neural Engine (2)</button>
-  <span class="filter-count" id="filter-count">Showing 35 of 35</span>
+  <span class="filter-count" id="filter-count">Showing 37 of 37</span>
 </div>
 
 <div id="entries">
+<article class="entry-card" data-arcs="silicon">
+  <a href="entries/2026-12-23-de25-nano-runs-a-trained-world-model/"><img src="assets/2026-12-23-de25-nano-runs-a-trained-world-model/card.jpg" alt="Bar chart of goals reached in 80 simulated flights: perfect look-ahead in software 76; trained model on the FPGA 65, 62 and 62 for three training seeds; another room&#x27;s predictor 40; blank predictor 13" loading="lazy"></a>
+  <div>
+    <div class="date">2026-12-23</div>
+    <h2><a href="entries/2026-12-23-de25-nano-runs-a-trained-world-model/">A trained world model now plans on the DE25-Nano FPGA: 65, 62 and 62 of 80 simulated flights reach the goal, and every decision equals the software copy</a></h2>
+    <p>The board arrived. A small world model trained with local updates and no backpropagation picks every move of a simulated drone on the Agilex 5 chip: 8,008 of 8,008 decisions equal to software, 44.4 microseconds each. With the wrong or a blank predictor it drops to 40 and 13 of 80. Limits first: a simple simulated 2-D world, the true position is given, and the chip does not learn in this image.</p>
+    <span class="tag">FPGA</span><span class="tag">Agilex 5</span><span class="tag">world model</span><span class="tag">planning</span>
+  </div>
+</article>
 <article class="entry-card" data-arcs="flight concurrency">
   <a href="entries/2026-12-20-akd1500-flies-our-x500-through-my-home-with-the-nano-alongside/"><img src="assets/2026-12-20-akd1500-flies-our-x500-through-my-home-with-the-nano-alongside/card.jpg" alt="An X500 drone flying through a photoreal render of a living room and kitchen, with blue camera-view lines and green downward sensor lines" loading="lazy"></a>
   <div>

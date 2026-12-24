@@ -5,8 +5,19 @@
   <id>https://midasmulli.github.io/lab-notebook/</id>
   <link href="https://midasmulli.github.io/lab-notebook/" rel="alternate" type="text/html"/>
   <link href="https://midasmulli.github.io/lab-notebook/feed.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-20T21:48:00Z</updated>
+  <updated>2026-12-24T01:58:00Z</updated>
   <author><name>MidasMulli</name><uri>https://github.com/MidasMulli</uri></author>
+  <entry>
+    <title>A trained world model now plans on the DE25-Nano FPGA: 65, 62 and 62 of 80 simulated flights reach the goal, and every decision equals the software copy</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-23-de25-nano-runs-a-trained-world-model/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-23-de25-nano-runs-a-trained-world-model/" rel="alternate" type="text/html"/>
+    <updated>2026-12-24T01:58:00Z</updated>
+    <summary>The board arrived. A small world model trained with local updates and no backpropagation picks every move of a simulated drone on the Agilex 5 chip: 8,008 of 8,008 decisions equal to software, 44.4 microseconds each. With the wrong or a blank predictor it drops to 40 and 13 of 80. Limits first: a simple simulated 2-D world, the true position is given, and the chip does not learn in this image.</summary>
+    <category term="FPGA"/>
+    <category term="Agilex 5"/>
+    <category term="world model"/>
+    <category term="planning"/>
+  </entry>
   <entry>
     <title>The AKD1500 flew the pilot trained on a simulated X500 through a simulation of my home on the drone's own sensors, while the Jetson Nano's GPU checked every room: 10 of 10 patrols, every decision exact, 6 of 6 person alerts and no false alarms</title>
     <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-20-akd1500-flies-our-x500-through-my-home-with-the-nano-alongside/</id>
