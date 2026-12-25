@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four learning designs on the DE25-Nano FPGA: from on-chip recovery (71 to 72 of 80) to continual memory without position, speed or goal coordinates · Lab notebook</title>
+<meta name="description" content="Four learning and continual-memory designs compiled and verified on the Terasic DE25-Nano (106,238 of 106,238 checked decisions equal to software). Single-shift learning on the chip recovers from 4 to 13 up to 71 to 72 of 80 goals at 150 MHz. Against harder memory-free recursive least squares refits, multi-slot continual memory adds +1.0 to +2.1 goals of 48 (+5.0 with 4 cm noise). The fourth design removes position, speed and goal coordinates (room labels are still used in offline training), runs exact at 37.5 MHz after failing 150 MHz, and shows where memory helps and where it loses.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-25-de25-nano-learns-and-remembers-on-chip/">
+<meta property="og:title" content="Four learning designs on the DE25-Nano FPGA: from on-chip recovery (71 to 72 of 80) to continual memory without position, speed or goal coordinates">
+<meta property="og:description" content="Four learning and continual-memory designs compiled and verified on the Terasic DE25-Nano (106,238 of 106,238 checked decisions equal to software). Single-shift learning on the chip recovers from 4 to 13 up to 71 to 72 of 80 goals at 150 MHz. Against harder memory-free recursive least squares refits, multi-slot continual memory adds +1.0 to +2.1 goals of 48 (+5.0 with 4 cm noise). The fourth design removes position, speed and goal coordinates (room labels are still used in offline training), runs exact at 37.5 MHz after failing 150 MHz, and shows where memory helps and where it loses.">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-25-de25-nano-learns-and-remembers-on-chip/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Four learning designs on the DE25-Nano FPGA: from on-chip recovery (71 to 72 of 80) to continual memory without position, speed or goal coordinates">
+<meta name="twitter:description" content="Four learning and continual-memory designs compiled and verified on the Terasic DE25-Nano (106,238 of 106,238 checked decisions equal to software). Single-shift learning on the chip recovers from 4 to 13 up to 71 to 72 of 80 goals at 150 MHz. Against harder memory-free recursive least squares refits, multi-slot continual memory adds +1.0 to +2.1 goals of 48 (+5.0 with 4 cm noise). The fourth design removes position, speed and goal coordinates (room labels are still used in offline training), runs exact at 37.5 MHz after failing 150 MHz, and shows where memory helps and where it loses.">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-25-de25-nano-learns-and-remembers-on-chip/card.jpg">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · Agilex 5 FPGA</div>
+  <h1>Four learning designs on the DE25-Nano FPGA: from on-chip recovery (71 to 72 of 80) to continual memory without position, speed or goal coordinates</h1>
+  <div class="meta">2026-12-25 · <span class="tag">FPGA</span><span class="tag">Agilex 5</span><span class="tag">on-chip learning</span><span class="tag">continual learning</span><span class="tag">world model</span></div>
+</div></header>
+<main><div class="wrap">
+<figure><img src="../../assets/2026-12-25-de25-nano-learns-and-remembers-on-chip/progression.png" alt="Two-panel chart: left shows v1 on-chip learning recovering from 12, 13, 4 frozen to 72, 71, 71 of 80 goals; right compares v2 through v4 continual memory against memory-free recursive least squares refits, with full-state ceilings marked on the two v4 rows only (46.7 and 45.1).">
+<figcaption>Left: measured on the DE25-Nano at 150 MHz across 80 simulated flights with thrust rotated 45 degrees (three models). Right: software means comparing on-chip continual memory (blue) against a memory-free recursive least squares fit reset at every flight start (grey; 4 flight seeds for v2, 7 to 20 random orders for v3 and v4). Amber marks show the full-state planner ceiling where measured (v4 only: 46.7 and 45.1).</figcaption></figure>
+
+<p class="claim">Following our December 23 bring-up of a frozen world model on the Terasic DE25-Nano, we compiled and tested four on-chip learning designs on the Agilex 5 chip. Every checked board decision matched its integer software reference (106,238 of 106,238 decisions, plus all read-back weight rows). On a single shifted control rule, on-chip learning lifts goal completion from 4 to 13 up to 71 to 72 of 80. Adding an eight-slot continual memory bank and testing it against proper memory-free refit controls showed that our first internal numbers (+19 to +21) mostly reflected slow baselines; the real continual-memory gain is +1.0 to +2.1 goals of 48 (+5.0 under 4 cm noise). The fourth design removes position, speed and goal coordinates from both training and flight (room labels remain in training), verifies exact on the board at 37.5 MHz after failing 150 MHz timing, and exposes where the remaining gap sits.</p>
+
+<h3>Four designs verified on real silicon (Quartus Prime Pro 26.1)</h3>
+<table>
+  <tr>
+    <th>Design and flight inputs</th>
+    <th class="num">Clock</th>
+    <th class="num">Decision time</th>
+    <th class="num">Checked on chip</th>
+  </tr>
+  <tr>
+    <td><strong>v1: On-chip learning</strong> (32-ch frame, true pos, goal coord)</td>
+    <td class="num">150 MHz</td>
+    <td class="num">44.6 us</td>
+    <td class="num">27,922 / 27,922</td>
+  </tr>
+  <tr>
+    <td><strong>v2: 8-slot memory</strong> (32-ch frame, pos or 4 cm noise, goal; comparison)</td>
+    <td class="num">150 MHz</td>
+    <td class="num">25.1 to 25.9 us</td>
+    <td class="num">30,349 / 30,349</td>
+  </tr>
+  <tr>
+    <td><strong>v3: Visual 8-slot memory</strong> (32-ch frame with speed, goal; no pos; comparison)</td>
+    <td class="num">150 MHz</td>
+    <td class="num">45.3 to 47.8 us</td>
+    <td class="num">17,110 / 17,110</td>
+  </tr>
+  <tr>
+    <td><strong>v4: Place-cell 8-slot memory</strong> (32-ch pos-only frame + goal picture)</td>
+    <td class="num">37.5 MHz (failed 150)</td>
+    <td class="num">65.5 to 66.8 us (126 to 232 us at start)</td>
+    <td class="num">30,857 / 30,857</td>
+  </tr>
+</table>
+<p>Chip resources grew from 6,530 ALMs (14%), 35 DSPs and 40 M20Ks in v1 (v2: 6,659 / 39 / 30; v3: 7,689 / 46 / 63) to 19,224 ALMs (41%), 153 DSPs (41%) and 26 M20Ks (7%) in v4. On-chip decisions take 25 to 67 microseconds against 120 milliseconds between simulated moves, while the USB cable adds about 5 to 6 milliseconds per round trip. Board flash was never modified.</p>
+
+<h3>1. v1: Learning on the chip while flying (150 MHz)</h3>
+<p>In v1, five prediction tables update on the FPGA after each step, adding 37 clock ticks to the frozen planner (6,694 vs 6,657 ticks; setup slack +1.012 ns, hold +0.015 ns). With thrust rotated 45 degrees after training, three trained models flew 80 flights each on the chip:</p>
+<table>
+  <tr><th>Push turned 45 degrees, 80 flights on chip</th><th class="num">Model 0</th><th class="num">Model 1</th><th class="num">Model 2</th></tr>
+  <tr><td>Learning on the chip</td><td class="num"><strong>72</strong></td><td class="num"><strong>71</strong></td><td class="num"><strong>71</strong></td></tr>
+  <tr><td>Learning off (frozen)</td><td class="num">12</td><td class="num">13</td><td class="num">4</td></tr>
+  <tr><td>Matched control: two calls per step, right outcome</td><td class="num">72</td><td class="num">72</td><td class="num">70</td></tr>
+  <tr><td>Matched control: two calls per step, wrong outcome</td><td class="num">5</td><td class="num">5</td><td class="num">4</td></tr>
+</table>
+<p>The third row closed a confound: our initial wrong-outcome check queried the chip twice per step, altering smoothed room scores. Keeping the same double call with the right outcome held 72, 72 and 70 goals, confirming that the outcome signal drives recovery. All 27,456 flight decisions, 255 stored learning vectors, 211 frozen vectors and all updated tables matched software; damaging one weight row broke 12 of 40 decisions as required.</p>
+
+<h3>2. v2 and v3: Continual memory vs proper memory-free refits</h3>
+<p>A single set of plastic weights forgets prior physics whenever conditions change from flight to flight. Designs v2 and v3 added an eight-slot fixed-point memory bank (immutable base slot, six consolidated slow slots and one plastic fast slot) with no backpropagation or floating-point hardware. Both met 150 MHz timing and matched software on every board run. On the chip, v2 scored 47 of 48 clean and 34, 33, 34, 36 of 48 under 4 cm noise with one runtime setting change. Design v3 scored 39, 39, 39 of 48 on its kindest order (888), plus 37 and 33 on order 901 and 31 and 36 on order 902 (two models each); writing random junk to the old position input left 453 of 453 decisions unchanged while writing it to the goal broke all 671.</p>
+<p><strong>What internal review changed:</strong> our first internal numbers quoted +19 to +21 goals (v2) and +6 to +20 (v3) against slow baselines or a partial refitter that froze part of the dynamics. Comparing against a proper memory-free recursive least squares (RLS) fit in floating point that resets to the base every flight and refits all active motion weights revealed the real continual-memory gain:</p>
+<table>
+  <tr><th>Random physics every flight (software means)</th><th class="num">On-chip memory</th><th class="num">Memory-free RLS</th><th class="num">Memory gain</th></tr>
+  <tr><td>v2: exact pos, 3 physics (4 seeds, /48)</td><td class="num">46.2</td><td class="num">44.4 to 44.7</td><td class="num">+1.5 to +1.8</td></tr>
+  <tr><td>v2: 4 cm pos noise, both tuned (4 seeds, /48)</td><td class="num"><strong>34.2</strong></td><td class="num">29.2</td><td class="num"><strong>+5.0</strong> (4 of 4 seeds)</td></tr>
+  <tr><td>v3: no pos at flight, 3 physics (10 orders, /48)</td><td class="num">35.1</td><td class="num">33.4</td><td class="num">+1.6 (SE 0.6, 8 of 10)</td></tr>
+  <tr><td>v3: no pos at flight, 4 physics (7 orders, /48)</td><td class="num"><strong>35.6</strong></td><td class="num">33.6</td><td class="num"><strong>+2.1</strong> (SE 0.3, 7 of 7)</td></tr>
+  <tr><td>v4: no pos/speed/goal, global (20 orders: 10 held-out + 10 fresh, /48)</td><td class="num">30.19 / 28.81</td><td class="num">29.19 / 27.72</td><td class="num">+1.04 (SE 0.30, 14 of 20)</td></tr>
+  <tr><td>v4: no pos/speed/goal, place-dependent (20 orders, /48)</td><td class="num">20.22 / 20.08</td><td class="num">18.48 / 18.45</td><td class="num"><strong>+1.68</strong> (SE 0.29, 18 of 20)</td></tr>
+</table>
+<p>Both v2 and v3 remain labelled comparisons rather than pure visual world models: v2 uses a hand-chosen motion form with position given (and its three models share the same base motion weights, leaving 4 independent seeds), while v3 trains offline pose and speed readouts on true labels and takes frames that embed speed.</p>
+
+<h3>3. v4: Removing position, speed and goal coordinates, and hitting a clock wall</h3>
+<p>Design v4 removes all position, speed and goal-coordinate labels from both training and flight. Each frame encodes position cues only (plus eight noise channels); speed is taken from consecutive settled latents, and at flight start the chip settles a raw goal picture into latent space. Four unsupervised place cells per room and eight memory slots (3.0 KB of dynamic RAM) accumulate integer statistics during flight and update at flight end. In addition to the random-order gains above, when old worlds return in blocks v4's memory reaches 47.3 vs 40.5 of 72 held-out and 45.8 vs 41.8 fresh against the same memory-free RLS rival.</p>
+<p><strong>On the chip:</strong> random junk in both old position and goal inputs left 290 of 290 decisions unchanged, while a wrong goal picture broke all 388. All 3,908 stored decisions, 208 stored rows, 20,846 flight decisions and 368 post-flight rows matched software in every checked value; on 6,103 unseen fresh flight decisions (order 911, seed 6001) the chip and software chose the same move on every step and ended with identical memory rows. Wiping row 2 broke 25 of 80 decisions (11 of 16 starting rows broke answers in their own rooms).</p>
+<p><strong>The 150 MHz timing wall:</strong> v4 missed 150 MHz timing by 16.861 ns (needing about 23.5 ns across place-cell lookup, rollout multiply-accumulate, slot scoring and the flight-end update). We never loaded that build. Lowering the PLL to 37.5 MHz met timing in all corners (setup +1.174 ns, hold +0.005 ns) at 65.5 to 66.8 us per decision and 126 to 232 us at flight start. Quartus noted two combinational-loop timing estimates in the 37.5 MHz build, traced in part to two picture-step multiplies packed into one DSP block rather than a loop in source.</p>
+
+<div class="limits">
+<h3>Limits and where the designs lose</h3>
+<ul>
+  <li><strong>Simulated 2-D world only:</strong> 32-number synthetic observations, no real camera pixels and no physical drone flight.</li>
+  <li><strong>Room labels in offline training:</strong> v4 removes all position, speed and goal labels, but offline training is still grouped by room. The two-step speed difference, latent edge penalty and noisy-channel cut are hand-chosen.</li>
+  <li><strong>Flight boundaries are given:</strong> all four designs are told when each flight starts, and physics never switches mid-flight.</li>
+  <li><strong>Where continual memory loses:</strong> on shifts never seen before, flight-end v4 loses to the same mid-flight memory-free RLS rival (25.3 vs 28.5 of 64 held-out; 23.8 vs 28.6 fresh). On a single lasting shift, a single plastic slot beats eight slots (push reversed 61.3 vs 43.0 of 80; turned 45 degrees 66.3 vs 57.3 of 80).</li>
+  <li><strong>Most of the gap is not memory:</strong> a full-state planner reaches 46.7 and 45.1 of 48 on the v4 benchmarks where v4 scores about 30 and 20. We think improving the visual representation and motion dynamics matters more than further memory tuning.</li>
+  <li><strong>Controls and scope:</strong> v3 and v4 standard errors are across random physics orders over three trained models. In v4, blind slot selection equals the frozen base by construction and is counted as one control. No board power was measured.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Earlier entry: <a href="../2026-12-23-de25-nano-runs-a-trained-world-model/">DE25-Nano runs a trained world model (2026-12-23)</a>.</li>
+  <li>Not published yet: RTL sources, Quartus reports, software benchmarks, adversarial rival scripts and board logs are in the lab's local records.</li>
+  <li>Checked inside the lab with AI assistance and independent adversarial controls; no outside replication.</li>
+  <li>Earlier entries: <a href="../../">all entries</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>

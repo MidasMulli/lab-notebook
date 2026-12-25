@@ -5,8 +5,20 @@
   <id>https://midasmulli.github.io/lab-notebook/</id>
   <link href="https://midasmulli.github.io/lab-notebook/" rel="alternate" type="text/html"/>
   <link href="https://midasmulli.github.io/lab-notebook/feed.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-24T01:58:00Z</updated>
+  <updated>2026-12-25T13:12:00Z</updated>
   <author><name>MidasMulli</name><uri>https://github.com/MidasMulli</uri></author>
+  <entry>
+    <title>Four learning designs on the DE25-Nano FPGA: from on-chip recovery (71 to 72 of 80) to continual memory without position, speed or goal coordinates</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-25-de25-nano-learns-and-remembers-on-chip/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-25-de25-nano-learns-and-remembers-on-chip/" rel="alternate" type="text/html"/>
+    <updated>2026-12-25T13:12:00Z</updated>
+    <summary>Four learning and continual-memory designs compiled and verified on the Terasic DE25-Nano (106,238 of 106,238 checked decisions equal to software). Single-shift learning on the chip recovers from 4 to 13 up to 71 to 72 of 80 goals at 150 MHz. Against harder memory-free recursive least squares refits, multi-slot continual memory adds +1.0 to +2.1 goals of 48 (+5.0 with 4 cm noise). The fourth design removes position, speed and goal coordinates (room labels are still used in offline training), runs exact at 37.5 MHz after failing 150 MHz, and shows where memory helps and where it loses.</summary>
+    <category term="FPGA"/>
+    <category term="Agilex 5"/>
+    <category term="on-chip learning"/>
+    <category term="continual learning"/>
+    <category term="world model"/>
+  </entry>
   <entry>
     <title>A trained world model now plans on the DE25-Nano FPGA: 65, 62 and 62 of 80 simulated flights reach the goal, and every decision equals the software copy</title>
     <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-23-de25-nano-runs-a-trained-world-model/</id>

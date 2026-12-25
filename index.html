@@ -51,19 +51,28 @@
 </section>
 
 <div class="filter-bar" role="toolbar" aria-label="Filter entries by topic">
-  <button type="button" class="filter-btn active" data-filter="all">All (37)</button>
+  <button type="button" class="filter-btn active" data-filter="all">All (38)</button>
   <button type="button" class="filter-btn" data-filter="flight">Flight &amp; PX4 (13)</button>
   <button type="button" class="filter-btn" data-filter="learning">On-chip learning (20)</button>
   <button type="button" class="filter-btn" data-filter="camera">Camera &amp; vision (7)</button>
   <button type="button" class="filter-btn" data-filter="concurrency">Concurrency &amp; scale (11)</button>
   <button type="button" class="filter-btn" data-filter="games">Real-time 60 Hz (7)</button>
-  <button type="button" class="filter-btn" data-filter="silicon">Custom silicon &amp; FPGA (4)</button>
+  <button type="button" class="filter-btn" data-filter="silicon">Custom silicon &amp; FPGA (5)</button>
   <button type="button" class="filter-btn" data-filter="glasses">Glasses (2)</button>
   <button type="button" class="filter-btn" data-filter="ane">Neural Engine (2)</button>
-  <span class="filter-count" id="filter-count">Showing 37 of 37</span>
+  <span class="filter-count" id="filter-count">Showing 38 of 38</span>
 </div>
 
 <div id="entries">
+<article class="entry-card" data-arcs="silicon">
+  <a href="entries/2026-12-25-de25-nano-learns-and-remembers-on-chip/"><img src="assets/2026-12-25-de25-nano-learns-and-remembers-on-chip/card.jpg" alt="Two-panel chart: left shows v1 on-chip learning recovering from 12, 13, 4 frozen to 72, 71, 71 of 80 goals; right compares v2 through v4 continual memory against memory-free recursive least squares refits, with full-state ceilings marked on the two v4 rows only (46.7 and 45.1)." loading="lazy"></a>
+  <div>
+    <div class="date">2026-12-25</div>
+    <h2><a href="entries/2026-12-25-de25-nano-learns-and-remembers-on-chip/">Four learning designs on the DE25-Nano FPGA: from on-chip recovery (71 to 72 of 80) to continual memory without position, speed or goal coordinates</a></h2>
+    <p>Four learning and continual-memory designs compiled and verified on the Terasic DE25-Nano (106,238 of 106,238 checked decisions equal to software). Single-shift learning on the chip recovers from 4 to 13 up to 71 to 72 of 80 goals at 150 MHz. Against harder memory-free recursive least squares refits, multi-slot continual memory adds +1.0 to +2.1 goals of 48 (+5.0 with 4 cm noise). The fourth design removes position, speed and goal coordinates (room labels are still used in offline training), runs exact at 37.5 MHz after failing 150 MHz, and shows where memory helps and where it loses.</p>
+    <span class="tag">FPGA</span><span class="tag">Agilex 5</span><span class="tag">on-chip learning</span><span class="tag">continual learning</span><span class="tag">world model</span>
+  </div>
+</article>
 <article class="entry-card" data-arcs="silicon">
   <a href="entries/2026-12-23-de25-nano-runs-a-trained-world-model/"><img src="assets/2026-12-23-de25-nano-runs-a-trained-world-model/card.jpg" alt="Bar chart of goals reached in 80 simulated flights: perfect look-ahead in software 76; trained model on the FPGA 65, 62 and 62 for three training seeds; another room&#x27;s predictor 40; blank predictor 13" loading="lazy"></a>
   <div>
