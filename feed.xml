@@ -5,8 +5,20 @@
   <id>https://midasmulli.github.io/lab-notebook/</id>
   <link href="https://midasmulli.github.io/lab-notebook/" rel="alternate" type="text/html"/>
   <link href="https://midasmulli.github.io/lab-notebook/feed.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-25T13:12:00Z</updated>
+  <updated>2026-12-25T21:02:00Z</updated>
   <author><name>MidasMulli</name><uri>https://github.com/MidasMulli</uri></author>
+  <entry>
+    <title>Self-contained raw-pixel continual world model on the DE25-Nano: 40 AI Tensor DSPs, on-board Arm encoder and 188/188 block floorplan</title>
+    <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-25-de25-nano-raw-pixel-world-model-on-board/</id>
+    <link href="https://midasmulli.github.io/lab-notebook/entries/2026-12-25-de25-nano-raw-pixel-world-model-on-board/" rel="alternate" type="text/html"/>
+    <updated>2026-12-25T21:02:00Z</updated>
+    <summary>We moved a 64x64 RGB pixel world model and its backprop-free continual learner onto the Terasic DE25-Nano with no host PC or JTAG cable during execution. The on-die Arm Cortex-A76 encodes raw pixels while 40 Agilex 5 AI Tensor DSP blocks execute all 7 dynamics and decoder layers plus hardware pixel error at 150 MHz (about 4.5x faster per learning step than decoding on the Arm). Across 24 unseen recordings on the exact verified twin (with recording 0 extended by five extra flipped episodes to 35 also run live on the board, matching in 315 of 315 windows), causal error is 0.904 [0.891, 0.918] of frozen (better on 24 of 24; 0.994 when nothing changes). In 2,304-task fresh goal tests, the stabilized forward learner beats frozen by 1.17 to 1.60 px and could not be told apart from interior-tuned backprop. Separately, a column-matched test harness verified all 188 of 188 physical AI Tensor DSPs at 150 MHz.</summary>
+    <category term="FPGA"/>
+    <category term="Agilex 5"/>
+    <category term="world model"/>
+    <category term="continual learning"/>
+    <category term="AI Tensor"/>
+  </entry>
   <entry>
     <title>Four learning designs on the DE25-Nano FPGA: from on-chip recovery (71 to 72 of 80) to continual memory without position, speed or goal coordinates</title>
     <id>https://midasmulli.github.io/lab-notebook/entries/2026-12-25-de25-nano-learns-and-remembers-on-chip/</id>

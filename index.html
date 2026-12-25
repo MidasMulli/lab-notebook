@@ -51,19 +51,28 @@
 </section>
 
 <div class="filter-bar" role="toolbar" aria-label="Filter entries by topic">
-  <button type="button" class="filter-btn active" data-filter="all">All (38)</button>
+  <button type="button" class="filter-btn active" data-filter="all">All (39)</button>
   <button type="button" class="filter-btn" data-filter="flight">Flight &amp; PX4 (13)</button>
   <button type="button" class="filter-btn" data-filter="learning">On-chip learning (20)</button>
   <button type="button" class="filter-btn" data-filter="camera">Camera &amp; vision (7)</button>
   <button type="button" class="filter-btn" data-filter="concurrency">Concurrency &amp; scale (11)</button>
   <button type="button" class="filter-btn" data-filter="games">Real-time 60 Hz (7)</button>
-  <button type="button" class="filter-btn" data-filter="silicon">Custom silicon &amp; FPGA (5)</button>
+  <button type="button" class="filter-btn" data-filter="silicon">Custom silicon &amp; FPGA (6)</button>
   <button type="button" class="filter-btn" data-filter="glasses">Glasses (2)</button>
   <button type="button" class="filter-btn" data-filter="ane">Neural Engine (2)</button>
-  <span class="filter-count" id="filter-count">Showing 38 of 38</span>
+  <span class="filter-count" id="filter-count">Showing 39 of 39</span>
 </div>
 
 <div id="entries">
+<article class="entry-card" data-arcs="silicon">
+  <a href="entries/2026-12-25-de25-nano-raw-pixel-world-model-on-board/"><img src="assets/2026-12-25-de25-nano-raw-pixel-world-model-on-board/card.jpg" alt="Two-panel chart: left shows four live silicon runs of 0xDE250503 on the DE25-Nano (shake=0 to 3) with causal/frozen 4-step RGB MSE dropping to 0.45x-0.46x at episode 17 where Slot 1 is stored; right compares stabilized forward-only INT8 learning (6 slots and 1 slot) against interior-tuned FP32 backprop and frozen base on 2,304 fresh rapid-switch and slow-block goal tasks." loading="lazy"></a>
+  <div>
+    <div class="date">2026-12-25</div>
+    <h2><a href="entries/2026-12-25-de25-nano-raw-pixel-world-model-on-board/">Self-contained raw-pixel continual world model on the DE25-Nano: 40 AI Tensor DSPs, on-board Arm encoder and 188/188 block floorplan</a></h2>
+    <p>We moved a 64x64 RGB pixel world model and its backprop-free continual learner onto the Terasic DE25-Nano with no host PC or JTAG cable during execution. The on-die Arm Cortex-A76 encodes raw pixels while 40 Agilex 5 AI Tensor DSP blocks execute all 7 dynamics and decoder layers plus hardware pixel error at 150 MHz (about 4.5x faster per learning step than decoding on the Arm). Across 24 unseen recordings on the exact verified twin (with recording 0 extended by five extra flipped episodes to 35 also run live on the board, matching in 315 of 315 windows), causal error is 0.904 [0.891, 0.918] of frozen (better on 24 of 24; 0.994 when nothing changes). In 2,304-task fresh goal tests, the stabilized forward learner beats frozen by 1.17 to 1.60 px and could not be told apart from interior-tuned backprop. Separately, a column-matched test harness verified all 188 of 188 physical AI Tensor DSPs at 150 MHz.</p>
+    <span class="tag">FPGA</span><span class="tag">Agilex 5</span><span class="tag">world model</span><span class="tag">continual learning</span><span class="tag">AI Tensor</span>
+  </div>
+</article>
 <article class="entry-card" data-arcs="silicon">
   <a href="entries/2026-12-25-de25-nano-learns-and-remembers-on-chip/"><img src="assets/2026-12-25-de25-nano-learns-and-remembers-on-chip/card.jpg" alt="Two-panel chart: left shows v1 on-chip learning recovering from 12, 13, 4 frozen to 72, 71, 71 of 80 goals; right compares v2 through v4 continual memory against memory-free recursive least squares refits, with full-state ceilings marked on the two v4 rows only (46.7 and 45.1)." loading="lazy"></a>
   <div>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-contained raw-pixel continual world model on the DE25-Nano: 40 AI Tensor DSPs, on-board Arm encoder and 188/188 block floorplan · Lab notebook</title>
+<meta name="description" content="We moved a 64x64 RGB pixel world model and its backprop-free continual learner onto the Terasic DE25-Nano with no host PC or JTAG cable during execution. The on-die Arm Cortex-A76 encodes raw pixels while 40 Agilex 5 AI Tensor DSP blocks execute all 7 dynamics and decoder layers plus hardware pixel error at 150 MHz (about 4.5x faster per learning step than decoding on the Arm). Across 24 unseen recordings on the exact verified twin (with recording 0 extended by five extra flipped episodes to 35 also run live on the board, matching in 315 of 315 windows), causal error is 0.904 [0.891, 0.918] of frozen (better on 24 of 24; 0.994 when nothing changes). In 2,304-task fresh goal tests, the stabilized forward learner beats frozen by 1.17 to 1.60 px and could not be told apart from interior-tuned backprop. Separately, a column-matched test harness verified all 188 of 188 physical AI Tensor DSPs at 150 MHz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://midasmulli.github.io/lab-notebook/entries/2026-12-25-de25-nano-raw-pixel-world-model-on-board/">
+<meta property="og:title" content="Self-contained raw-pixel continual world model on the DE25-Nano: 40 AI Tensor DSPs, on-board Arm encoder and 188/188 block floorplan">
+<meta property="og:description" content="We moved a 64x64 RGB pixel world model and its backprop-free continual learner onto the Terasic DE25-Nano with no host PC or JTAG cable during execution. The on-die Arm Cortex-A76 encodes raw pixels while 40 Agilex 5 AI Tensor DSP blocks execute all 7 dynamics and decoder layers plus hardware pixel error at 150 MHz (about 4.5x faster per learning step than decoding on the Arm). Across 24 unseen recordings on the exact verified twin (with recording 0 extended by five extra flipped episodes to 35 also run live on the board, matching in 315 of 315 windows), causal error is 0.904 [0.891, 0.918] of frozen (better on 24 of 24; 0.994 when nothing changes). In 2,304-task fresh goal tests, the stabilized forward learner beats frozen by 1.17 to 1.60 px and could not be told apart from interior-tuned backprop. Separately, a column-matched test harness verified all 188 of 188 physical AI Tensor DSPs at 150 MHz.">
+<meta property="og:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-25-de25-nano-raw-pixel-world-model-on-board/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self-contained raw-pixel continual world model on the DE25-Nano: 40 AI Tensor DSPs, on-board Arm encoder and 188/188 block floorplan">
+<meta name="twitter:description" content="We moved a 64x64 RGB pixel world model and its backprop-free continual learner onto the Terasic DE25-Nano with no host PC or JTAG cable during execution. The on-die Arm Cortex-A76 encodes raw pixels while 40 Agilex 5 AI Tensor DSP blocks execute all 7 dynamics and decoder layers plus hardware pixel error at 150 MHz (about 4.5x faster per learning step than decoding on the Arm). Across 24 unseen recordings on the exact verified twin (with recording 0 extended by five extra flipped episodes to 35 also run live on the board, matching in 315 of 315 windows), causal error is 0.904 [0.891, 0.918] of frozen (better on 24 of 24; 0.994 when nothing changes). In 2,304-task fresh goal tests, the stabilized forward learner beats frozen by 1.17 to 1.60 px and could not be told apart from interior-tuned backprop. Separately, a column-matched test harness verified all 188 of 188 physical AI Tensor DSPs at 150 MHz.">
+<meta name="twitter:image" content="https://midasmulli.github.io/lab-notebook/assets/2026-12-25-de25-nano-raw-pixel-world-model-on-board/card.jpg">
+<link rel="alternate" type="application/atom+xml" title="Lab notebook" href="../../feed.xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="name"><a href="../../">Lab notebook</a> · Agilex 5 FPGA</div>
+  <h1>Self-contained raw-pixel continual world model on the DE25-Nano: 40 AI Tensor DSPs, on-board Arm encoder and 188/188 block floorplan</h1>
+  <div class="meta">2026-12-25 · <span class="tag">FPGA</span><span class="tag">Agilex 5</span><span class="tag">world model</span><span class="tag">continual learning</span><span class="tag">AI Tensor</span></div>
+</div></header>
+<main><div class="wrap">
+<figure><img src="../../assets/2026-12-25-de25-nano-raw-pixel-world-model-on-board/summary.png" alt="Two-panel chart: left shows four live silicon runs of 0xDE250503 on the DE25-Nano (shake=0 to 3) with causal/frozen 4-step RGB MSE dropping to 0.45x-0.46x at episode 17 where Slot 1 is stored; right compares stabilized forward-only INT8 learning (6 slots and 1 slot) against interior-tuned FP32 backprop and frozen base on 2,304 fresh rapid-switch and slow-block goal tasks.">
+<figcaption>Left: four live DE25-Nano board runs of 0xDE250503 (unshaken plus three 1e-6 trial-number shakes) on the 30-episode recording used to choose the 0.005 / 0.65 settings (270 rolling windows, 2.68 trillion INT8 MACs in 101 s). All four store Slot 1 on episode 17 (the best single episode of that recording, 0.45x to 0.46x frozen MSE) and return to factory weights (Slot 0) on base controls. Right: 3-seed software goal-image distance (lower is better) on 2,304 fresh tasks per stream with interior-tuned backprop rivals (0.08 rapid, 0.04 block).</figcaption></figure>
+
+<p class="claim">Earlier today we published four small-state learning designs on the Terasic DE25-Nano driven over USB-JTAG from a host PC. Here we move to raw 64x64 RGB video frames trained strictly on future-pixel MSE (no position, speed, room or regime labels) and run the entire encoder, 4-step dynamics rollout, pixel decoder, hardware error counter and backprop-free continual learner on the DE25-Nano board itself during execution. Moving the decoder onto the FPGA cut each 4-step trial from about 97 ms on the Arm CPU to 21 ms (19.68 ms hardware compute at 150 MHz) and each 15-trial learning step from 1.46 s to 0.32 s (~4.5x faster). On 24 unseen recordings evaluated on the exact verified twin (with recording 0 extended by five extra flipped episodes to 35 also run live on the real board, matching in 315 of 315 windows), causal error drops to 0.904 [0.891, 0.918] of frozen (better on 24 of 24; 0.902 on the new unseen picture alone; 0.994 when nothing changes). In fresh 2,304-task software goal tests, the stabilized forward-only learner beats frozen by 1.17 to 1.60 pixels and could not be told apart from interior-tuned backpropagation.</p>
+
+<figure>
+<video controls playsinline preload="metadata" poster="../../assets/2026-12-25-de25-nano-raw-pixel-world-model-on-board/card.jpg" style="width:100%;border-radius:8px;background:#0a0e13;">
+  <source src="../../assets/2026-12-25-de25-nano-raw-pixel-world-model-on-board/de25_full_onchip_270.mp4" type="video/mp4">
+</video>
+<figcaption>Live telemetry clip from the DE25-Nano 270-window on-board run on the settings-selection recording (0xDE250503, 1280x720, 60 fps, 18.0 s, silent). Each episode displays its middle window (labeled in the header alongside the moving chart cursor); every learned frame is drawn with the causal pre-update weights (P_used) verified against each window's logged board error, holding each rollout step for 9 frames while the bottom MSE trace advances smoothly every frame. The dotted green line marks Slot 1 storage at episode 17.</figcaption>
+</figure>
+
+<h3>1. Putting the whole loop on the DE25-Nano (0xDE250503)</h3>
+<p>In our first on-die Arm-to-FPGA prototype (0xDE250502), only the three dynamics layers ran on the 40 Agilex 5 AI Tensor DSP blocks while the Arm Cortex-A76 decoded RGB frames in floating point and a PC pre-encoded the frames beforehand. That took 184 seconds for 126 windows (1.46 s per 15-trial learning step, 91% in the Arm decoder), and a second check inside our lab caught that the learner's 0.08 probe step made single runs sensitive to 1e-6 perturbations.</p>
+<p>Design 0xDE250503 closes those gaps. The on-die Arm Cortex-A76 big cores run the 4-layer encoder directly on raw 64x64x3 uint8 RGB frames (~44 ms/frame; matched PyTorch 15,360 of 15,360 INT8 on checked frame 0, with a handful of 6.9M values across all frames rounding the other way harmlessly). Over the on-die 32-bit AXI4 bridge, 40 AI Tensor DSP blocks execute all 7 dynamics and decoder layers plus a 40-bit hardware sum-of-squared-errors counter across 4 autoregressive steps, returning one 40-bit error register per trial with zero latent readback. Quartus Prime Pro 26.1 fits the design in 5,336 ALMs (11%), 46 DSP blocks, 329 of 358 M20K blocks (92%) and the Arm HPS with 1 GiB LPDDR4, closing 150 MHz timing (Fmax 151.65 MHz, setup +0.072 ns, hold +0.000 ns, 0 failing endpoints). Board flash was never modified.</p>
+
+<table>
+  <tr>
+    <th>Check on real DE25-Nano silicon (150 MHz)</th>
+    <th class="num">Measured</th>
+    <th class="num">Reference</th>
+    <th>Outcome</th>
+  </tr>
+  <tr>
+    <td>Trial 0 (base controls, 4-step dyn+dec+SSE)</td>
+    <td class="num">4,170,995</td>
+    <td class="num">4,170,995</td>
+    <td>4,096/4,096 RGB exact, 20.28 ms wall</td>
+  </tr>
+  <tr>
+    <td>Trial 1 (rotated controls, no latent reload)</td>
+    <td class="num">3,162,230</td>
+    <td class="num">3,162,230</td>
+    <td>4,096/4,096 RGB exact, 19.68 ms HW</td>
+  </tr>
+  <tr>
+    <td>Planted damage (1 decoder weight word flipped)</td>
+    <td class="num">4,183,635</td>
+    <td class="num">4,170,995</td>
+    <td>Shifted +12,640; restored exact</td>
+  </tr>
+  <tr>
+    <td>Second check inside our lab (2 board runs + 1 fresh)</td>
+    <td class="num">855 / 855</td>
+    <td class="num">855 / 855</td>
+    <td>Exact match on frozen, learned and slot</td>
+  </tr>
+</table>
+
+<h3>2. Verified learning gain on 24 unseen recordings and 4 shaken board runs</h3>
+<p>Widening the forward-only Diagonal-Newton probe step from 0.08 to 0.25 reduces calculated finite-difference curvature noise scaling by (0.25/0.08)^2 = 9.8x (calculated from the step ratio, not measured directly). On our own 30-episode recording (10 rotated, 10 inverted, 5 normal, 5 rotated), the heavily damped setting from our goal test (damping 0.025, rate 0.35) gave 0.978 of frozen error, so we chose damping 0.005 and rate 0.65 on that recording and repeated it four times on the DE25-Nano (unshaken plus three 1e-6 shakes): all four runs finished 4,161 to 4,162 passes (2.68T MACs) in 101.3 to 101.9 s (14.1 to 14.7 s Arm encoding, 81.9 s on the 40 DSPs = 80.4 to 80.8% duty), scoring 0.920x to 0.927x of frozen (0.00402 to 0.00405 vs 0.00437) and storing Slot 1 on episode 17 in all four runs.</p>
+<p>Because damping 0.005 and rate 0.65 were chosen on that recording, a second check inside our lab re-tested them on 24 brand-new unseen recordings using the exact verified twin (with recording 0 extended by five extra flipped episodes to 35 also run live on the DE25-Nano in 116.9 s, matching the twin in 315 of 315 windows):</p>
+
+<table>
+  <tr>
+    <th>24 unseen recordings (exact twin, 95% CI)</th>
+    <th class="num">Ratio to frozen</th>
+    <th class="num">Better / 24</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td>Board settings (0.25 / 0.005 / 0.65), all windows</td>
+    <td class="num"><strong>0.904</strong> [0.891, 0.918]</td>
+    <td class="num">24 of 24</td>
+    <td>Range 0.836 to 0.981; board rec: 0.920 to 0.927</td>
+  </tr>
+  <tr>
+    <td>New unseen picture only (no window overlap)</td>
+    <td class="num"><strong>0.902</strong> [0.887, 0.918]</td>
+    <td class="num">24 of 24</td>
+    <td>One step ahead: 0.950 [0.943, 0.956]</td>
+  </tr>
+  <tr>
+    <td>Return to normal controls (ep 20 to 24)</td>
+    <td class="num">1.025 [1.016, 1.034]</td>
+    <td class="num">cost +2.5%</td>
+    <td>Returning to factory weights (Slot 0)</td>
+  </tr>
+  <tr>
+    <td>Null control (30 normal episodes, no shift)</td>
+    <td class="num">0.994 [0.990, 0.997]</td>
+    <td class="num">16 of 24</td>
+    <td>Factory weights active 95% of windows</td>
+  </tr>
+</table>
+<p>By segment across the 24 unseen recordings: turned controls (ep 0 to 9) 0.911 [0.895, 0.927], flipped controls (ep 10 to 19) 0.842 [0.814, 0.871] (last five 0.792 [0.751, 0.828]). With the slower software-test settings (0.025 / 0.35), the 24 unseen recordings give 0.955 [0.947, 0.963] (24 of 24). When a stored flipped world returns in episodes 30 to 34 (exact software twin only; our board run never brought the stored world back), multi-slot memory lowers error to 0.816 vs 0.854 without memory (0.955 [0.919, 0.990] of the no-memory learner; a world was stored in 21 of 24 recordings).</p>
+
+<h3>3. Fresh 2,304-task software goal tests (interior-tuned backprop)</h3>
+<p>An earlier fresh test had a tuning flaw caught by internal review: the backpropagation rival picked a learning rate at the edge of its grid (0.3), making it perform no better than frozen. Here we tuned the matched 6-parameter backpropagation rival (online 4-step BPTT Adam in FP32) across a 5-rate grid on a separate 3-seed, 6x128 development stream so its chosen rates sit strictly inside the grid (0.08 for rapid switches, 0.04 for slow blocks). We then evaluated on two brand-new 2,304-task streams (3 seeds x 6 segments x 128 goal-image tasks) with cluster-resampled 95% confidence intervals (resampling seeds, segments and shared tasks together). Note that these software goal tests used the heavily damped learner settings (0.25 / 0.025 / 0.35), not the board's faster 0.005 / 0.65 settings:</p>
+
+<table>
+  <tr>
+    <th>Fresh 2,304-task goal test (3 seeds, distance px)</th>
+    <th class="num">Forward INT8 (6 slots)</th>
+    <th class="num">Tuned BP FP32</th>
+    <th class="num">Frozen INT8</th>
+  </tr>
+  <tr>
+    <td>Rapid control switches (bp lr = 0.08)</td>
+    <td class="num"><strong>5.66 px</strong> (13.0%)</td>
+    <td class="num">6.48 px (9.3%)</td>
+    <td class="num">6.83 px (8.1%)</td>
+  </tr>
+  <tr>
+    <td>Slow control blocks (bp lr = 0.04)</td>
+    <td class="num">5.00 px (15.3%)</td>
+    <td class="num"><strong>4.84 px</strong> (15.8%)</td>
+    <td class="num">6.59 px (8.1%)</td>
+  </tr>
+</table>
+<p>Parentheses show 24-candidate goal-image top-1 accuracy (chance is 4.2%). Under cluster bootstrap, the stabilized 6-slot forward INT8 learner beats frozen on both fresh streams (+1.17 px [+0.18, +2.34] rapid; +1.60 px [+0.53, +2.75] block), picks the exact same goal on all 4,608 tasks under a 1e-6 shake (+0.0000 px [0.0, 0.0]), and could not be told apart from interior-tuned FP32 backprop (+0.82 px [-0.33, +2.09] rapid; -0.16 px [-1.03, +0.54] block) without requiring backpropagation. Against 1-slot forward INT8 (7.09 px rapid, 5.14 px block), 6 slots gave +1.43 px [-0.24, +3.27] rapid and +0.15 px [-0.55, +0.74] block.</p>
+
+<h3>4. Physical die ceiling: unlocking all 188 AI Tensor DSPs</h3>
+<p>Quartus summaries report DSP usage out of 376 (legacy 18x18 halves), while the fitter reveals the A5EB013BB23BE4SCS die physically contains 188 AI Tensor blocks arranged in 4 vertical columns of 47 blocks each (20 INT8 MACs per block per cycle). Because 47 is prime, uniform length-8 systolic chains strand 7 blocks per column and fail placement above 160 blocks. Matching the column geometry with 20 length-8 chains plus 4 length-7 chains (4 x 47 = 188) closed timing at 189.75 MHz Fmax (+1.396 ns setup, +0.060 ns hold at 150 MHz; 9,916 ALMs, 128 M20K blocks). A second check inside our lab on the board verified all 188 blocks exact at 150 MHz across 151 random runs (3,624 of 3,624 chain outputs and 151 of 151 sums exact; in the checked software copy, damaging any 1 of the 188 blocks changed the output with 0 of 188 missed; 1.128 TOPS test-pattern execution). That test harness does not clear its result memory between runs and its simulation model ignores the cascade input; both must be repaired before building a 188-block world-model engine.</p>
+
+<div class="limits">
+<h3>Limits</h3>
+<ul>
+  <li><strong>Self-contained during the run only:</strong> the FPGA image is loaded from a PC over USB-JTAG at power-up (board flash is untouched), and the synthetic 2-D two-disc recordings were generated on a PC and copied to board memory beforehand rather than captured from a live camera sensor.</li>
+  <li><strong>Turned and flipped controls only:</strong> rotated and inverted controls lie inside the 6-parameter action subspace by design. Earlier single-stream probes outside that family (1-frame lag and damped bounce) were inconclusive because the rivals sat at the edge of their tuning grids and the 14-parameter learner used the old unstabilized step; shifts outside the 6-parameter control family remain open.</li>
+  <li><strong>Board vs twin scope:</strong> the 24-recording fresh test and the multi-slot return gain (0.955 of no-memory) ran on the exact verified twin with one trained weight set (s101), with recording 0 extended by five extra flipped episodes (35 instead of 30) also run live on the board (315 of 315 windows equal; that single recording did not trigger storage). On our 30-episode settings-selection board recording, Slot 1 was stored on episode 17 and never revisited, while returning to normal controls meant falling back to factory weights (Slot 0).</li>
+  <li><strong>Thin hardware timing margin:</strong> 0xDE250503 closes 150 MHz timing with 0 failing endpoints, but hold slack is +0.000 ns (no spare margin) and setup slack is +0.072 ns.</li>
+  <li><strong>40 blocks for the world model, 188 for the test pattern:</strong> the world-model engine uses 40 AI Tensor DSPs; the 188-block 1.128 TOPS figure is a verified test-pattern ceiling, not the world model running. No board power was measured.</li>
+</ul>
+</div>
+
+<h3>Check it yourself</h3>
+<ul>
+  <li>Earlier entry: <a href="../2026-12-25-de25-nano-learns-and-remembers-on-chip/">Four learning designs on the DE25-Nano FPGA (2026-12-25)</a>.</li>
+  <li>Not published yet: RTL, Quartus reports, C runtime, sealed hashes and raw JSON logs are in the lab's local records.</li>
+  <li>Checked with AI assistance and a second check inside our lab; no outside replication.</li>
+  <li>Earlier entries: <a href="../../">all entries</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><a href="../../">All entries</a> · <a href="https://x.com/NickLo641579">X</a> · <a href="https://github.com/MidasMulli">GitHub</a></div></footer>
+</body>
+</html>
